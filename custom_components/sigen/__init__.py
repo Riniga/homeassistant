@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import asyncio
 from datetime import timedelta
 from typing import Any
 
@@ -9,20 +10,47 @@ from homeassistant.config_entries import ConfigEntry  #pylint: disable=no-name-i
 from homeassistant.const import CONF_HOST, CONF_NAME, CONF_PORT
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryNotReady
+from homeassistant.helpers import config_validation as cv, service
+from homeassistant.helpers.typing import ConfigType
+from homeassistant.loader import async_get_integration
 
 from .const import (
     CONF_SCAN_INTERVAL,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
     PLATFORMS,
+    SERVICE_CLEAR_POWER_LIMIT,
 )
-from .coordinator import SigenergyDataUpdateCoordinator
+from .coordinator import STARTUP_TIMEOUT, SigenergyDataUpdateCoordinator
 from .modbus import SigenergyModbusHub
 from .const import CONF_PLANT_CONNECTION
 from .common import generate_device_id
 from .device_registry_compat import register_parent_devices
+from .entity_language import async_load_entity_name_translations
 
 _LOGGER = logging.getLogger(__name__)
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    """Set up the Sigenergy ESS integration."""
+    # Registered once for all entries; each number entity decides whether it
+    # holds a clearable power limit.
+    service.async_register_platform_entity_service(
+        hass,
+        DOMAIN,
+        SERVICE_CLEAR_POWER_LIMIT,
+        entity_domain="number",
+        schema=None,
+        func="async_clear_power_limit",
+    )
+    try:
+        integration = await async_get_integration(hass, DOMAIN)
+        await integration.async_get_platform("diagnostics")
+    except Exception as ex:  # noqa: BLE001 - preloading is best-effort
+        _LOGGER.debug("Could not preload the diagnostics platform: %s", ex)
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -37,6 +65,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     _LOGGER.debug("async_setup_entry: Scan interval set to %s seconds", scan_interval)
     _LOGGER.debug("async_setup_entry: CONF_PLANT_CONNECTION: %s", entry.data[CONF_PLANT_CONNECTION])
 
+    name_translations = await async_load_entity_name_translations(hass, entry)
+
     hub = SigenergyModbusHub(hass, entry)
     _LOGGER.debug("async_setup_entry: SigenergyModbusHub created: %s", hub)
 
@@ -47,17 +77,27 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         name=f"{DOMAIN}_{host}_{port}",
         scan_interval=scan_interval,
     )
+    coordinator.entity_name_translations = name_translations
     _LOGGER.debug("async_setup_entry: SigenergyDataUpdateCoordinator created: %s", coordinator)
 
     try:
         _LOGGER.debug("async_setup_entry: Connecting to Modbus hub and performing first refresh...")
-        await coordinator.async_config_entry_first_refresh()
+        async with asyncio.timeout(STARTUP_TIMEOUT):
+            await hub.async_initialize()
+            await coordinator.async_config_entry_first_refresh()
         _LOGGER.debug("async_setup_entry: Modbus hub connected and coordinator first refresh completed")
+    except asyncio.CancelledError:
+        await hub.async_close()
+        raise
+    except TimeoutError as ex:
+        await hub.async_close()
+        raise ConfigEntryNotReady("Sigenergy initialization exceeded the startup deadline") from ex
     except ConfigEntryNotReady:
         # This exception is already logged by the coordinator
         # We can optionally add more context here if needed
         _LOGGER.error("async_setup_entry: Initial data fetch failed. Deferring setup for %s.", entry.title)
         # The coordinator's first refresh will re-raise ConfigEntryNotReady, which is what we want.
+        await hub.async_close()
         raise
     except Exception as ex:
         _LOGGER.error(
@@ -87,6 +127,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         device_id_fn=generate_device_id,
     )
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    hub.start_discovery(coordinator)
 
     entry.async_on_unload(entry.add_update_listener(async_update_options))
     _LOGGER.debug("async_setup_entry: Setup completed successfully for entry: %s", entry.title)
@@ -100,7 +141,18 @@ async def async_update_options(hass: HomeAssistant, entry: ConfigEntry) -> None:
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Unload a config entry."""
-    unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+    hub = hass.data[DOMAIN][entry.entry_id]["hub"]
+    was_stopping = hub._stopping
+    hub._stopping = True
+    unload_ok = False
+    try:
+        unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+    finally:
+        if not unload_ok:
+            # Platform teardown did not finish; the retained hub still serves
+            # any remaining entities. A completed teardown must stay stopped
+            # even if the subsequent protected-request drain is interrupted.
+            hub._stopping = was_stopping
 
     if unload_ok:
         hub = hass.data[DOMAIN][entry.entry_id]["hub"]

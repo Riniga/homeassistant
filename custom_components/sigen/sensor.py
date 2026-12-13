@@ -16,7 +16,6 @@ from homeassistant.config_entries import (  # pylint: disable=syntax-error
 )
 from homeassistant.const import (
     CONF_NAME,
-    STATE_UNKNOWN,
 )
 from homeassistant.core import HomeAssistant
 from homeassistant.util import dt as dt_util
@@ -24,9 +23,8 @@ from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .modbusregisterdefinitions import (
-    RunningState,
-    DCChargerRunningState,
     ALARM_CODES,
+    ENUM_SENSOR_STATES,
 )
 from .coordinator import SigenergyDataUpdateCoordinator
 from .device_registry_compat import parent_device_info
@@ -49,6 +47,7 @@ from .const import (
     CONF_INVERTER_HAS_DCCHARGER,
 )
 from .sigen_entity import SigenergyEntity
+from .alarm import ALARM_REGISTER_GROUPS, alarm_state_attributes, unknown_alarm_value
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -232,6 +231,17 @@ class SigenergySensor(SigenergyEntity, SensorEntity):
         self._last_valid_daily_energy_value: Decimal | None = None
         self._last_valid_daily_energy_date: date | None = None
 
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        """Expose translatable alarm details."""
+        attributes = super().extra_state_attributes
+        key = self.entity_description.key
+        if group := ALARM_REGISTER_GROUPS.get(key):
+            details = alarm_state_attributes(key, self._get_raw_value(), ALARM_CODES[group])
+            if details is not None:
+                return {**(attributes or {}), **details}
+        return attributes
+
     def _is_near_daily_reset(self) -> bool:
         """Return True if within ±20 minutes of midnight (legitimate daily reset window).
 
@@ -305,7 +315,11 @@ class SigenergySensor(SigenergyEntity, SensorEntity):
         if self._device_type == DEVICE_TYPE_INVERTER:
             return data.get("inverters", {}).get(self._device_name, {}).get(self.entity_description.key)
         if self._device_type == DEVICE_TYPE_AC_CHARGER:
-            return data.get("ac_chargers", {}).get(self._device_name, {}).get(self.entity_description.key)
+            key = self.entity_description.key
+            value = data.get("ac_chargers", {}).get(self._device_name, {}).get(key)
+            if value is None:
+                return data.get("_ac_charger_held", {}).get(self._device_name, {}).get(key)
+            return value
         if self._device_type == DEVICE_TYPE_DC_CHARGER:
             return data.get("dc_chargers", {}).get(self._device_name, {}).get(self.entity_description.key)
         return None
@@ -314,6 +328,8 @@ class SigenergySensor(SigenergyEntity, SensorEntity):
     def native_value(self) -> Any:
         """Return the state of the sensor."""
         raw_value = self._get_raw_value()
+        if unknown_alarm_value(self.entity_description.key, raw_value):
+            return "Unknown Alarm"
         data = self.coordinator.data
         if data is None:
             return None
@@ -323,6 +339,8 @@ class SigenergySensor(SigenergyEntity, SensorEntity):
                 # Call transformation function, trying 3,2,1 args for compatibility
                 fn = self.entity_description.value_fn
                 extra_params = {**(getattr(self.entity_description, "extra_params", {}) or {}), "device_name": self._device_name}
+                if self.entity_description.key == "plant_photovoltaic_power":
+                    extra_params["hub"] = self.hub
                 transformed = None
                 for args in [(raw_value, data, extra_params), (raw_value, data), (raw_value,)]:
                     try:
@@ -340,11 +358,11 @@ class SigenergySensor(SigenergyEntity, SensorEntity):
                     _LOGGER.debug("Value function failed for %s because data is missing: %s", self.entity_id, ex)
                 else:
                     _LOGGER.error("Error in value_fn for %s: %s", self.entity_id, ex, exc_info=True)
-                return None if self.entity_description.state_class else STATE_UNKNOWN
+                return None
 
         # No transformation function, handle raw_value
         if raw_value is None:
-            return None if self.entity_description.state_class else STATE_UNKNOWN
+            return None
 
         # Handle special data types
         if self.entity_description.device_class == SensorDeviceClass.TIMESTAMP:
@@ -379,18 +397,14 @@ class SigenergySensor(SigenergyEntity, SensorEntity):
             elif self.entity_description.key == "ac_charger_alarm3":
                 return self._decode_alarm_bits(raw_value, ALARM_CODES["AC_CHARGER_ALARM_CODES3"])
 
-        # Handle enums
-        enum_maps = {
-            "plant_on_off_grid_status": {0: "On Grid", 1: "Off Grid (Auto)", 2: "Off Grid (Manual)"},
-            "plant_running_state": {s.value: s.name.replace("_", " ").title() for s in RunningState},
-            "inverter_running_state": {s.value: s.name.replace("_", " ").title() for s in RunningState},
-            "ac_charger_system_state": {0: "Initializing", 1: "Not Connected", 2: "Reserving", 3: "Preparing", 4: "EV Ready", 5: "Charging", 6: "Fault", 7: "Error"},
-            "dc_charger_running_state": {s.value: s.name.replace("_", " ").title() for s in DCChargerRunningState},
-            "inverter_output_type":  {0: "L/N", 1: "L1/L2/L3", 2: "L1/L2/L3/N", 3: "L1/L2/N"},
-            "plant_grid_sensor_status": {0: "Offline", 1: "Online"},
-        }
-        if self.entity_description.key in enum_maps:
-            return enum_maps[self.entity_description.key].get(raw_value, f"Unknown: {raw_value}")
+        # Handle enums. An unrecognised value reports as unknown, because an
+        # enum sensor may only report one of its declared options.
+        enum_states = ENUM_SENSOR_STATES.get(self.entity_description.key)
+        if enum_states is not None:
+            state = enum_states.get(raw_value)
+            if state is None:
+                _LOGGER.debug("Unrecognised value %s for %s", raw_value, self.entity_id)
+            return state
 
         if self._round_digits is not None:
             try:

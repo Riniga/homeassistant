@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from datetime import datetime, timezone, timedelta
 from decimal import Decimal, InvalidOperation
 from enum import Enum
+from math import isfinite
+from time import monotonic
 from typing import Any, Dict, Optional, TYPE_CHECKING
 
 from homeassistant.components.sensor import (
@@ -31,8 +34,8 @@ from homeassistant.components.recorder import get_instance
 from homeassistant.components.recorder.history import state_changes_during_period
 from homeassistant.util import dt as dt_util
 
-from .const import CONF_VALUES_TO_INIT, DEFAULT_MIN_INTEGRATION_TIME
-from .modbusregisterdefinitions import EMSWorkMode
+from .const import CONF_VALUES_TO_INIT, DEFAULT_MIN_INTEGRATION_TIME, DEVICE_TYPE_PLANT
+from .modbusregisterdefinitions import ENUM_SENSOR_STATES, enum_sensor_options
 
 from .common import (
     SigenergySensorEntityDescription,
@@ -40,6 +43,10 @@ from .common import (
     safe_float,
 )
 from .sigen_entity import SigenergyEntity # Import the new base class
+from .pv_restore import (
+    ENERGY_TO_KWH, RecorderJobProgress, choose_restore, energy_in_kwh,
+    read_recorder_restore, snapshot_sample,
+)
 
 if TYPE_CHECKING:
     from .coordinator import SigenergyDataUpdateCoordinator
@@ -69,14 +76,11 @@ _POWER_TO_KILO_WATT: dict[str, Decimal] = {
     "TW": Decimal("1000000000"),
 }
 
-_ENERGY_TO_KILO_WATT_HOUR: dict[str, Decimal] = {
-    "mWh": Decimal("0.000001"),
-    "Wh": Decimal("0.001"),
-    "kWh": Decimal("1"),
-    "MWh": Decimal("1000"),
-    "GWh": Decimal("1000000"),
-    "TWh": Decimal("1000000000"),
-}
+_ENERGY_TO_KILO_WATT_HOUR = ENERGY_TO_KWH
+
+_PV_RESTORE_TIMEOUT = 10
+_PV_RESTORE_RETRY = 60
+_PV_INTEGRATOR_KEYS = {"pv_string_accumulated_energy", "pv_string_daily_energy"}
 
 
 class SigenergyCalculations:
@@ -153,29 +157,29 @@ class SigenergyCalculations:
 
     @staticmethod
     def calculate_total_pv_power(
-        _,  # value is not used for this calculation
+        _,
         coordinator_data: Optional[Dict[str, Any]] = None,
-        extra_params: Optional[Dict[str, Any]] = None, # Not used here, but kept for consistency
+        extra_params: Optional[Dict[str, Any]] = None,
     ) -> Optional[float]:
-        """Calculate the total PV power from plant and party sources."""
+        """Sum PV power only when every potentially supported source has a reading."""
         if not coordinator_data or "plant" not in coordinator_data:
-            _LOGGER.debug("[CS][Total PV Power] Missing plant data in coordinator_data for total PV power calculation")
             return None
 
-        plant_data = coordinator_data.get("plant", {})
-
-        plant_pv_power = safe_float(
-            plant_data.get("plant_sigen_photovoltaic_power"))
-        thirdparty_pv_power = safe_float(
-            plant_data.get("plant_third_party_photovoltaic_power"))
-
-        # If either value is None after safe_float, it means it was invalid or missing.
-        # We treat missing as 0 for summation, but if both are missing, return None.
-        if plant_pv_power is None and thirdparty_pv_power is None:
-            _LOGGER.debug("[CS][Total PV Power] Both plant_photovoltaic_power and thirdparty_pv_power are unavailable.")
-            return None
-
-        return safe_float((plant_pv_power or 0.0) + (thirdparty_pv_power or 0.0))
+        plant_data = coordinator_data["plant"]
+        hub = (extra_params or {}).get("hub")
+        readings = []
+        for key in ("plant_sigen_photovoltaic_power", "plant_third_party_photovoltaic_power"):
+            if hub is not None and hub.get_register_support(DEVICE_TYPE_PLANT, None, key) is False:
+                continue
+            raw = plant_data.get(key)
+            if raw is None or isinstance(raw, bool):
+                return None
+            power = safe_float(raw)
+            if power is None or not isfinite(power):
+                return None
+            readings.append(power)
+        total = sum(readings)
+        return round(total, 6) if readings and isfinite(total) else None
 
     @staticmethod
     def calculate_pv_power(
@@ -375,10 +379,18 @@ class SigenergyCalculations:
 
         total_ac_charger_power = 0.0
         ac_chargers: dict[str, Any] = coordinator_data.get("ac_chargers", {})
-        for _, ac_charger_data in ac_chargers.items():
-            ac_power = safe_float(ac_charger_data.get("ac_charger_charging_power"))
-            if ac_power is not None:
-                total_ac_charger_power += ac_power
+        held_telemetry = coordinator_data.get("_ac_charger_held", {})
+        power_key = "ac_charger_charging_power"
+        for name, ac_charger_data in ac_chargers.items():
+            raw_power = ac_charger_data.get(power_key)
+            if raw_power is None:
+                raw_power = held_telemetry.get(name, {}).get(power_key)
+            if raw_power is None or isinstance(raw_power, bool):
+                return None
+            ac_power = safe_float(raw_power)
+            if ac_power is None or not isfinite(ac_power):
+                return None
+            total_ac_charger_power += ac_power
 
         plant_power = plant_data.get("plant_active_power")
         grid_power = plant_data.get("plant_grid_sensor_active_power")
@@ -1356,6 +1368,20 @@ class SigenergyIntegrationSensor(SigenergyEntity, RestoreSensor):
         self._cancel_max_sub_interval_exceeded_callback = None  # Will store the cancel handle
         self._last_integration_time = dt_util.utcnow()
         self._last_integration_trigger = IntegrationTrigger.STATE_EVENT
+        # Entity registration happens after construction. This also lets us
+        # distinguish a genuinely new counter from an old registry entry whose
+        # snapshots/history are missing.
+        self._pv_restore_cutoff = self._last_integration_time
+        self._pv_restore_pending = False
+        self._pv_restore_removed = False
+        self._pv_restore_retry_cancel = None
+        self._pv_restore_task = None
+        self._pv_restore_read = None
+        self._pv_restore_started = None
+        self._pv_restore_read_started = None
+        self._pv_restore_attempts = 0
+        self._pv_restore_watched_read = None
+        self._pv_restore_status: dict[str, Any] = {}
 
         # Device info is now handled by SigenergyEntity's __init__
 
@@ -1410,10 +1436,6 @@ class SigenergyIntegrationSensor(SigenergyEntity, RestoreSensor):
         self, value: Any, unit_of_measurement: Optional[str]
     ) -> Optional[Decimal]:
         """Convert a restored energy value to the sensor's native kWh."""
-        value_dec = safe_decimal(value)
-        if value_dec is None:
-            return None
-
         source_unit = (
             unit_of_measurement
             or self.entity_description.native_unit_of_measurement
@@ -1422,8 +1444,7 @@ class SigenergyIntegrationSensor(SigenergyEntity, RestoreSensor):
             _LOGGER.warning("Cannot restore %s: missing energy unit", self.entity_id)
             return None
 
-        conversion_factor = _ENERGY_TO_KILO_WATT_HOUR.get(source_unit)
-        if conversion_factor is None:
+        if source_unit not in _ENERGY_TO_KILO_WATT_HOUR:
             _LOGGER.warning(
                 "Cannot restore %s: unsupported energy unit %s",
                 self.entity_id,
@@ -1431,7 +1452,200 @@ class SigenergyIntegrationSensor(SigenergyEntity, RestoreSensor):
             )
             return None
 
-        return value_dec * conversion_factor
+        return energy_in_kwh(value, source_unit)
+
+    async def _async_restore_pv_energy(self) -> bool:
+        """Verify startup energy before publishing or scheduling integration."""
+        if self._pv_restore_removed or not self._pv_restore_pending:
+            return False
+        attempt_started = monotonic()
+        if self._pv_restore_started is None:
+            self._pv_restore_started = attempt_started
+        self._pv_restore_attempts += 1
+        stage = "recorder"
+        self._pv_restore_status.update(
+            status="reading", attempts=self._pv_restore_attempts,
+            _started_at=self._pv_restore_started,
+        )
+        try:
+            if self._pv_restore_read is None:
+                self._pv_restore_status.pop("_recorder_job", None)
+                self._pv_restore_status.update(
+                    recorder_queue_wait=None, recorder_query_time=None,
+                    recorder_latest_state_rejection=None,
+                )
+                recorder = get_instance(self.hass)
+                self._pv_restore_read_started = monotonic()
+                job = RecorderJobProgress(self._pv_restore_read_started)
+                self._pv_restore_status["_recorder_job"] = job
+                try:
+                    self._pv_restore_read = recorder.async_add_executor_job(
+                        read_recorder_restore, self.hass, self.entity_id,
+                        self._pv_restore_cutoff, self._pv_restore_snapshot,
+                        self._pv_restore_read_started, job,
+                    )
+                except Exception as error:
+                    job.finished(monotonic(), type(error).__name__)
+                    raise
+            self._pv_restore_status.update(
+                recorder_job_pending=not self._pv_restore_read.done(),
+                _job_started_at=self._pv_restore_read_started,
+            )
+            # Keep a slow executor job for the next attempt instead of stacking
+            # new database queries after each timeout.
+            done, _pending = await asyncio.wait(
+                {self._pv_restore_read}, timeout=_PV_RESTORE_TIMEOUT,
+            )
+            if not done:
+                raise TimeoutError("PV restore history query is still running")
+            finished, self._pv_restore_read = self._pv_restore_read, None
+            finished.remove_done_callback(self._pv_restore_read_finished)
+            self._pv_restore_watched_read = None
+            if finished.cancelled():
+                if (job := self._pv_restore_status.get("_recorder_job")) is not None:
+                    job.future_cancelled(monotonic())
+                raise RuntimeError("PV restore history job was cancelled")
+            recorded = finished.result()
+            stage = "selection"
+            self._pv_restore_status.update(
+                recorder_queue_wait=recorded.queue_wait,
+                recorder_query_time=recorded.query_time,
+                recorder_latest_state_rejection=recorded.latest_state_rejection,
+            )
+            result = choose_restore(
+                self._pv_restore_snapshot, recorded,
+                self._pv_restore_had_snapshot, self._pv_restore_cutoff,
+                dt_util.now(), "daily" in self.entity_description.key,
+                entity_id=self.entity_id,
+            )
+            if self._pv_restore_removed:
+                return False
+            self._state = self._last_valid_state = result.value
+            self._pv_restore_pending = False
+            if self._pv_restore_retry_cancel is not None:
+                self._pv_restore_retry_cancel()
+                self._pv_restore_retry_cancel = None
+            self._pv_restore_status.update(
+                status="restored", source=result.source, native_value_kwh=str(result.value),
+                sample_updated=result.updated.isoformat(), recorder_job_pending=False,
+                attempt_wait=monotonic() - attempt_started,
+                total_elapsed=monotonic() - self._pv_restore_started,
+                _started_at=None, _job_started_at=None,
+            )
+            queue_wait = f"{recorded.queue_wait:.3f}" if recorded.queue_wait is not None else "unknown"
+            query_time = f"{recorded.query_time:.3f}" if recorded.query_time is not None else "unknown"
+            _LOGGER.info(
+                "Restored PV energy for %s from %s: %s kWh "
+                "(sample_updated=%s, attempts=%s, attempt_wait=%.3f s, "
+                "total_elapsed=%.3f s, recorder_queue_wait=%s s, recorder_query_time=%s s)",
+                self.entity_id, result.source, result.value, result.updated.isoformat(),
+                self._pv_restore_attempts, monotonic() - attempt_started,
+                monotonic() - self._pv_restore_started, queue_wait, query_time,
+            )
+            return True
+        except Exception as error:  # A Recorder outage must not reset energy.
+            pending = self._pv_restore_read is not None and not self._pv_restore_read.done()
+            job = self._pv_restore_status.get("_recorder_job")
+            measurements = job.diagnostics(monotonic()) if job is not None else {}
+            last_error: dict[str, Any] = {"type": type(error).__name__, "stage": stage}
+            if measurements:
+                last_error["recorder"] = measurements
+            self._pv_restore_status.update(
+                status="waiting_for_recorder" if pending else "retry_scheduled",
+                last_error=last_error,
+                last_error_at=dt_util.utcnow().isoformat(),
+                recorder_job_pending=pending,
+                _job_started_at=self._pv_restore_read_started if pending else None,
+                attempt_wait=monotonic() - attempt_started,
+            )
+            job_age = (monotonic() - self._pv_restore_read_started
+                       if self._pv_restore_read_started is not None else None)
+            _LOGGER.warning(
+                "PV energy restore for %s failed (%s: %s); retrying in %s seconds%s "
+                "(attempt=%s, attempt_wait=%.3f s, total_elapsed=%.3f s, "
+                "recorder_job_pending=%s, recorder_job_age=%s s, recorder_job_phase=%s, "
+                "recorder_queue_wait=%s s, recorder_query_elapsed=%s s)",
+                self.entity_id, type(error).__name__, error, _PV_RESTORE_RETRY,
+                " or when the pending Recorder job completes" if pending else "",
+                self._pv_restore_attempts, monotonic() - attempt_started,
+                monotonic() - self._pv_restore_started, pending, job_age,
+                measurements.get("recorder_job_phase"),
+                measurements.get("recorder_queue_wait"),
+                measurements.get("recorder_query_elapsed"),
+            )
+            self._schedule_pv_restore_retry()
+            # Register only after the initial wait, so an immediately completed
+            # job cannot race entity setup. Timer and completion share one task.
+            if (self._pv_restore_read is not None
+                    and self._pv_restore_watched_read is not self._pv_restore_read):
+                self._pv_restore_watched_read = self._pv_restore_read
+                self._pv_restore_read.add_done_callback(self._pv_restore_read_finished)
+            return False
+
+    @callback
+    def _pv_restore_read_finished(self, finished) -> None:
+        if finished is self._pv_restore_read and not self._pv_restore_removed:
+            self._start_pv_restore_retry()
+
+    @callback
+    def _start_pv_restore_retry(self) -> None:
+        if (self._pv_restore_removed or not self._pv_restore_pending
+                or self._pv_restore_task is not None):
+            return
+        if self._pv_restore_retry_cancel is not None:
+            self._pv_restore_retry_cancel()
+            self._pv_restore_retry_cancel = None
+        self._pv_restore_task = self.hub.config_entry.async_create_task(
+            self.hass, self._async_retry_pv_restore(), name="Restore Sigenergy PV energy",
+            # Assign the task before it can finish or schedule another retry.
+            eager_start=False,
+        )
+
+    def _schedule_pv_restore_retry(self) -> None:
+        if self._pv_restore_removed or self._pv_restore_retry_cancel is not None:
+            return
+
+        @callback
+        def retry(_now):
+            self._pv_restore_retry_cancel = None
+            self._start_pv_restore_retry()
+
+        self._pv_restore_retry_cancel = async_call_later(self.hass, _PV_RESTORE_RETRY, retry)
+
+    async def _async_retry_pv_restore(self) -> None:
+        try:
+            if await self._async_restore_pv_energy():
+                self._start_integration_tracking()
+                self.async_write_ha_state()
+        finally:
+            self._pv_restore_task = None
+            # Completion can coincide with this attempt's timeout while its
+            # callback still sees an active task. Consume it on the next task.
+            if (self._pv_restore_read is not None and self._pv_restore_read.done()
+                    and not self._pv_restore_read.cancelled()):
+                self._start_pv_restore_retry()
+
+    @callback
+    def _remove_pv_restore_diagnostics(self) -> None:
+        states = self.coordinator.pv_restore_states
+        if states.get(self.entity_id) is self._pv_restore_status:
+            states.pop(self.entity_id, None)
+
+    @callback
+    def _cancel_pv_restore(self) -> None:
+        self._pv_restore_removed = True
+        if self._pv_restore_retry_cancel is not None:
+            self._pv_restore_retry_cancel()
+            self._pv_restore_retry_cancel = None
+        if self._pv_restore_task is not None:
+            self._pv_restore_task.cancel()
+        if self._pv_restore_read is not None:
+            self._pv_restore_read.remove_done_callback(self._pv_restore_read_finished)
+            if self._pv_restore_read.done() and not self._pv_restore_read.cancelled():
+                self._pv_restore_read.exception()
+            else:
+                self._pv_restore_read.cancel()
+            self._pv_restore_read = None
 
     def _calculate_trapezoidal(
         self, elapsed_time: Decimal, left: Decimal, right: Decimal
@@ -1441,6 +1655,8 @@ class SigenergyIntegrationSensor(SigenergyEntity, RestoreSensor):
 
     def _update_integral(self, area: Decimal) -> None:
         """Update the integral with the calculated area."""
+        if self._pv_restore_pending or self._pv_restore_removed:
+            return
         state_before = self._state
         # Convert seconds to hours
         area_scaled = area / Decimal(3600)
@@ -1479,11 +1695,7 @@ class SigenergyIntegrationSensor(SigenergyEntity, RestoreSensor):
     def _setup_midnight_reset(self) -> None:
         """Schedule reset at midnight."""
         now = dt_util.now()
-        # Calculate last second of the current day (23:59:59)
-        midnight = now.replace(hour=23, minute=59, second=59, microsecond=0)
-        # If we're already past midnight, use tomorrow's date
-        if now.hour >= 23 and now.minute >= 59 and now.second >= 59:
-            midnight = (now + timedelta(days=1)).replace(hour=23, minute=59, second=59, microsecond=0)
+        midnight = now.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)
 
         @callback
         def _handle_midnight(current_time):
@@ -1491,6 +1703,8 @@ class SigenergyIntegrationSensor(SigenergyEntity, RestoreSensor):
             state_before = self._state
             self._state = Decimal(0)
             self._last_valid_state = self._state
+            self._last_integration_time = dt_util.utcnow()
+            self._last_integration_trigger = IntegrationTrigger.TIME_ELAPSED
             if self.log_this_entity:
                 _LOGGER.debug(
                     "[%s] _handle_midnight - Resetting state from %s to 0",
@@ -1512,6 +1726,17 @@ class SigenergyIntegrationSensor(SigenergyEntity, RestoreSensor):
         """Handle entity which will be added."""
         await super().async_added_to_hass()
         self.log_this_entity = self.entity_id in LOG_THIS_ENTITY
+        if self.entity_description.key in _PV_INTEGRATOR_KEYS:
+            self._pv_restore_status = {
+                "status": "pending", "source": None, "native_value_kwh": None,
+                "sample_updated": None, "attempts": 0, "last_error": None,
+                "last_error_at": None, "recorder_job_pending": False,
+                "recorder_queue_wait": None, "recorder_query_time": None,
+                "recorder_job_phase": None, "recorder_latest_state_rejection": None,
+                "attempt_wait": 0.0, "total_elapsed": 0.0,
+            }
+            self.coordinator.pv_restore_states[self.entity_id] = self._pv_restore_status
+            self.async_on_remove(self._remove_pv_restore_diagnostics)
         restore_value = None
         restored_from_config = False  # Flag to track if value came from config
 
@@ -1552,6 +1777,25 @@ class SigenergyIntegrationSensor(SigenergyEntity, RestoreSensor):
 
                     # Update the plant's configuration with the new data
                     self.hass.config_entries.async_update_entry(config_entry, data=new_config_data)
+
+        if (self.entity_description.key in _PV_INTEGRATOR_KEYS
+                and not restored_from_config):
+            self._pv_restore_pending = True
+            native_data = await self.async_get_last_sensor_data()
+            last_state = await self.async_get_last_state()
+            self._pv_restore_snapshot = snapshot_sample(native_data, last_state)
+            registry_entry = self.registry_entry
+            created = getattr(registry_entry, "created_at", None)
+            existed = registry_entry is not None and (
+                created is None or created < self._pv_restore_cutoff
+            )
+            self._pv_restore_had_snapshot = (
+                existed or native_data is not None or last_state is not None
+            )
+            self.async_on_remove(self._cancel_pv_restore)
+            if await self._async_restore_pv_energy():
+                self._start_integration_tracking()
+            return
 
         # Restore the previously stored native value so a display unit override
         # cannot rescale the integral across a restart.
@@ -1624,6 +1868,23 @@ class SigenergyIntegrationSensor(SigenergyEntity, RestoreSensor):
         else:
             _LOGGER.debug("No restore value available for %s, state remains uninitialized.", self.entity_id)
 
+        if (restored_from_config and self._state is not None
+                and self.entity_description.key in _PV_INTEGRATOR_KEYS):
+            self._pv_restore_status.update(
+                status="restored", source="manual_config", native_value_kwh=str(self._state),
+                initialized_at=dt_util.utcnow().isoformat(),
+            )
+            _LOGGER.info(
+                "Restored PV energy for %s from manual_config: %s kWh (initialized_at=%s)",
+                self.entity_id, self._state, dt_util.utcnow().isoformat(),
+            )
+        self._start_integration_tracking()
+
+    def _start_integration_tracking(self) -> None:
+        # Start the clock only after restoration. A source's prior timestamp
+        # must never integrate energy across downtime or a pending restore.
+        self._last_integration_time = dt_util.utcnow()
+        self._last_integration_trigger = IntegrationTrigger.TIME_ELAPSED
         # Set up appropriate handlers based on max_sub_interval
         # Ensure source_entity_id is valid before proceeding
         if not self._source_entity_id:
@@ -1662,6 +1923,7 @@ class SigenergyIntegrationSensor(SigenergyEntity, RestoreSensor):
 
     async def async_will_remove_from_hass(self) -> None:
         """Handle entity removal."""
+        self._cancel_pv_restore()
         # Cancel any scheduled timers
         if self._cancel_max_sub_interval_exceeded_callback is not None:
             # Only log for specific entities
@@ -1726,12 +1988,16 @@ class SigenergyIntegrationSensor(SigenergyEntity, RestoreSensor):
         if not (states := self._validate_states(old_state, new_state)):
             return
 
-        # Calculate elapsed time
+        # Repeated reports advance last_reported without generating an event.
+        # last_updated identifies the previous processed state/attribute event;
+        # last_changed would bridge attribute events already counted by a timer.
         elapsed_seconds = Decimal(
-            (new_state.last_reported - old_state.last_reported).total_seconds()
+            (new_state.last_updated - old_state.last_updated).total_seconds()
             if self._last_integration_trigger == IntegrationTrigger.STATE_EVENT
             else (new_state.last_reported - self._last_integration_time).total_seconds()
         )
+        if elapsed_seconds <= 0:
+            return
 
         # Calculate area
         area = self._calculate_trapezoidal(elapsed_seconds, *states)
@@ -1782,7 +2048,7 @@ class SigenergyIntegrationSensor(SigenergyEntity, RestoreSensor):
                     return
 
                 elapsed_seconds = safe_decimal((now - self._last_integration_time).total_seconds())
-                if not elapsed_seconds:
+                if elapsed_seconds is None or elapsed_seconds <= 0:
                     return
 
                 try:
@@ -1918,21 +2184,15 @@ class SigenergyCalculatedSensors:
             value_fn=lambda value, _, __: SigenergyCalculations.minutes_to_gmt(value),
             entity_registry_enabled_default=False,
         ),
-        # EMS Work Mode sensor with value mapping
         SigenergySensorEntityDescription(
             key="plant_ems_work_mode",
             name="EMS Work Mode",
             icon="mdi:home-battery",
+            device_class=SensorDeviceClass.ENUM,
+            options=enum_sensor_options("plant_ems_work_mode"),
+            translation_key="plant_ems_work_mode",
             # Adapt function signature
-            value_fn=lambda value, _, __: {
-                EMSWorkMode.MAX_SELF_CONSUMPTION: "Maximum Self Consumption",
-                EMSWorkMode.AI_MODE: "AI Mode",
-                EMSWorkMode.TOU: "Time of Use",
-                EMSWorkMode.FULL_FEED_IN_TO_GRID: "Full Feed-In to Grid",
-                EMSWorkMode.VPP_SCHEDULING: "VPP Scheduling",
-                EMSWorkMode.REMOTE_EMS: "Remote EMS",
-                EMSWorkMode.CUSTOM: "Custom",
-            }.get(value, f"Unknown: ({value})"), # Fallback to original value
+            value_fn=lambda value, _, __: ENUM_SENSOR_STATES["plant_ems_work_mode"].get(value),
         ),
         SigenergySensorEntityDescription(
             key="plant_photovoltaic_power",

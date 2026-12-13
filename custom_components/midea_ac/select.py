@@ -61,10 +61,11 @@ async def async_setup_entry(
                                         options=supported_aux_modes
                                         ))
 
-    if hasattr(device, "cascade") and getattr(device, "supports_cascade", False):
+    if hasattr(device, "cascade_mode") and getattr(device, "supports_cascade", False):
         entities.append(MideaEnumSelect(coordinator,
-                                        "cascade",
-                                        device.CascadeMode
+                                        "cascade_mode",
+                                        device.CascadeMode,
+                                        translation_key="cascade"
                                         ))
 
     # Add select for purifier with 3 or more modes
@@ -74,6 +75,13 @@ async def async_setup_entry(
                                         "purifier",
                                         device.PurifierMode,
                                         options=supported_purifier_modes
+                                        ))
+
+    # Add select for breeze away direction if supported
+    if hasattr(device, "breeze_away_direction") and getattr(device, "supports_breeze_away_direction", False):
+        entities.append(MideaEnumSelect(coordinator,
+                                        "breeze_away_direction",
+                                        device.BreezeAwayDirection
                                         ))
 
     add_entities(entities)

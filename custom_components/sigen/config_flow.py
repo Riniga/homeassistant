@@ -7,10 +7,11 @@ from typing import Any, Dict, List, Optional, Union
 import asyncio
 import re
 import logging
-from pymodbus.client import AsyncModbusTcpClient
-from pymodbus.exceptions import ConnectionException, ModbusException
 
-import voluptuous as vol
+from modbus_connection import ModbusError, ModbusTcpParams
+from homeassistant.components.modbus import async_get_temporary_unit
+
+import probatio
 
 from homeassistant import (
     config_entries,
@@ -28,7 +29,13 @@ from homeassistant.helpers.entity_registry import (
     async_get as async_get_entity_registry,
     async_entries_for_device,
 )
-from .modbus import _suppress_pymodbus_logging, _call_modbus_method_safe
+from homeassistant.helpers.selector import SelectSelector, SelectSelectorConfig
+from .common import generate_device_id
+from .device_lifecycle import removal_device_ids
+from .power_flow import (
+    CONF_POWER_FLOW_HYSTERESIS, CONF_POWER_FLOW_ON_W, CONF_POWER_FLOW_OFF_W,
+    DEFAULT_POWER_FLOW_ON_W, DEFAULT_POWER_FLOW_OFF_W, power_flow_thresholds,
+)
 from .const import (
     DOMAIN,
     DEFAULT_PORT,
@@ -36,6 +43,10 @@ from .const import (
     DEFAULT_PLANT_SLAVE_ID,
     DEFAULT_READ_ONLY,
     DEFAULT_SCAN_INTERVAL,
+    MIN_SCAN_INTERVAL,
+    CONF_ENTITY_NAME_LANGUAGE,
+    ENTITY_NAME_LANGUAGE_AUTO,
+    ENTITY_NAME_LANGUAGES,
     CONF_HOST,
     CONF_PORT,
     CONF_SLAVE_ID,
@@ -66,13 +77,43 @@ from .const import (
     CONF_INVERTER_SLAVE_ID,
     CONF_PARENT_INVERTER_ID,
     STEP_SELECT_DEVICE,
-    STEP_ACCUMULATED_ENERGY_CONFIG,
-    RESETTABLE_SENSORS,
-    CONF_VALUES_TO_INIT,
 )
-from .common import (safe_decimal, safe_float)
 
 _LOGGER = logging.getLogger(__name__)
+
+
+def device_address_in_use(
+    data: dict, connection: dict, exclude: tuple[str, str] | None = None,
+) -> bool:
+    """Check a Modbus address without resolving DNS or probing hardware.
+
+    DC chargers share their inverter's address and are not separate bindings.
+    Ignore the device being edited; other endpoints may reuse the same unit ID.
+    """
+    plant = data.get(CONF_PLANT_CONNECTION, {})
+
+    def address(info):
+        host = info.get(CONF_HOST, plant.get(CONF_HOST, ""))
+        if not isinstance(host, str) or not host.strip():
+            return None
+        try:
+            return (host.strip().lower().rstrip("."),
+                    int(info.get(CONF_PORT, plant.get(CONF_PORT, DEFAULT_PORT))),
+                    int(info[CONF_SLAVE_ID]))
+        except (KeyError, TypeError, ValueError):
+            return None
+
+    candidate = address(connection)
+    if candidate is None:
+        return False
+    if candidate == address(plant):
+        return True
+    for group in (CONF_INVERTER_CONNECTIONS, CONF_AC_CHARGER_CONNECTIONS):
+        for name, info in data.get(group, {}).items():
+            if exclude != (group, name) and candidate == address(info):
+                return True
+    return False
+
 
 DEFAULT_PLANT_CONNECTION = {
                 CONF_HOST: "",
@@ -83,16 +124,13 @@ DEFAULT_PLANT_CONNECTION = {
 }
 
 # Schema definitions for each step
-STEP_DEVICE_TYPE_SCHEMA = vol.Schema(
+STEP_DEVICE_TYPE_SCHEMA = probatio.Schema(
     {
-        vol.Required("device_type"): vol.In(
-            {
-                DEVICE_TYPE_NEW_PLANT: "New Plant",
-                DEVICE_TYPE_INVERTER: "Inverter",
-                DEVICE_TYPE_AC_CHARGER: "AC Charger",
-                DEVICE_TYPE_DC_CHARGER: "DC Charger",
-            }
-        ),
+        probatio.Required("device_type"): SelectSelector(SelectSelectorConfig(
+            options=[DEVICE_TYPE_NEW_PLANT, DEVICE_TYPE_INVERTER,
+                     DEVICE_TYPE_AC_CHARGER, DEVICE_TYPE_DC_CHARGER],
+            translation_key="device_type",
+        )),
     }
 )
 
@@ -108,7 +146,7 @@ def generate_plant_schema(
         discovered_ip = "",
         use_inverter_device_id = False,
         display_update_frq = False
-    ) -> vol.Schema:
+    ) -> probatio.Schema:
     """Dynamically create schema using the determined prefill_host
 
     Args:
@@ -118,25 +156,27 @@ def generate_plant_schema(
         display_update_frq (bool, optional): _description_. Defaults to False.
 
     Returns:
-        vol.Schema: _description_
+        probatio.Schema: _description_
     """
     slave_id_type = CONF_INVERTER_SLAVE_ID if use_inverter_device_id else CONF_SLAVE_ID
 
     validation_schema = {
-                vol.Required(CONF_HOST, default = user_input[CONF_HOST] or discovered_ip): str,
-                vol.Required(CONF_PORT, default = user_input[CONF_PORT]): int
+                probatio.Required(CONF_HOST, default = user_input[CONF_HOST] or discovered_ip): str,
+                probatio.Required(CONF_PORT, default = user_input[CONF_PORT]): int
     }
 
     _LOGGER.debug("slave_id_type: %s",slave_id_type)
-    validation_schema[vol.Required(slave_id_type, default=user_input[slave_id_type])] = int
-    validation_schema[vol.Required(CONF_READ_ONLY,
+    validation_schema[probatio.Required(slave_id_type, default=user_input[slave_id_type])] = int
+    validation_schema[probatio.Required(CONF_READ_ONLY,
                                    default=user_input.get(CONF_READ_ONLY, DEFAULT_READ_ONLY))] = bool
 
     if display_update_frq:
-        validation_schema[vol.Required(CONF_SCAN_INTERVAL,
-                                       default=user_input.get(CONF_SCAN_INTERVAL,DEFAULT_SCAN_INTERVAL))] = vol.All(vol.Coerce(int))
+        validation_schema[probatio.Required(CONF_SCAN_INTERVAL,
+                                       default=user_input.get(CONF_SCAN_INTERVAL,DEFAULT_SCAN_INTERVAL))] = probatio.All(
+                                           probatio.Coerce(int), probatio.Range(min=MIN_SCAN_INTERVAL)
+                                       )
 
-    schema = vol.Schema(validation_schema)
+    schema = probatio.Schema(validation_schema)
     return schema
 
 def validate_host_port(host: str, port: int) -> Dict[str, str]:
@@ -209,6 +249,7 @@ class SigenergyConfigFlow(config_entries.ConfigFlow):
         self._devices = {}
         self._selected_plant_entry_id = None
         self._discovered_ip = ""
+        self._pending_probe_task: asyncio.Task[None] | None = None
         self._discovered_device_type: dict[str, list[int]] = {
             DEVICE_TYPE_INVERTER: [],
             DEVICE_TYPE_AC_CHARGER: [],
@@ -279,7 +320,7 @@ class SigenergyConfigFlow(config_entries.ConfigFlow):
         errors = {}
 
         # Check if the accumulated energy consumption sensor exists
-        schema = vol.Schema({vol.Required(CONF_READ_ONLY, default=DEFAULT_READ_ONLY): bool})
+        schema = probatio.Schema({probatio.Required(CONF_READ_ONLY, default=DEFAULT_READ_ONLY): bool})
 
         if user_input is None:
             return self.async_show_form(
@@ -343,38 +384,37 @@ class SigenergyConfigFlow(config_entries.ConfigFlow):
         # Check each deviceID first if it is Inverter (with or without DC Charger) or AC Charger
         # Check until the deviceID does not respond anymore or 247 is reached.
         err = None
-        client = AsyncModbusTcpClient(host=host, port=port, timeout=timeout)
+        params = ModbusTcpParams(host=host, port=port)
 
         try:
-            with _suppress_pymodbus_logging(really_suppress= False if _LOGGER.isEnabledFor(logging.DEBUG) else True):
-                if not await client.connect():
-                    _LOGGER.debug("Modbus connection failed to %s:%s", host, port)
-                    return False
-
+            # Holding a unit for the whole scan keeps this (host, port)
+            # connection open; every probe below acquires its own short-lived
+            # unit on the same shared connection instead of reconnecting.
+            async with async_get_temporary_unit(self.hass, params, DEFAULT_PLANT_SLAVE_ID):
                 _LOGGER.debug("Modbus connected to %s:%s. Checking device type...", host, port)
 
                 # If this is not answering as a plant return false
                 # Returns error message if failed.
                 if await self._async_try_read_register(
-                    client, DEFAULT_PLANT_SLAVE_ID, DEVICE_CHECKS[DEVICE_TYPE_PLANT]):
+                    params, DEFAULT_PLANT_SLAVE_ID, DEVICE_CHECKS[DEVICE_TYPE_PLANT], timeout):
                     return False
 
                 for device_id in range(1, 247):
 
-                    # Check if DC Charger 
+                    # Check if DC Charger
                     if not await self._async_try_read_register(
-                        client, device_id, DEVICE_CHECKS[DEVICE_TYPE_DC_CHARGER]):
+                        params, device_id, DEVICE_CHECKS[DEVICE_TYPE_DC_CHARGER], timeout):
                         self._discovered_device_type[DEVICE_TYPE_DC_CHARGER].append(device_id)
                         self._discovered_device_type[DEVICE_TYPE_INVERTER].append(device_id)
                         continue
                     # Check if Inverter
                     elif not await self._async_try_read_register(
-                        client, device_id, DEVICE_CHECKS[DEVICE_TYPE_INVERTER]):
+                        params, device_id, DEVICE_CHECKS[DEVICE_TYPE_INVERTER], timeout):
                         self._discovered_device_type[DEVICE_TYPE_INVERTER].append(device_id)
                         continue
                     # Check if AC Charger
                     elif not await self._async_try_read_register(
-                        client, device_id, DEVICE_CHECKS[DEVICE_TYPE_AC_CHARGER]):
+                        params, device_id, DEVICE_CHECKS[DEVICE_TYPE_AC_CHARGER], timeout):
                         self._discovered_device_type[DEVICE_TYPE_AC_CHARGER].append(device_id)
                         continue
                     else:
@@ -386,16 +426,12 @@ class SigenergyConfigFlow(config_entries.ConfigFlow):
                 _LOGGER.debug("No inverters found for %s. Skipping device.", self._discovered_ip)
                 return False
 
-        except (ConnectionException, asyncio.TimeoutError) as e:
+        except ModbusError as e:
             err = f"Modbus connection failed for {host}: {e}"
             _LOGGER.debug(err)
         except Exception as e:
             err = f"Unexpected error during device type check for {host}: {e}"
             _LOGGER.warning(err)
-        finally:
-            if client:
-                client.close()
-                _LOGGER.debug("Modbus test client closed for %s.", host)
 
         return True if not err and \
             bool(any(self._discovered_device_type[DEVICE_TYPE_INVERTER])) else False
@@ -447,6 +483,9 @@ class SigenergyConfigFlow(config_entries.ConfigFlow):
                 data_schema=schema,
             )
 
+        if user_input.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL) < MIN_SCAN_INTERVAL:
+            errors[CONF_SCAN_INTERVAL] = "must_be_at_least_1"
+
         # Process and validate inverter ID
         try:
             inverter_id = int(user_input[CONF_INVERTER_SLAVE_ID])
@@ -464,7 +503,7 @@ class SigenergyConfigFlow(config_entries.ConfigFlow):
             elif device_type == DEVICE_TYPE_INVERTER:
                 has_dc_charger = False
             else:
-                errors[CONF_HOST] = "Couldn't connect."
+                errors[CONF_HOST] = "cannot_connect"
 
             _LOGGER.debug("errors is: %s , %s", str(True if errors else False), errors)
 
@@ -517,53 +556,91 @@ class SigenergyConfigFlow(config_entries.ConfigFlow):
         errors = {}
         # Check the connection
         response = await self._async_try_read_register(
-            AsyncModbusTcpClient(host=host, port=port, timeout=timeout),
+            ModbusTcpParams(host=host, port=port),
             slave_id,
             register_address,
+            timeout,
         )
         # self.async_check_device_type(host, port, slave_id, timeout)
         if response:
-            errors[CONF_HOST] = response
+            errors[CONF_HOST] = "cannot_connect"
         return errors
 
-    async def _async_try_read_register(self, client: AsyncModbusTcpClient, slave_id: int, register_address: int) -> str:
-        """Helper to attempt reading a single Modbus register."""
-        err = ""
-        try:
-            host = client.comm_params.host
-            port = client.comm_params.port
+    async def _async_try_read_register(
+        self,
+        params: ModbusTcpParams,
+        slave_id: int,
+        register_address: int,
+        timeout: float = 1,
+    ) -> str:
+        """Helper to attempt reading a single Modbus register.
 
-            with _suppress_pymodbus_logging(really_suppress= False if _LOGGER.isEnabledFor(logging.DEBUG) else True):
-                if not await client.connect():
-                    err = ("Modbus connection failed to %s:%s" % (host, port))
-                    _LOGGER.debug(err)
-                    return err
+        A timeout stops waiting without cancelling the wire transaction.
+        Before the next check starts its own budget, drain the previous
+        transaction: otherwise its longer wire timeout can occupy the
+        shared connection while every subsequent type check times out in
+        the queue. The total scan can therefore include that drain time.
 
-                _LOGGER.debug("Modbus connected to %s:%s. Checking device type...", host, port)
+        Keep and consume each task explicitly. asyncio.wait() leaves the
+        read running on timeout/caller cancellation, without creating a
+        shield future that reports late errors separately on Python 3.14.
+        """
+        if self._pending_probe_task is not None:
+            await asyncio.wait({self._pending_probe_task})
 
-                result = await _call_modbus_method_safe(
-                    client.read_input_registers,
-                    address=register_address,
-                    count=1,
-                    slave=slave_id,
+        timed_out = False
+        caller_cancelled = False
+
+        async def _read() -> None:
+            async with async_get_temporary_unit(self.hass, params, slave_id) as unit:
+                await unit.read_input_registers(register_address, 1)
+
+        def _log_late_result(task: asyncio.Task) -> None:
+            """Consume every result and log failures after the waiter left."""
+            if self._pending_probe_task is task:
+                self._pending_probe_task = None
+            if task.cancelled():
+                return
+            ex = task.exception()
+            if ex is not None and timed_out:
+                _LOGGER.debug(
+                    "Modbus read for register %s on %s:%s, slave %s failed after "
+                    "the %ss timeout had already elapsed: %s",
+                    register_address, params.host, params.port, slave_id, timeout, ex,
                 )
-                if result and not result.isError():
-                    _LOGGER.debug("Modbus read successful for register %s on %s:%s, slave %s.",
-                                register_address, host, port, slave_id)
-                    return ""
-                else:
-                    err = f"Modbus read failed or returned error for register " +\
-                        f"{register_address} on {host}:{port}, slave {slave_id}."
-                    _LOGGER.debug(err)
-                    return err
-        except (ModbusException, asyncio.TimeoutError) as e:
-            err = "Modbus exception during read for register %s on %s: %s" % \
-                (register_address, host, e)
+            elif ex is not None and caller_cancelled:
+                _LOGGER.debug(
+                    "Modbus read for register %s on %s:%s, slave %s failed after "
+                    "the caller was cancelled: %s",
+                    register_address, params.host, params.port, slave_id, ex,
+                )
+
+        task = asyncio.ensure_future(_read())
+        self._pending_probe_task = task
+        task.add_done_callback(_log_late_result)
+        try:
+            done, _pending = await asyncio.wait({task}, timeout=timeout)
+            if not done:
+                timed_out = True
+                err = "Modbus read timed out after %ss for register %s on %s:%s, slave %s" % \
+                    (timeout, register_address, params.host, params.port, slave_id)
+                _LOGGER.debug(err)
+                return err
+            task.result()
+            _LOGGER.debug("Modbus read successful for register %s on %s:%s, slave %s.",
+                        register_address, params.host, params.port, slave_id)
+            return ""
+        except asyncio.CancelledError:
+            caller_cancelled = True
+            raise
+        except ModbusError as e:
+            err = "Modbus error during read for register %s on %s:%s, slave %s: %s" % \
+                (register_address, params.host, params.port, slave_id, e)
             _LOGGER.debug(err)
             return err
         except Exception as e:
             err = "Unexpected error during Modbus read for register %s on %s: %s" % \
-                (register_address, host, e)
+                (register_address, params.host, e)
             _LOGGER.warning(err)
             return err
 
@@ -574,45 +651,33 @@ class SigenergyConfigFlow(config_entries.ConfigFlow):
 
         err = None
         found_device_type = DEVICE_TYPE_UNKNOWN
-        client = AsyncModbusTcpClient(host=host, port=port, timeout=timeout)
+        params = ModbusTcpParams(host=host, port=port)
 
         try:
-            with _suppress_pymodbus_logging(really_suppress= False if _LOGGER.isEnabledFor(logging.DEBUG) else True):
-                if not await client.connect():
-                    _LOGGER.debug("Modbus connection failed to %s:%s", host, port)
-                    return DEVICE_TYPE_UNKNOWN # Cannot determine type if connection fails
+            for device_type, register_address in DEVICE_CHECKS.items():
+                # Returns error message if failed.
+                if not await self._async_try_read_register(
+                    params, slave_id, register_address, timeout):
+                # Special case: If DC Charger register read succeeds, it's an Inverter *with* DC.
+                # The loop structure handles this implicitly by checking DC first.
+                # If the DC check passes, we return DEVICE_TYPE_DC_CHARGER.
+                # If it fails, the next iteration checks the standard inverter register.
+                    found_device_type = device_type
+                    _LOGGER.debug("Identified as %s based on register %s", device_type, register_address)
+                    err = None # Clear any previous error
+                    break # Stop checking once a type is identified
+                else:
+                     err = f"Check failed for {device_type} (register {register_address})"
+                     _LOGGER.debug(err)
 
-                _LOGGER.debug("Modbus connected to %s:%s. Checking device type...", host, port)
-
-                for device_type, register_address in DEVICE_CHECKS.items():
-                    # Returns error message if failed.
-                    if not await self._async_try_read_register(
-                        client, slave_id, register_address):
-                    # Special case: If DC Charger register read succeeds, it's an Inverter *with* DC.
-                    # The loop structure handles this implicitly by checking DC first.
-                    # If the DC check passes, we return DEVICE_TYPE_DC_CHARGER.
-                    # If it fails, the next iteration checks the standard inverter register.
-                        found_device_type = device_type
-                        _LOGGER.debug("Identified as %s based on register %s", device_type, register_address)
-                        err = None # Clear any previous error
-                        break # Stop checking once a type is identified
-                    else:
-                         err = f"Check failed for {device_type} (register {register_address})"
-                         _LOGGER.debug(err)
-
-
-        except (ConnectionException, asyncio.TimeoutError) as e:
+        except ModbusError as e:
             err = f"Modbus connection failed for {host}: {e}"
             _LOGGER.debug(err)
         except Exception as e:
             err = f"Unexpected error during device type check for {host}: {e}"
             _LOGGER.warning(err)
-        finally:
-            if client:
-                client.close()
-                _LOGGER.debug("Modbus test client closed for %s.", host)
 
-        _LOGGER.debug("Final identified type for %s:%s (Slave %s): %s", 
+        _LOGGER.debug("Final identified type for %s:%s (Slave %s): %s",
                       host, port, slave_id, found_device_type)
         return found_device_type if not err else err
 
@@ -626,8 +691,8 @@ class SigenergyConfigFlow(config_entries.ConfigFlow):
 
         if user_input is None:
             # Create schema with plant selection
-            schema = vol.Schema(
-                {vol.Required(CONF_PARENT_PLANT_ID): vol.In(self._plants)}
+            schema = probatio.Schema(
+                {probatio.Required(CONF_PARENT_PLANT_ID): probatio.In(self._plants)}
             )
 
             return self.async_show_form(
@@ -661,10 +726,10 @@ class SigenergyConfigFlow(config_entries.ConfigFlow):
         errors = {}
 
         # Dynamically create schema to pre-fill host if discovered via DHCP
-        schema = vol.Schema({
-            vol.Required(CONF_HOST, default=(user_input.get(CONF_HOST, "") if user_input else "")): str,
-            vol.Required(CONF_PORT, default=(user_input.get(CONF_PORT, DEFAULT_PORT) if user_input else DEFAULT_PORT)): int,
-            vol.Required(CONF_SLAVE_ID, default=(user_input.get(CONF_SLAVE_ID, DEFAULT_INVERTER_SLAVE_ID) if user_input else DEFAULT_INVERTER_SLAVE_ID)): int,
+        schema = probatio.Schema({
+            probatio.Required(CONF_HOST, default=(user_input.get(CONF_HOST, "") if user_input else "")): str,
+            probatio.Required(CONF_PORT, default=(user_input.get(CONF_PORT, DEFAULT_PORT) if user_input else DEFAULT_PORT)): int,
+            probatio.Required(CONF_SLAVE_ID, default=(user_input.get(CONF_SLAVE_ID, DEFAULT_INVERTER_SLAVE_ID) if user_input else DEFAULT_INVERTER_SLAVE_ID)): int,
             })
 
         if user_input is None:
@@ -681,7 +746,14 @@ class SigenergyConfigFlow(config_entries.ConfigFlow):
         except (ValueError, TypeError):
             errors[CONF_SLAVE_ID] = "invalid_integer_value"
 
-        errors.update(await self.async_test_connection(user_input[CONF_HOST],
+        plant_entry = self.hass.config_entries.async_get_entry(self._selected_plant_entry_id)
+        if plant_entry is None:
+            return self.async_abort(reason="parent_plant_not_found")
+        if not errors and device_address_in_use(plant_entry.data, user_input):
+            errors[CONF_SLAVE_ID] = "device_address_in_use"
+
+        if not errors:
+            errors.update(await self.async_test_connection(user_input[CONF_HOST],
                                                        user_input[CONF_PORT],
                                                        user_input[CONF_SLAVE_ID],
                                                        DEVICE_CHECKS[DEVICE_TYPE_INVERTER]))
@@ -757,10 +829,10 @@ class SigenergyConfigFlow(config_entries.ConfigFlow):
         errors = {}
 
         def get_schema(data_source: Dict):
-            return vol.Schema({
-                vol.Required(CONF_HOST, default=data_source.get(CONF_HOST, "")): str,
-                vol.Required(CONF_PORT, default=data_source.get(CONF_PORT, DEFAULT_PORT)): int,
-                vol.Required(CONF_SLAVE_ID, default=data_source.get(CONF_SLAVE_ID, DEFAULT_INVERTER_SLAVE_ID)): int,
+            return probatio.Schema({
+                probatio.Required(CONF_HOST, default=data_source.get(CONF_HOST, "")): str,
+                probatio.Required(CONF_PORT, default=data_source.get(CONF_PORT, DEFAULT_PORT)): int,
+                probatio.Required(CONF_SLAVE_ID, default=data_source.get(CONF_SLAVE_ID, DEFAULT_INVERTER_SLAVE_ID)): int,
                 })
 
         if user_input is None:
@@ -789,6 +861,9 @@ class SigenergyConfigFlow(config_entries.ConfigFlow):
             ac_charger_connections = plant_entry.data.get(
                 CONF_AC_CHARGER_CONNECTIONS, {}
             )
+
+            if device_address_in_use(plant_entry.data, user_input):
+                errors[CONF_SLAVE_ID] = "device_address_in_use"
 
             # Check connection if not already errors
             if not errors:
@@ -871,8 +946,8 @@ class SigenergyConfigFlow(config_entries.ConfigFlow):
 
         if user_input is None:
             # Create schema with inverter selection
-            schema = vol.Schema(
-                {vol.Required(CONF_PARENT_INVERTER_ID): vol.In(inverters_without_dc)}
+            schema = probatio.Schema(
+                {probatio.Required(CONF_PARENT_INVERTER_ID): probatio.In(inverters_without_dc)}
             )
 
             return self.async_show_form(
@@ -1024,7 +1099,7 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
 
             # Add the plant itself with host info
             self._devices[f"plant_{plant_entry_id}"] = (
-                f"{plant_name} (Host: {plant_host})"
+                f"{plant_name} ({plant_host})"
             )
 
             # Add inverters
@@ -1034,7 +1109,7 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
             for inv_name, inv_details in inverter_connections.items():
                 device_key = f"inverter_{inv_name}"
 
-                display_name = f"{inv_name} (Host: {inv_details.get(CONF_HOST)}, ID: {inv_details.get(CONF_SLAVE_ID)})"
+                display_name = f"{inv_name} ({inv_details.get(CONF_HOST)}, ID: {inv_details.get(CONF_SLAVE_ID)})"
 
                 self._devices[device_key] = display_name
 
@@ -1044,7 +1119,7 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
             for ac_name, ac_details in ac_charger_connections.items():
                 device_key = f"ac_{ac_name}"
 
-                display_name = f"{ac_name} (Host: {ac_details.get(CONF_HOST)}, ID: {ac_details.get(CONF_SLAVE_ID)})"
+                display_name = f"{ac_name} ({ac_details.get(CONF_HOST)}, ID: {ac_details.get(CONF_SLAVE_ID)})"
 
                 self._devices[device_key] = display_name
 
@@ -1054,18 +1129,76 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
                     continue
 
                 device_key = f"dc_{inv_name}"
-                display_name = f"{inv_name} DC Charger (Host: {inv_details.get(CONF_HOST)}, ID: {inv_details.get(CONF_SLAVE_ID)})"
+                display_name = f"{inv_name} DC Charger ({inv_details.get(CONF_HOST)}, ID: {inv_details.get(CONF_SLAVE_ID)})"
 
                 self._devices[device_key] = display_name
-            
-            # Add special case for changing Accumulated values
-            self._devices["accumulated_energy"] = "Change Accumulated Energy Sensors"
-
         _LOGGER.debug("Loaded devices for selection: %s", self._devices)
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None):
-        """Initial handler for device reconfiguration options."""
-        return await self.async_step_select_device()
+        """Choose device configuration or integration display settings."""
+        return self.async_show_menu(
+            step_id="init", menu_options=["select_device", "display_settings", "power_flow_settings"],
+        )
+
+    async def async_step_power_flow_settings(self, user_input=None) -> ConfigFlowResult:
+        """Configure binary indicators without modifying readings or device data."""
+        current = dict(self.config_entry.options)
+        errors = {}
+        if user_input is not None:
+            current.update(user_input)
+            enabled = user_input.get(CONF_POWER_FLOW_HYSTERESIS) is True
+            checked = power_flow_thresholds(current)
+            if enabled and checked is None:
+                errors["base"] = "invalid_power_flow_thresholds"
+            else:
+                options = dict(self.config_entry.options)
+                for key in (CONF_POWER_FLOW_HYSTERESIS, CONF_POWER_FLOW_ON_W, CONF_POWER_FLOW_OFF_W):
+                    options.pop(key, None)
+                if enabled:
+                    assert checked is not None
+                    options.update({CONF_POWER_FLOW_HYSTERESIS: True,
+                                    CONF_POWER_FLOW_ON_W: float(checked[0]),
+                                    CONF_POWER_FLOW_OFF_W: float(checked[1])})
+                return self.async_create_entry(title="", data=options)
+        thresholds = power_flow_thresholds({**current, CONF_POWER_FLOW_HYSTERESIS: True})
+        on, off = thresholds if thresholds is not None else (DEFAULT_POWER_FLOW_ON_W, DEFAULT_POWER_FLOW_OFF_W)
+        return self.async_show_form(
+            step_id="power_flow_settings",
+            data_schema=probatio.Schema({
+                probatio.Required(CONF_POWER_FLOW_HYSTERESIS, default=current.get(CONF_POWER_FLOW_HYSTERESIS) is True): bool,
+                probatio.Required(CONF_POWER_FLOW_ON_W, default=float(on)): probatio.All(probatio.Coerce(float), probatio.Range(min=0, max=1000000)),
+                probatio.Required(CONF_POWER_FLOW_OFF_W, default=float(off)): probatio.All(probatio.Coerce(float), probatio.Range(min=0, max=1000000)),
+            }), errors=errors,
+        )
+
+    async def async_step_display_settings(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Select a display-name language without modifying device settings."""
+        languages = (ENTITY_NAME_LANGUAGE_AUTO, *ENTITY_NAME_LANGUAGES)
+        current = self.config_entry.options.get(CONF_ENTITY_NAME_LANGUAGE, ENTITY_NAME_LANGUAGE_AUTO)
+        if current not in languages:
+            current = ENTITY_NAME_LANGUAGE_AUTO
+        errors = {}
+        if user_input is not None:
+            current = user_input.get(CONF_ENTITY_NAME_LANGUAGE)
+            if current in languages:
+                options = dict(self.config_entry.options)
+                if current == ENTITY_NAME_LANGUAGE_AUTO:
+                    options.pop(CONF_ENTITY_NAME_LANGUAGE, None)
+                else:
+                    options[CONF_ENTITY_NAME_LANGUAGE] = current
+                # OptionsFlow persists this and the existing update listener
+                # reloads once. Do not also update/reload the entry here.
+                return self.async_create_entry(title="", data=options)
+            errors[CONF_ENTITY_NAME_LANGUAGE] = "invalid_entity_name_language"
+            current = ENTITY_NAME_LANGUAGE_AUTO
+        return self.async_show_form(
+            step_id="display_settings",
+            data_schema=probatio.Schema({probatio.Required(CONF_ENTITY_NAME_LANGUAGE, default=current):
+                SelectSelector(SelectSelectorConfig(
+                    options=list(languages), translation_key="entity_name_language",
+                ))}),
+            errors=errors,
+        )
 
     async def async_step_select_device(self, user_input: dict[str, Any] | None = None):
         """Handle selection of which existing device to reconfigure."""
@@ -1076,9 +1209,13 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
 
         if user_input is None:
             # Create schema with device selection
-            schema = vol.Schema(
-                {vol.Required("selected_device"): vol.In(self._devices)}
-            )
+            options = [
+                {"value": key, "label": label}
+                for key, label in self._devices.items()
+            ]
+            schema = probatio.Schema({probatio.Required("selected_device"): SelectSelector(
+                SelectSelectorConfig(options=options, translation_key="configured_device")
+            )})
 
             return self.async_show_form(
                 step_id=STEP_SELECT_DEVICE,
@@ -1116,79 +1253,11 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
             return await self.async_step_accumulated_energy_config()
 
         # Fallback
-        return self.async_abort(reason=f"unknown_device_type: {device_type}")
+        return self.async_abort(reason="unknown_device_type")
     
     async def async_step_accumulated_energy_config(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        """Handle reconfiguration of accumulated energy sensors."""
-        errors = {}
-
-        def generate_accumulated_energy_schema(data_source: Dict):
-            # Define the schema for the accumulated energy sensor configuration
-            schema = {}
-            for sensor, sensor_name in RESETTABLE_SENSORS.items():
-                current_value = self.hass.states.get(sensor)
-                if not current_value:
-                    _LOGGER.debug("Sensor %s not found in states", sensor)
-                    current_value = 0.0
-                else:
-                    val = safe_float(current_value.state)
-                    if val is None or val == "unknown":
-                        current_value = 0.0
-                    else:
-                        current_value = val #* 1000  # Convert to kWh
-                try:
-                    _LOGGER.debug("Current value for %s: %s", sensor, current_value)
-                    schema[vol.Required(sensor, default=data_source.get(sensor, current_value))] = vol.All(
-                        vol.Coerce(float), vol.Range(min=0.0, max=100000000000.000)
-                    )
-                except Exception as e:
-                    _LOGGER.error("Error processing sensor %s: %s", sensor, e)
-            return vol.Schema(schema)
-        
-        if user_input is None:
-            return self.async_show_form(
-                step_id=STEP_ACCUMULATED_ENERGY_CONFIG,
-                data_schema=generate_accumulated_energy_schema(self._data),
-            )
-
-        # Validate the user input and update the configuration
-        errors = {}
-        for sensor in RESETTABLE_SENSORS.keys():
-            if user_input.get(sensor) == "":
-                errors[sensor] = "required value"
-            elif not isinstance(user_input.get(sensor), float):
-                errors[sensor] = "must be a number"
-
-        # If there are errors, show the form again with errors
-        if errors:
-            return self.async_show_form(
-                step_id=STEP_ACCUMULATED_ENERGY_CONFIG,
-                data_schema=generate_accumulated_energy_schema(user_input),
-                errors=errors,
-            )
-
-        # If chose to reset values, save sensor values to reset.
-        values_to_initialize = {}
-        for sensor, value in user_input.items():
-            if sensor in RESETTABLE_SENSORS:
-                values_to_initialize[sensor] = value * 1000000.0  # Convert to MW
-                _LOGGER.debug("Adding %s as init value for %s", value, sensor)
-
-        new_data = dict(self._data) # Start with existing data
-        # Save choice if to migrate data at first run after plant being added.
-        new_data[CONF_VALUES_TO_INIT] = values_to_initialize
-        _LOGGER.debug("Values to init as 0: %s", values_to_initialize)
-
-        # Update data if changed (optional check, keeping existing behavior for now)
-        self.hass.config_entries.async_update_entry(self.config_entry, data=new_data)
-
-        # Save configuration to file
-        self.hass.config_entries._async_schedule_save()
-
-        # Reload the entry to ensure changes take effect
-        await self.hass.config_entries.async_reload(self.config_entry.entry_id)
-
-        return self.async_create_entry(title="Sigenergy", data=new_data)
+        """Reject stale forms for the retired legacy energy adjustment."""
+        return self.async_abort(reason="legacy_energy_adjustment_removed")
 
 
     async def async_step_plant_config(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
@@ -1216,7 +1285,7 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
         # Validate scan intervals
         scan_interval = user_input.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
 
-        if scan_interval < 1:
+        if scan_interval < MIN_SCAN_INTERVAL:
             errors[CONF_SCAN_INTERVAL] = "must_be_at_least_1"
 
         if errors:
@@ -1247,7 +1316,7 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
         # Reload the entry to ensure changes take effect
         await self.hass.config_entries.async_reload(self.config_entry.entry_id)
 
-        return self.async_create_entry(title="Sigenergy", data={})
+        return self.async_create_entry(title="Sigenergy", data=dict(self.config_entry.options))
 
     async def async_step_inverter_config(
         self, user_input: dict[str, Any] | None = None
@@ -1268,14 +1337,14 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
 
         if user_input is None:
             # Create schema dictionary with base fields
-            schema_dict: Dict[Union[vol.Required, vol.Optional], Any] = {
-                vol.Required(
+            schema_dict: Dict[Union[probatio.Required, probatio.Optional], Any] = {
+                probatio.Required(
                     CONF_HOST, default=inverter_details.get(CONF_HOST, "")
                 ): str,
-                vol.Required(
+                probatio.Required(
                     CONF_PORT, default=inverter_details.get(CONF_PORT, DEFAULT_PORT)
                 ): int,
-                vol.Required(
+                probatio.Required(
                     CONF_SLAVE_ID,
                     default=inverter_details.get(
                         CONF_SLAVE_ID, DEFAULT_INVERTER_SLAVE_ID
@@ -1284,9 +1353,9 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
             }
             # Conditionally add the remove option
             if show_remove_option:
-                schema_dict[vol.Optional(CONF_REMOVE_DEVICE, default=False)] = bool
+                schema_dict[probatio.Optional(CONF_REMOVE_DEVICE, default=False)] = bool
 
-            schema = vol.Schema(schema_dict)
+            schema = probatio.Schema(schema_dict)
 
             return self.async_show_form(
                 step_id=STEP_INVERTER_CONFIG,
@@ -1294,14 +1363,14 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
             )
 
         # Create schema with current values that we can return on errors.
-        schema = vol.Schema(
+        schema = probatio.Schema(
             {
-                vol.Optional(CONF_REMOVE_DEVICE, default=False): bool,
-                vol.Required(CONF_HOST, default=user_input.get(CONF_HOST, "")): str,
-                vol.Required(
+                probatio.Optional(CONF_REMOVE_DEVICE, default=False): bool,
+                probatio.Required(CONF_HOST, default=user_input.get(CONF_HOST, "")): str,
+                probatio.Required(
                     CONF_PORT, default=user_input.get(CONF_PORT, DEFAULT_PORT)
                 ): int,
-                vol.Required(
+                probatio.Required(
                     CONF_SLAVE_ID,
                     default=user_input.get(CONF_SLAVE_ID, DEFAULT_INVERTER_SLAVE_ID),
                 ): int,
@@ -1323,13 +1392,16 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
             # Validate host, port, and slave ID
             host_port = user_input.get(CONF_PORT, "")
             host_port_errors = validate_host_port(
-                host_port, user_input.get(CONF_PORT, 0)
+                user_input.get(CONF_HOST), user_input.get(CONF_PORT, 0)
             )
             errors.update(host_port_errors)
 
             # Validate slave ID
             slave_id = user_input.get(CONF_SLAVE_ID)
             errors.update(validate_slave_id(slave_id or 0) or {})
+
+            if not errors and device_address_in_use(self._data, user_input, (CONF_INVERTER_CONNECTIONS, inverter_name)):
+                errors[CONF_SLAVE_ID] = "device_address_in_use"
 
             if errors:
                 return self.async_show_form(
@@ -1348,6 +1420,9 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
                 ),
             }
 
+            if new_connection == inverter_details:
+                return self.async_create_entry(title="Sigenergy", data=dict(self.config_entry.options))
+
             # If the inverter connections have changed
             if new_connection != inverter_details:
                 # Update the inverter configuration
@@ -1363,11 +1438,10 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
         # Update the configuration entry (Ensure correct arguments and remove duplicate)
         self.hass.config_entries.async_update_entry(self.config_entry, data=new_data)
 
-        # Wipe all old entities and devices
-        _LOGGER.debug(
-            "Inverter config updated (removed), removing existing devices/entities before reload."
-        )
-        await self._async_remove_devices_and_entities(inverter_name)
+        # Address changes keep registry identities and customizations. Cleanup
+        # is reserved for an explicit removal of this device and its children.
+        if user_input.get(CONF_REMOVE_DEVICE, False):
+            await self._async_remove_devices_and_entities(DEVICE_TYPE_INVERTER, inverter_name)
 
         # Save configuration to file
         self.hass.config_entries._async_schedule_save()
@@ -1375,7 +1449,7 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
         # Reload the entry to ensure changes take effect
         await self.hass.config_entries.async_reload(self.config_entry.entry_id)
 
-        return self.async_create_entry(title="Sigenergy", data={})
+        return self.async_create_entry(title="Sigenergy", data=dict(self.config_entry.options))
 
     async def async_step_ac_charger_config(
         self, user_input: dict[str, Any] | None = None
@@ -1392,17 +1466,17 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
 
         if user_input is None:
             # Create schema with current values
-            schema = vol.Schema(
+            schema = probatio.Schema(
                 {
-                    vol.Optional(CONF_REMOVE_DEVICE, default=False): bool,
-                    vol.Required(
+                    probatio.Optional(CONF_REMOVE_DEVICE, default=False): bool,
+                    probatio.Required(
                         CONF_HOST, default=ac_charger_details.get(CONF_HOST, "")
                     ): str,
-                    vol.Required(
+                    probatio.Required(
                         CONF_PORT,
                         default=ac_charger_details.get(CONF_PORT, DEFAULT_PORT),
                     ): int,
-                    vol.Required(
+                    probatio.Required(
                         CONF_SLAVE_ID, default=ac_charger_details.get(CONF_SLAVE_ID, 1)
                     ): int,
                 }
@@ -1414,17 +1488,17 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
             )
 
         # Re-create schema with user input values for error display
-        schema = vol.Schema(
+        schema = probatio.Schema(
             {
-                vol.Optional(
+                probatio.Optional(
                     CONF_REMOVE_DEVICE,
                     default=user_input.get(CONF_REMOVE_DEVICE, False),
                 ): bool,
-                vol.Required(CONF_HOST, default=user_input.get(CONF_HOST, "")): str,
-                vol.Required(
+                probatio.Required(CONF_HOST, default=user_input.get(CONF_HOST, "")): str,
+                probatio.Required(
                     CONF_PORT, default=user_input.get(CONF_PORT, DEFAULT_PORT)
                 ): int,
-                vol.Required(
+                probatio.Required(
                     CONF_SLAVE_ID, default=user_input.get(CONF_SLAVE_ID, 1)
                 ): int,
             }
@@ -1445,13 +1519,16 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
             # Validate host, port, and slave ID
             host_port = user_input.get(CONF_PORT, "")
             host_port_errors = validate_host_port(
-                host_port, user_input.get(CONF_PORT, 0)
+                user_input.get(CONF_HOST), user_input.get(CONF_PORT, 0)
             )
             errors.update(host_port_errors)
 
             # Validate slave ID
             slave_id = user_input.get(CONF_SLAVE_ID)
             errors.update(validate_slave_id(slave_id or 0) or {})
+
+            if not errors and device_address_in_use(self._data, user_input, (CONF_AC_CHARGER_CONNECTIONS, ac_charger_name)):
+                errors[CONF_SLAVE_ID] = "device_address_in_use"
 
             if errors:
                 return self.async_show_form(
@@ -1467,6 +1544,9 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
                 CONF_SLAVE_ID: slave_id,
             }
 
+            if new_connection == ac_charger_details:
+                return self.async_create_entry(title="Sigenergy", data=dict(self.config_entry.options))
+
             # If the AC Charger connection has changed
             if new_connection != ac_charger_details:
                 new_ac_charger_connections = dict(ac_charger_connections)
@@ -1479,8 +1559,8 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
         # Update the configuration entry (Ensure correct arguments and remove duplicate)
         self.hass.config_entries.async_update_entry(self.config_entry, data=new_data)
 
-        # Wipe all old entities and devices
-        await self._async_remove_devices_and_entities(ac_charger_name)
+        if user_input.get(CONF_REMOVE_DEVICE, False):
+            await self._async_remove_devices_and_entities(DEVICE_TYPE_AC_CHARGER, ac_charger_name)
 
         # Save configuration to file
         self.hass.config_entries._async_schedule_save()
@@ -1488,16 +1568,16 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
         # Reload the entry to ensure changes take effect
         await self.hass.config_entries.async_reload(self.config_entry.entry_id)
 
-        return self.async_create_entry(title="Sigenergy", data={})
+        return self.async_create_entry(title="Sigenergy", data=dict(self.config_entry.options))
 
     async def async_step_dc_charger_config(
         self, user_input: dict[str, Any] | None = None
     ):
         """Handle reconfiguration of an existing DC charger device."""
         if user_input is None:
-            schema = vol.Schema(
+            schema = probatio.Schema(
                 {
-                    vol.Optional(CONF_REMOVE_DEVICE, default=False): bool,
+                    probatio.Optional(CONF_REMOVE_DEVICE, default=False): bool,
                 }
             )
 
@@ -1542,7 +1622,7 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
                 "Inverter config updated (removed), "
                 "removing existing devices/entities before reload."
             )
-            await self._async_remove_devices_and_entities(f"{inverter_name} DC Charger")
+            await self._async_remove_devices_and_entities(DEVICE_TYPE_DC_CHARGER, inverter_name)
 
             # Save configuration to file
             self.hass.config_entries._async_schedule_save()
@@ -1550,7 +1630,7 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
             # Reload the entry to ensure changes take effect
             await self.hass.config_entries.async_reload(self.config_entry.entry_id)
 
-            return self.async_create_entry(title="Sigenergy", data={})
+            return self.async_create_entry(title="Sigenergy", data=dict(self.config_entry.options))
 
         # Handle non-removal case (no changes, but still cleanup before returning)
         _LOGGER.debug(
@@ -1558,23 +1638,20 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
         )
 
         return self.async_create_entry(
-            title="", data={}
+            title="", data=dict(self.config_entry.options)
         )  # Existing return for non-removal
 
     async def _async_remove_devices_and_entities(
-        self, device_name: str | None = None
+        self, device_type: str, device_name: str
     ) -> None:
-        """Remove all devices and entities associated with this config entry."""
+        """Remove only the explicitly selected device subtree for this entry."""
         device_registry = async_get_device_registry(self.hass)
         entity_registry = async_get_entity_registry(self.hass)
 
-        _LOGGER.info(
-            "Removing all devices and entities for config entry %s prior to reload",
-            self.config_entry.entry_id,
-        )
-        devices_in_config = async_entries_for_config_entry(
-            device_registry, self.config_entry.entry_id
-        )
+        devices_in_config = [
+            device for device in async_entries_for_config_entry(device_registry, self.config_entry.entry_id)
+            if device.config_entry_id == self.config_entry.entry_id
+        ]
 
         if not devices_in_config:
             _LOGGER.debug(
@@ -1583,15 +1660,14 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
             )
             return
 
-        _LOGGER.debug("Found total of %d devices.", len(devices_in_config))
-
-        for device_entry in devices_in_config:
-            if (
-                device_name
-                and device_entry.name
-                and not device_entry.name.startswith(device_name)
-            ):
-                continue
+        identifier = f"{self.config_entry.entry_id}_{generate_device_id(device_name)}"
+        if device_type == DEVICE_TYPE_DC_CHARGER:
+            identifier += "_dc_charger"
+        elif device_type not in (DEVICE_TYPE_INVERTER, DEVICE_TYPE_AC_CHARGER):
+            return
+        devices = {device.id: device for device in devices_in_config}
+        for device_id in removal_device_ids(devices_in_config, (DOMAIN, identifier)):
+            device_entry = devices[device_id]
             entity_entries = async_entries_for_device(
                 entity_registry, device_entry.id, include_disabled_entities=True
             )
@@ -1603,10 +1679,12 @@ class SigenergyOptionsFlowHandler(config_entries.OptionsFlow):
                 device_entry.name or "",
             )
             for entity_entry in entity_entries:
-                _LOGGER.debug("Removing entity: %s", entity_entry.entity_id)
-                entity_registry.async_remove(entity_entry.entity_id)
+                if entity_entry.config_entry_id == self.config_entry.entry_id:
+                    entity_registry.async_remove(entity_entry.entity_id)
 
-            _LOGGER.debug("Removing device: %s", device_entry.id)
+            if any(entity.config_entry_id != self.config_entry.entry_id for entity in entity_entries):
+                _LOGGER.warning("Keeping registry device %s because another entry still has entities on it", device_entry.id)
+                continue
             device_registry.async_remove_device(device_entry.id)
 
         _LOGGER.info(

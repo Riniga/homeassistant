@@ -15,6 +15,9 @@ CONF_SLAVE_ID = "slave_id"
 CONF_PLANT_ID = "plant_id"
 CONF_PLANT_CONNECTION = "plant_connection"
 CONF_SCAN_INTERVAL = "scan_interval"
+CONF_ENTITY_NAME_LANGUAGE = "entity_name_language"
+ENTITY_NAME_LANGUAGE_AUTO = "auto"
+ENTITY_NAME_LANGUAGES = ("da", "de", "en", "es", "fi", "fr", "it", "nb", "nl", "pl", "sv")
 CONF_INVERTER_COUNT = "inverter_count"
 CONF_INVERTER_SLAVE_ID = "inverter_slave_ids"
 CONF_INVERTER_CONNECTIONS = "inverter_connections"
@@ -24,7 +27,6 @@ CONF_DC_CHARGER_CONNECTIONS = "dc_charger_connections"
 CONF_DEVICE_TYPE = "device_type"
 CONF_PARENT_DEVICE_ID = "parent_device_id"
 CONF_VALUES_TO_INIT = "values_to_initialize"
-STEP_ACCUMULATED_ENERGY_CONFIG = "accumulated_energy_config"
 
 # Default names
 DEFAULT_INVERTER_NAME = "Sigen Inverter"
@@ -60,12 +62,16 @@ DEFAULT_PORT = 502
 DEFAULT_PLANT_SLAVE_ID = 247  # Plant address
 DEFAULT_INVERTER_SLAVE_ID = 1  # Default Inverter address
 DEFAULT_SCAN_INTERVAL = 5
+MIN_SCAN_INTERVAL = 1
 DEFAULT_INVERTER_COUNT = 1
 DEFAULT_READ_ONLY = True  # Default to read-only mode
 DEFAULT_MIN_INTEGRATION_TIME = 1  # Minimum integration time in seconds
 
 # Platforms
 PLATFORMS = ["sensor", "switch", "select", "number", "binary_sensor", "button"]
+
+# Actions
+SERVICE_CLEAR_POWER_LIMIT = "clear_power_limit"
 
 # Device types
 DEVICE_TYPE_NEW_PLANT = "new_plant"
@@ -81,22 +87,3 @@ FUNCTION_READ_HOLDING_REGISTERS = 3
 FUNCTION_READ_INPUT_REGISTERS = 4
 FUNCTION_WRITE_REGISTER = 6
 FUNCTION_WRITE_REGISTERS = 16
-
-# Define a constant for the entity ID used to detect legacy YAML configuration
-LEGACY_YAML_TEST_ENTITY_ID = "sensor.sigen_accumulated_energy_consumption"
-
-
-# Map of new sensor keys to old legacy YAML entity IDs for migration
-LEGACY_SENSOR_MIGRATION_MAP = {
-    "sensor.sigen_plant_accumulated_pv_energy": "sensor.sigen_accumulated_pv_energy_production",
-    "sensor.sigen_plant_accumulated_consumed_energy": "sensor.sigen_accumulated_energy_consumption",
-    "sensor.sigen_plant_accumulated_grid_import_energy": "sensor.sigen_accumulated_grid_energy_import",
-    "sensor.sigen_plant_accumulated_grid_export_energy": "sensor.sigen_accumulated_grid_energy_export",
-}
-
-RESETTABLE_SENSORS =  {
-    "sensor.sigen_plant_accumulated_pv_energy": "Plant Accumulated PV Energy",
-    "sensor.sigen_plant_accumulated_consumed_energy": "Plant Accumulated Consumed Energy",
-    "sensor.sigen_plant_accumulated_grid_import_energy": "Plant Accumulated Grid Import Energy",
-    "sensor.sigen_plant_accumulated_grid_export_energy": "Plant Accumulated Grid Export Energy",
-}

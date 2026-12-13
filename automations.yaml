@@ -49,15 +49,12 @@
   description: ''
   triggers:
   - trigger: time
-    at: 05:50:00
+    at: 06:50:00
   conditions:
   - condition: time
     weekday:
-    - mon
-    - tue
-    - wed
-    - thu
-    - fri
+    - sat
+    - sun
   - condition: sun
     before: sunrise
   actions:
@@ -262,4 +259,27 @@
       - target:
           entity_id: light.vagguttag_kattrum_tretakt
         action: light.turn_off
+  mode: single
+- id: '1797059395800'
+  alias: Timer Helg morgon
+  description: ''
+  triggers:
+  - trigger: time
+    at: 05:50:00
+  conditions:
+  - condition: time
+    weekday:
+    - mon
+    - tue
+    - wed
+    - thu
+    - fri
+  - condition: sun
+    before: sunrise
+  actions:
+  - action: scene.turn_on
+    metadata: {}
+    target:
+      entity_id: scene.julbelysning
+    data: {}
   mode: single

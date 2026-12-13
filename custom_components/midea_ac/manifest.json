@@ -1,6 +1,9 @@
 {
   "domain": "midea_ac",
   "name": "Midea Smart AC",
+  "categories": [
+    "climate"
+  ],
   "codeowners": [
     "@mill1000"
   ],
@@ -13,8 +16,7 @@
     "msmart"
   ],
   "requirements": [
-    "msmart-ng==2026.9.0",
-    "pyyaml"
+    "msmart-ng==2026.11.1"
   ],
-  "version": "2026.9.0"
+  "version": "2026.11.1"
 }
