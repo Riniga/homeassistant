@@ -8,7 +8,7 @@ Restore Home Assistant's access to the devices behind the two SmartThings hubs, 
 
 * A local Zigbee network run by Home Assistant, using a SONOFF Dongle Max (Dongle-M) and Zigbee2MQTT.
 * Four existing Zigbee devices moved from SmartThings: bathroom fan outlet, living room outlet, living room climate sensor, and basement smoke detector.
-* Two Aeotec MultiSensor 6 units (Z-Wave Plus) replaced with Zigbee sensors: food cellar and bedroom.
+* Two Aeotec MultiSensor 6 units (Z-Wave Plus) moved to the existing TellStick ZNet Lite v2: food cellar and bedroom. They still reach Home Assistant through Telldus' cloud.
 * Automations, scenes, and dashboards updated to match.
 
 ## Acceptance Criteria
@@ -19,12 +19,12 @@ Restore Home Assistant's access to the devices behind the two SmartThings hubs, 
 - [ ] The evening lighting scenes control the living room outlet and no longer reference a missing entity.
 - [ ] A smoke detector self-test is visible in Home Assistant.
 - [ ] Bedroom and food cellar temperature and humidity are shown on the dashboards.
-- [ ] The migrated devices still work in Home Assistant with the internet connection disconnected.
+- [ ] The migrated Zigbee devices still work in Home Assistant with the internet connection disconnected.
 - [ ] No Zigbee network key or other secret is tracked by Git.
 
 ## Status
 
-Todo. Coordinator ordered 2026-12-13. See `docs/plans/003-local-zigbee-migration.plan.md`.
+In progress. Devices moved 2026-12-14; deployment and verification remain. See `docs/plans/003-local-zigbee-migration.plan.md`.
 
 ## Out of Scope
 

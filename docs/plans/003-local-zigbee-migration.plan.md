@@ -6,6 +6,24 @@ Implement MVP 3 (`docs/mvp/003-local-zigbee-migration.md`): move the Zigbee devi
 
 This work is not on the current roadmap. It is forced by an external deadline, 2026-12-15, and takes priority over the Energy dashboard.
 
+## Status
+
+**2026-12-14: devices moved, configuration updated, not yet deployed or verified.** The phases below were planned around the Dongle Max and were brought forward. What differs from them:
+
+* **Coordinator:** an existing ConBee II runs Zigbee2MQTT until the Dongle Max arrives. The Zigbee devices will probably need pairing again at that switch.
+* **Zigbee devices:** all four are paired, including the smoke detector, which was moved earlier than phase 4 planned.
+* **Multisensors:** the Aeotec units were kept and paired with the existing TellStick ZNet Lite v2 over Z-Wave, instead of being replaced. The Home Assistant integration polls once a minute, so food cellar motion can be delayed. Tamper and battery values are not available.
+* **Food cellar light:** moved from the Verisure outlet to the 433 MHz outlet `switch.matkallare_outlet_ledbelysning_telldus`, which gives no feedback on its real state.
+* **Smoke alert:** a new automation notifies two phones. It is an ordinary notification and may be silenced by Do Not Disturb.
+
+Remaining:
+
+- [ ] Deploy, and run the verification steps of phases 2 to 5.
+- [ ] Test the smoke notification.
+- [ ] Switch to the Dongle Max.
+- [ ] Consider Telldus' local API, and a local Telldus event for the food cellar light.
+- [ ] Phase 6.
+
 ## Assumptions
 
 * **Coordinator:** SONOFF Dongle Max (Dongle-M), ordered 2026-12-13. Connected by USB first; Ethernet is the fallback if range is poor. Not Wi-Fi, which Zigbee2MQTT advises against.
@@ -28,16 +46,18 @@ This work is not on the current roadmap. It is forced by an external deadline, 2
 
 The fan goes first because it has the greatest consequence. Outlets go before battery devices because they extend the mesh. Devices 5 and 6 depend on a purchase and can move ahead of the smoke detector if the sensors arrive early.
 
-### Entity IDs
+### Names and Entity IDs
 
-* Keep an existing entity ID when the new entity has the same domain. Dashboards then need no change.
-* SmartThings exposes the outlets as `light`. Zigbee2MQTT is expected to expose them as `switch`, and a domain cannot be renamed. Plan for these, and confirm after pairing:
+* **Device name:** `Room.Type.Function.System`, the pattern most existing devices follow, for example `Vardagsrum.Outlet.Skänklampa.Zigbee`.
+* **Entity ID:** the one Home Assistant derives from the device name.
+* **Exception:** keep an existing entity ID when the domain is unchanged and other configuration uses it. Dashboards and history then need no change.
+* SmartThings exposes the outlets as `light`. Zigbee2MQTT is expected to expose them as `switch`. A domain cannot be renamed, so these references must change anyway and get the new name. Confirm each ID after pairing:
 
-  | Old | New |
+  | Old | Expected new |
   | --- | --- |
-  | `light.vagguttag_kattrum_tretakt` | `switch.vagguttag_kattrum_tretakt` |
-  | `light.vagguttag_vardagsrum_inspelning` | `switch.vagguttag_vardagsrum_inspelning` |
-  | `sensor.sensor_kallarhall_rokdetektor_rokdetektor` | `binary_sensor.sensor_kallarhall_rokdetektor_rok` |
+  | `light.vagguttag_kattrum_tretakt` | `switch.kattrum_outlet_badrumsflakt_zigbee` |
+  | `light.vagguttag_vardagsrum_inspelning` | `switch.vardagsrum_outlet_skanklampa_zigbee` |
+  | `sensor.sensor_kallarhall_rokdetektor_rokdetektor` | A `binary_sensor` for smoke, ID set after pairing |
 
 ## Proposed File Changes
 
