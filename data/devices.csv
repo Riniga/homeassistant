@@ -85,12 +85,6 @@ e715b6f8ac84bd3139281ea598576272,Hall.Robot.Damsugaren.Roborock,roborock-vacuum-
 8ece2dc73876c1f63df9ae0dac358bf2,Kontor.Hub.SmartThings-IoT,SureFlap Hub,kontor,"SAMJIN Co., Ltd.",V3_HUB
 505b3e1585526fb837ec369df6f80889,Kök.Hub.SmartThings-Security,Hub - SmartThings - Larm,kok,"SAMJIN Co., Ltd.",V4_HUB
 203d88e24421351a558b5703f707518d,Kök.Hub.SmartThings-Security,hubv4-04022002128,kok,"SAMJIN Co., Ltd.",V4_HUB
-92a2624ee540dafc1b552b7943553225,Sovrum.Sensor.Multisensor.SmartThings,Sensor - Sovrum - Multisensor,sovrum,,
-e2846d4c3d7d3c63bb481316ee4439df,Matkällaren.Sensor.Multisensor.SmartThings,Sensor - Matkällaren - Multisensor,matkallare,,
-478c4ddd25726ba256b6844c5385c29d,Källarhall.BinarySensor.Rök.SmartThings,Sensor  - Källarhall - Rökdetektor,kallarhall,LUMI,
-47d7f0482e58d1b6d5bd6edf1530218c,Kattrum.Outlet.Badrumsfläkt.SmartThings,Vägguttag - Kattrummet - Tretakt,kattrum,IKEA of Sweden,
-12bb0e782212c8130498badd2542771f,Vardagsrum.Sensor.Klimat.Smarthings,Sensor - Kontor - Luftkvalitet,vardagsrum,IKEA of Sweden,
-04033cd907d16b1ae2ddcbeb39ce4efe,Vardagsrum.Outlet.Skänklampa.SmartThings,Vägguttag - Vardagsrum - Inspelning,vardagsrum,IKEA of Sweden,
 73192775411568542446392ff43adbcf,,Dimmer - Tvrum - Taklampa,tv_rum,Plejd,DIM-01
 2b21993456a43c536baaf2a905ed5e9f,,Dimmer - Kontor - Taklampa,kontor,Plejd,DIM-01
 7597ebdad1d7cfd86cba027797b5c392,,tv,,Unknown manufacturer,OLED55G36LA
@@ -106,7 +100,7 @@ a70fe5a1d5af41a960c4b1493a55c486,Felix.Sensor.Klimat.Telldus,Felix,felix_rum,Fin
 e1dd40b32470a11f55f2d86fd32c5b87,Switch.02.Telldus,cleveriq02,,Kangtai,Selflearning:Cleverio
 e193d862b24bbabdcc473d7a68cdfb80,,cleveriq04,,Kangtai,Selflearning:Cleverio
 caf7b0fe0b2031f80ab63f7eabeebe98,Tvättstuga.Sensor.Klimat.Telldus,Tvättstuga,tvattstuga,Fineoffset,Temperaturehumidity
-6e19bb312b4da6e625d9668463f3f5d6,,cleveriq03,,Kangtai,Selflearning:Cleverio
+6e19bb312b4da6e625d9668463f3f5d6,Matkällare.Outlet.Ledbelysning.Telldus,cleveriq03,,Kangtai,Selflearning:Cleverio
 90684d696feabefa429d5f5be305055b,Vind.Sensor.Klimat.Telldus,Vind,vind,Fineoffset,Temperaturehumidity
 578b1e1ba66827682198f0b08345521d,felix.climate.radiator.adax,Felix radiator,felix_rum,Adax,
 1bbc7d661ba26c7648d0d4063dd1f65e,,Fåret Shaun,,Gardena,GARDENA smart Mower
@@ -149,7 +143,7 @@ abd9a42ae900c5e8cf9eef6ae80299d0,,Plejd-Gateway,,IEEE Registration Authority,
 271595be24bd32070db4f5aa873ce6ce,,Chromecast,felix_rum,Google Inc.,Chromecast
 447b85c9d881a86cd6d09662fc33a65c,,Kök,kok,SONOS,Bookshelf
 46162568d0ad994c680575bc41f64b01,,MacBook Pro som tillhör Leo,,Apple,"MacBook Pro (MacBookPro18,1)"
-12181ff10f185244e1e6176d9b58002b,,[LG] webOS TV OLED55G36LA,tv_rum,LG,OLED55G36LA
+12181ff10f185244e1e6176d9b58002b,,tv,tv_rum,LG,OLED55G36LA
 c5a70408c6906e2c83f719e09cc22d8a,,Sovrum,kallare,Unknown manufacturer,Marshall Acton II
 5e819c146b77f21ed384e7d34e557b03,,Plejd Gateway EEC25BDEC78B,kontor,Plejd,GWY-01
 cdb0258b32d049c8d778fbd10c2b8582,,Dimmer - Tvrum - Taklampa - Tvrum,tv_rum,Plejd,DIM-01
@@ -202,6 +196,21 @@ e14a291956b97f1b797b7210ece790ab,,iPhone,,,
 3779b1bda539f371ee5c9fa70070e5f2,,Rickards telefon,,,
 c84a780e6921bb1212899e347fec00e0,,iPhone,,,
 6ec35f856d6963d17ba268a85db22960,,Alexanders-A36,,,
+5dadbccdc3393b5892dd1b72f8a859a2,,iPhone,,,
+15c00aba15e3dcd7829280205c45a2b7,,,,,
+2a01723245edb4b9b5832b3c95c2940e,,,,,
+aeec03b2b5556150beaa23cb8107606e,,,,,
+86f73584b43462bee588b0da54a5f60d,,Zigbee2MQTT,,Home Assistant App: Zigbee2MQTT,Home Assistant App
+dbf636f6be7322a37c0b139251650853,,Zigbee2MQTT Bridge,,Zigbee2MQTT,Bridge
+e13a699777ebdb6aa5311007262a13af,,Vardagsrum.Outlet.Skänklampa.Zigbee,vardagsrum,IKEA,INSPELNING smart plug
+cb3395ef9791dda5638c97480a3c5ff6,,Kattrum.Outlet.Badrumsfläkt.Zigbee,,IKEA,TRETAKT smart plug
+8b3804f8e80b79e70a4faf6a4cabafa9,,Vardagsrum.Sensor.Klimat.Zigbee,,IKEA,VINDSTYRKA air quality and humidity sensor
+c9d5696a16302c31cf557e75faa2d37e,,Källarhall.BinarySensor.Rök.Zigbee,,Aqara,Smart smoke detector
+4340d377887be25c76efe4e93b1e5011,Sovrum.BinarySensor.Rörelse.Telldus,Sovrum.Sensor.Multisensor.Telldus,,,
+6a328bbe5558332c5cb09ec0ed075ce1,Sovrum.Sensor.Multisensor.Telldus,Sovrum.Sensor.Multisensor.Telldus,,Zwave,0086-0002-0064
+5d3ba026b264ab476ae28560965c6402,Matkällare.BinarySensor.Rörelse.Telldus,Matkällare.Sensor.Multisensor.Telldus,,,
+19cd6c2604a333d265689584cebd95e6,,Matkällare.Sensor.Multisensor.Telldus,,Zwave,0086-0002-0064
+eb76ddf3fb95072d4e997290960b1e3d,,cleveriq02,,,
 2b2846f84816265a4b2b3c8bdbe99a74,,Port 1,,,
 a8c4b915b3be052ae39c04caded9c07a,,Port 2,,,
 da29e8c69b75f3fc2fedead88b457336,,Port 3,,,

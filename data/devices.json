@@ -370,12 +370,12 @@
     "config_subentry_id": null,
     "connections": [
       [
-        "mac",
-        "54:2a:1b:5e:b4:3c"
-      ],
-      [
         "upnp",
         "uuid:RINCON_542A1B5EB43C01400"
+      ],
+      [
+        "mac",
+        "54:2a:1b:5e:b4:3c"
       ]
     ],
     "created_at": 0.0,
@@ -2181,7 +2181,12 @@
     },
     "config_entry_id": "89fa95060d18df7ed3398d2f8daa5d15",
     "config_subentry_id": null,
-    "connections": [],
+    "connections": [
+      [
+        "upnp",
+        "uuid:066766b0-83e3-5825-7536-03cd7bff6888"
+      ]
+    ],
     "created_at": 1733509053.933743,
     "disabled_by": null,
     "entry_type": null,
@@ -2197,7 +2202,7 @@
     "manufacturer": "Google Inc.",
     "model": "Chromecast",
     "model_id": null,
-    "modified_at": 1733509053.933923,
+    "modified_at": 1797250886.329893,
     "name_by_user": null,
     "name": "Chromecast",
     "next_name_part": null,
@@ -2383,12 +2388,12 @@
     "config_subentry_id": null,
     "connections": [
       [
-        "zigbee",
-        "00:17:88:01:05:57:86:07"
-      ],
-      [
         "mac",
         "ec:b5:fa:97:86:07"
+      ],
+      [
+        "zigbee",
+        "00:17:88:01:05:57:86:07"
       ]
     ],
     "created_at": 1736262603.87738,
@@ -2410,14 +2415,14 @@
     "manufacturer": "Signify Netherlands B.V.",
     "model": "Hue Bridge",
     "model_id": "BSB002",
-    "modified_at": 1797055003.721704,
+    "modified_at": 1797254070.183769,
     "name_by_user": null,
     "name": "Hue Bridge",
     "next_name_part": "area",
     "parent_device_id": null,
     "primary_config_entry": "01JH0N1MT8NGX6M6S1VFG2Q5ZC",
     "serial_number": null,
-    "sw_version": "6.6.1978753000",
+    "sw_version": "6.7.1978827000",
     "via_device_id": null
   },
   {
@@ -3370,12 +3375,12 @@
         "68:3a:48:50:14:84"
       ],
       [
-        "zigbee",
-        "d0:52:a8:fe:62:aa:00:01"
-      ],
-      [
         "bluetooth",
         "68:3a:48:50:14:87"
+      ],
+      [
+        "zigbee",
+        "d0:52:a8:fe:62:aa:00:01"
       ],
       [
         "mac",
@@ -3445,260 +3450,6 @@
     "serial_number": null,
     "sw_version": "000.061.00006",
     "via_device_id": null
-  },
-  {
-    "area_id": "sovrum",
-    "configuration_url": "https://account.smartthings.com",
-    "config_entries": [
-      "ecf14981bbdf7572bace3990a85373a7"
-    ],
-    "config_entries_subentries": {
-      "ecf14981bbdf7572bace3990a85373a7": [
-        null
-      ]
-    },
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "connections": [],
-    "created_at": 1764917751.057978,
-    "disabled_by": null,
-    "entry_type": null,
-    "hw_version": null,
-    "id": "92a2624ee540dafc1b552b7943553225",
-    "identifiers": [
-      [
-        "smartthings",
-        "1e9664c6-eede-41b7-ae2d-72ad31588cd5"
-      ]
-    ],
-    "labels": [],
-    "manufacturer": null,
-    "model": null,
-    "model_id": null,
-    "modified_at": 1772355254.339589,
-    "name_by_user": "Sovrum.Sensor.Multisensor.SmartThings",
-    "name": "Sensor - Sovrum - Multisensor",
-    "next_name_part": "area",
-    "parent_device_id": null,
-    "primary_config_entry": "ecf14981bbdf7572bace3990a85373a7",
-    "serial_number": null,
-    "sw_version": null,
-    "via_device_id": "05d041a8d1fbaff7693ea7a634280474"
-  },
-  {
-    "area_id": "matkallare",
-    "configuration_url": "https://account.smartthings.com",
-    "config_entries": [
-      "ecf14981bbdf7572bace3990a85373a7"
-    ],
-    "config_entries_subentries": {
-      "ecf14981bbdf7572bace3990a85373a7": [
-        null
-      ]
-    },
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "connections": [],
-    "created_at": 1764917751.059461,
-    "disabled_by": null,
-    "entry_type": null,
-    "hw_version": null,
-    "id": "e2846d4c3d7d3c63bb481316ee4439df",
-    "identifiers": [
-      [
-        "smartthings",
-        "d8738c55-cfc0-4f6f-ad28-ec855ce7fefd"
-      ]
-    ],
-    "labels": [],
-    "manufacturer": null,
-    "model": null,
-    "model_id": null,
-    "modified_at": 1772355240.693117,
-    "name_by_user": "Matkällaren.Sensor.Multisensor.SmartThings",
-    "name": "Sensor - Matkällaren - Multisensor",
-    "next_name_part": "area",
-    "parent_device_id": null,
-    "primary_config_entry": "ecf14981bbdf7572bace3990a85373a7",
-    "serial_number": null,
-    "sw_version": null,
-    "via_device_id": "05d041a8d1fbaff7693ea7a634280474"
-  },
-  {
-    "area_id": "kallarhall",
-    "configuration_url": "https://account.smartthings.com",
-    "config_entries": [
-      "ecf14981bbdf7572bace3990a85373a7"
-    ],
-    "config_entries_subentries": {
-      "ecf14981bbdf7572bace3990a85373a7": [
-        null
-      ]
-    },
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "connections": [
-      [
-        "zigbee",
-        "54:ef:44:10:00:e6:77:a8"
-      ]
-    ],
-    "created_at": 1764923154.731346,
-    "disabled_by": null,
-    "entry_type": null,
-    "hw_version": null,
-    "id": "478c4ddd25726ba256b6844c5385c29d",
-    "identifiers": [
-      [
-        "smartthings",
-        "5ef10020-1a67-49f8-96c6-2e1cc6890dae"
-      ]
-    ],
-    "labels": [],
-    "manufacturer": "LUMI",
-    "model": null,
-    "model_id": null,
-    "modified_at": 1797055026.10528,
-    "name_by_user": "Källarhall.BinarySensor.Rök.SmartThings",
-    "name": "Sensor  - Källarhall - Rökdetektor",
-    "next_name_part": "area",
-    "parent_device_id": null,
-    "primary_config_entry": "ecf14981bbdf7572bace3990a85373a7",
-    "serial_number": null,
-    "sw_version": null,
-    "via_device_id": "505b3e1585526fb837ec369df6f80889"
-  },
-  {
-    "area_id": "kattrum",
-    "configuration_url": "https://account.smartthings.com",
-    "config_entries": [
-      "ecf14981bbdf7572bace3990a85373a7"
-    ],
-    "config_entries_subentries": {
-      "ecf14981bbdf7572bace3990a85373a7": [
-        null
-      ]
-    },
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "connections": [
-      [
-        "zigbee",
-        "18:0d:f9:ff:fe:c1:f7:e1"
-      ]
-    ],
-    "created_at": 1764925774.230032,
-    "disabled_by": null,
-    "entry_type": null,
-    "hw_version": null,
-    "id": "47d7f0482e58d1b6d5bd6edf1530218c",
-    "identifiers": [
-      [
-        "smartthings",
-        "df55558b-4336-441c-a2b3-3501b16b4072"
-      ]
-    ],
-    "labels": [],
-    "manufacturer": "IKEA of Sweden",
-    "model": null,
-    "model_id": null,
-    "modified_at": 1797055026.104411,
-    "name_by_user": "Kattrum.Outlet.Badrumsfläkt.SmartThings",
-    "name": "Vägguttag - Kattrummet - Tretakt",
-    "next_name_part": "area",
-    "parent_device_id": null,
-    "primary_config_entry": "ecf14981bbdf7572bace3990a85373a7",
-    "serial_number": null,
-    "sw_version": null,
-    "via_device_id": "05d041a8d1fbaff7693ea7a634280474"
-  },
-  {
-    "area_id": "vardagsrum",
-    "configuration_url": "https://account.smartthings.com",
-    "config_entries": [
-      "ecf14981bbdf7572bace3990a85373a7"
-    ],
-    "config_entries_subentries": {
-      "ecf14981bbdf7572bace3990a85373a7": [
-        null
-      ]
-    },
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "connections": [
-      [
-        "zigbee",
-        "34:8d:13:ff:fe:2a:e0:3a"
-      ]
-    ],
-    "created_at": 1764925774.231462,
-    "disabled_by": null,
-    "entry_type": null,
-    "hw_version": null,
-    "id": "12bb0e782212c8130498badd2542771f",
-    "identifiers": [
-      [
-        "smartthings",
-        "9d648add-5faf-45d5-8a37-0f271012daf7"
-      ]
-    ],
-    "labels": [],
-    "manufacturer": "IKEA of Sweden",
-    "model": null,
-    "model_id": null,
-    "modified_at": 1797055026.106589,
-    "name_by_user": "Vardagsrum.Sensor.Klimat.Smarthings",
-    "name": "Sensor - Kontor - Luftkvalitet",
-    "next_name_part": "area",
-    "parent_device_id": null,
-    "primary_config_entry": "ecf14981bbdf7572bace3990a85373a7",
-    "serial_number": null,
-    "sw_version": null,
-    "via_device_id": "05d041a8d1fbaff7693ea7a634280474"
-  },
-  {
-    "area_id": "vardagsrum",
-    "configuration_url": "https://account.smartthings.com",
-    "config_entries": [
-      "ecf14981bbdf7572bace3990a85373a7"
-    ],
-    "config_entries_subentries": {
-      "ecf14981bbdf7572bace3990a85373a7": [
-        null
-      ]
-    },
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "connections": [
-      [
-        "zigbee",
-        "04:e3:e5:ff:fe:0a:f0:4e"
-      ]
-    ],
-    "created_at": 1764925774.23251,
-    "disabled_by": null,
-    "entry_type": null,
-    "hw_version": null,
-    "id": "04033cd907d16b1ae2ddcbeb39ce4efe",
-    "identifiers": [
-      [
-        "smartthings",
-        "fddc6788-f6f1-4a79-b177-8cff44b3ab7e"
-      ]
-    ],
-    "labels": [],
-    "manufacturer": "IKEA of Sweden",
-    "model": null,
-    "model_id": null,
-    "modified_at": 1797055026.107603,
-    "name_by_user": "Vardagsrum.Outlet.Skänklampa.SmartThings",
-    "name": "Vägguttag - Vardagsrum - Inspelning",
-    "next_name_part": "area",
-    "parent_device_id": null,
-    "primary_config_entry": "ecf14981bbdf7572bace3990a85373a7",
-    "serial_number": null,
-    "sw_version": null,
-    "via_device_id": "05d041a8d1fbaff7693ea7a634280474"
   },
   {
     "area_id": "tv_rum",
@@ -3793,7 +3544,12 @@
     },
     "config_entry_id": "89fa95060d18df7ed3398d2f8daa5d15",
     "config_subentry_id": null,
-    "connections": [],
+    "connections": [
+      [
+        "upnp",
+        "uuid:8d842b62-412e-4173-b5a7-d2f3a32eb449"
+      ]
+    ],
     "created_at": 1768055582.413006,
     "disabled_by": null,
     "entry_type": null,
@@ -3809,7 +3565,7 @@
     "manufacturer": "Unknown manufacturer",
     "model": "OLED55G36LA",
     "model_id": null,
-    "modified_at": 1768055582.413195,
+    "modified_at": 1797149765.643827,
     "name_by_user": null,
     "name": "tv",
     "next_name_part": null,
@@ -4316,8 +4072,8 @@
     "manufacturer": "Kangtai",
     "model": "Selflearning:Cleverio",
     "model_id": null,
-    "modified_at": 1773681443.565583,
-    "name_by_user": null,
+    "modified_at": 1797263702.049863,
+    "name_by_user": "Matkällare.Outlet.Ledbelysning.Telldus",
     "name": "cleveriq03",
     "next_name_part": null,
     "parent_device_id": null,
@@ -5993,9 +5749,9 @@
     "manufacturer": "LG",
     "model": "OLED55G36LA",
     "model_id": null,
-    "modified_at": 1790414920.842143,
+    "modified_at": 1797252301.705696,
     "name_by_user": null,
-    "name": "[LG] webOS TV OLED55G36LA",
+    "name": "tv",
     "next_name_part": "area",
     "parent_device_id": null,
     "primary_config_entry": "01M3EGMAT4HFW36D4F6W6JW6QN",
@@ -8030,6 +7786,591 @@
     "serial_number": null,
     "sw_version": null,
     "via_device_id": null
+  },
+  {
+    "area_id": null,
+    "configuration_url": null,
+    "config_entries": [
+      "01KTE873W3ABE6ZA8Z2C3V6DR1"
+    ],
+    "config_entries_subentries": {
+      "01KTE873W3ABE6ZA8Z2C3V6DR1": [
+        null
+      ]
+    },
+    "config_entry_id": "01KTE873W3ABE6ZA8Z2C3V6DR1",
+    "config_subentry_id": null,
+    "connections": [
+      [
+        "mac",
+        "5e:44:f9:c4:30:c1"
+      ]
+    ],
+    "created_at": 1797178438.256092,
+    "disabled_by": null,
+    "entry_type": null,
+    "hw_version": null,
+    "id": "5dadbccdc3393b5892dd1b72f8a859a2",
+    "identifiers": [],
+    "labels": [],
+    "manufacturer": "",
+    "model": null,
+    "model_id": null,
+    "modified_at": 1797252265.534214,
+    "name_by_user": null,
+    "name": "iPhone",
+    "next_name_part": null,
+    "parent_device_id": null,
+    "primary_config_entry": "01KTE873W3ABE6ZA8Z2C3V6DR1",
+    "serial_number": null,
+    "sw_version": null,
+    "via_device_id": null
+  },
+  {
+    "area_id": null,
+    "configuration_url": null,
+    "config_entries": [
+      "01KTE873W3ABE6ZA8Z2C3V6DR1"
+    ],
+    "config_entries_subentries": {
+      "01KTE873W3ABE6ZA8Z2C3V6DR1": [
+        null
+      ]
+    },
+    "config_entry_id": "01KTE873W3ABE6ZA8Z2C3V6DR1",
+    "config_subentry_id": null,
+    "connections": [
+      [
+        "mac",
+        "04:f0:ee:23:92:1d"
+      ]
+    ],
+    "created_at": 1797247068.777666,
+    "disabled_by": null,
+    "entry_type": null,
+    "hw_version": null,
+    "id": "15c00aba15e3dcd7829280205c45a2b7",
+    "identifiers": [],
+    "labels": [],
+    "manufacturer": "",
+    "model": null,
+    "model_id": null,
+    "modified_at": 1797252265.535776,
+    "name_by_user": null,
+    "name": "",
+    "next_name_part": null,
+    "parent_device_id": null,
+    "primary_config_entry": "01KTE873W3ABE6ZA8Z2C3V6DR1",
+    "serial_number": null,
+    "sw_version": null,
+    "via_device_id": null
+  },
+  {
+    "area_id": null,
+    "configuration_url": null,
+    "config_entries": [
+      "01KTE873W3ABE6ZA8Z2C3V6DR1"
+    ],
+    "config_entries_subentries": {
+      "01KTE873W3ABE6ZA8Z2C3V6DR1": [
+        null
+      ]
+    },
+    "config_entry_id": "01KTE873W3ABE6ZA8Z2C3V6DR1",
+    "config_subentry_id": null,
+    "connections": [
+      [
+        "mac",
+        "1d:e4:88:ee:b1:3c"
+      ]
+    ],
+    "created_at": 1797250848.558,
+    "disabled_by": null,
+    "entry_type": null,
+    "hw_version": null,
+    "id": "2a01723245edb4b9b5832b3c95c2940e",
+    "identifiers": [],
+    "labels": [],
+    "manufacturer": "",
+    "model": null,
+    "model_id": null,
+    "modified_at": 1797250848.567075,
+    "name_by_user": null,
+    "name": "",
+    "next_name_part": null,
+    "parent_device_id": null,
+    "primary_config_entry": "01KTE873W3ABE6ZA8Z2C3V6DR1",
+    "serial_number": null,
+    "sw_version": null,
+    "via_device_id": null
+  },
+  {
+    "area_id": null,
+    "configuration_url": null,
+    "config_entries": [
+      "01KTE873W3ABE6ZA8Z2C3V6DR1"
+    ],
+    "config_entries_subentries": {
+      "01KTE873W3ABE6ZA8Z2C3V6DR1": [
+        null
+      ]
+    },
+    "config_entry_id": "01KTE873W3ABE6ZA8Z2C3V6DR1",
+    "config_subentry_id": null,
+    "connections": [
+      [
+        "mac",
+        "fb:61:78:cf:79:64"
+      ]
+    ],
+    "created_at": 1797250893.286311,
+    "disabled_by": null,
+    "entry_type": null,
+    "hw_version": null,
+    "id": "aeec03b2b5556150beaa23cb8107606e",
+    "identifiers": [],
+    "labels": [],
+    "manufacturer": "",
+    "model": null,
+    "model_id": null,
+    "modified_at": 1797250893.294804,
+    "name_by_user": null,
+    "name": "",
+    "next_name_part": null,
+    "parent_device_id": null,
+    "primary_config_entry": "01KTE873W3ABE6ZA8Z2C3V6DR1",
+    "serial_number": null,
+    "sw_version": null,
+    "via_device_id": null
+  },
+  {
+    "area_id": null,
+    "configuration_url": "homeassistant://config/app/45df7312_zigbee2mqtt",
+    "config_entries": [
+      "366ce4a3e803ba540765edfeae350526"
+    ],
+    "config_entries_subentries": {
+      "366ce4a3e803ba540765edfeae350526": [
+        null
+      ]
+    },
+    "config_entry_id": "366ce4a3e803ba540765edfeae350526",
+    "config_subentry_id": null,
+    "connections": [],
+    "created_at": 1797254920.555108,
+    "disabled_by": null,
+    "entry_type": "service",
+    "hw_version": null,
+    "id": "86f73584b43462bee588b0da54a5f60d",
+    "identifiers": [
+      [
+        "hassio",
+        "45df7312_zigbee2mqtt"
+      ]
+    ],
+    "labels": [],
+    "manufacturer": "Home Assistant App: Zigbee2MQTT",
+    "model": "Home Assistant App",
+    "model_id": null,
+    "modified_at": 1797254920.555296,
+    "name_by_user": null,
+    "name": "Zigbee2MQTT",
+    "next_name_part": null,
+    "parent_device_id": null,
+    "primary_config_entry": "366ce4a3e803ba540765edfeae350526",
+    "serial_number": null,
+    "sw_version": "2.14.4-1",
+    "via_device_id": null
+  },
+  {
+    "area_id": null,
+    "configuration_url": null,
+    "config_entries": [
+      "cd9b972c127248c969851b34e3179c88"
+    ],
+    "config_entries_subentries": {
+      "cd9b972c127248c969851b34e3179c88": [
+        null
+      ]
+    },
+    "config_entry_id": "cd9b972c127248c969851b34e3179c88",
+    "config_subentry_id": null,
+    "connections": [],
+    "created_at": 1797255063.597591,
+    "disabled_by": null,
+    "entry_type": null,
+    "hw_version": "ConBee2/RaspBee2 0x26720700",
+    "id": "dbf636f6be7322a37c0b139251650853",
+    "identifiers": [
+      [
+        "mqtt",
+        "zigbee2mqtt_bridge_0x00212effff0937a6"
+      ]
+    ],
+    "labels": [],
+    "manufacturer": "Zigbee2MQTT",
+    "model": "Bridge",
+    "model_id": null,
+    "modified_at": 1797255063.597876,
+    "name_by_user": null,
+    "name": "Zigbee2MQTT Bridge",
+    "next_name_part": null,
+    "parent_device_id": null,
+    "primary_config_entry": "cd9b972c127248c969851b34e3179c88",
+    "serial_number": null,
+    "sw_version": "2.14.4",
+    "via_device_id": null
+  },
+  {
+    "area_id": "vardagsrum",
+    "configuration_url": null,
+    "config_entries": [
+      "cd9b972c127248c969851b34e3179c88"
+    ],
+    "config_entries_subentries": {
+      "cd9b972c127248c969851b34e3179c88": [
+        null
+      ]
+    },
+    "config_entry_id": "cd9b972c127248c969851b34e3179c88",
+    "config_subentry_id": null,
+    "connections": [],
+    "created_at": 1797256321.265721,
+    "disabled_by": null,
+    "entry_type": null,
+    "hw_version": "1",
+    "id": "e13a699777ebdb6aa5311007262a13af",
+    "identifiers": [
+      [
+        "mqtt",
+        "zigbee2mqtt_0x04e3e5fffe0af04e"
+      ]
+    ],
+    "labels": [],
+    "manufacturer": "IKEA",
+    "model": "INSPELNING smart plug",
+    "model_id": "E22xx",
+    "modified_at": 1797256719.327672,
+    "name_by_user": null,
+    "name": "Vardagsrum.Outlet.Skänklampa.Zigbee",
+    "next_name_part": "area",
+    "parent_device_id": null,
+    "primary_config_entry": "cd9b972c127248c969851b34e3179c88",
+    "serial_number": null,
+    "sw_version": "2.4.45",
+    "via_device_id": "dbf636f6be7322a37c0b139251650853"
+  },
+  {
+    "area_id": null,
+    "configuration_url": null,
+    "config_entries": [
+      "cd9b972c127248c969851b34e3179c88"
+    ],
+    "config_entries_subentries": {
+      "cd9b972c127248c969851b34e3179c88": [
+        null
+      ]
+    },
+    "config_entry_id": "cd9b972c127248c969851b34e3179c88",
+    "config_subentry_id": null,
+    "connections": [],
+    "created_at": 1797257547.575674,
+    "disabled_by": null,
+    "entry_type": null,
+    "hw_version": "1",
+    "id": "cb3395ef9791dda5638c97480a3c5ff6",
+    "identifiers": [
+      [
+        "mqtt",
+        "zigbee2mqtt_0x180df9fffec1f7e1"
+      ]
+    ],
+    "labels": [],
+    "manufacturer": "IKEA",
+    "model": "TRETAKT smart plug",
+    "model_id": "E22x4",
+    "modified_at": 1797263145.75648,
+    "name_by_user": null,
+    "name": "Kattrum.Outlet.Badrumsfläkt.Zigbee",
+    "next_name_part": null,
+    "parent_device_id": null,
+    "primary_config_entry": "cd9b972c127248c969851b34e3179c88",
+    "serial_number": null,
+    "sw_version": "2.4.25",
+    "via_device_id": "dbf636f6be7322a37c0b139251650853"
+  },
+  {
+    "area_id": null,
+    "configuration_url": null,
+    "config_entries": [
+      "cd9b972c127248c969851b34e3179c88"
+    ],
+    "config_entries_subentries": {
+      "cd9b972c127248c969851b34e3179c88": [
+        null
+      ]
+    },
+    "config_entry_id": "cd9b972c127248c969851b34e3179c88",
+    "config_subentry_id": null,
+    "connections": [],
+    "created_at": 1797258021.185686,
+    "disabled_by": null,
+    "entry_type": null,
+    "hw_version": "1",
+    "id": "8b3804f8e80b79e70a4faf6a4cabafa9",
+    "identifiers": [
+      [
+        "mqtt",
+        "zigbee2mqtt_0x348d13fffe2ae03a"
+      ]
+    ],
+    "labels": [],
+    "manufacturer": "IKEA",
+    "model": "VINDSTYRKA air quality and humidity sensor",
+    "model_id": "E2112",
+    "modified_at": 1797263262.324483,
+    "name_by_user": null,
+    "name": "Vardagsrum.Sensor.Klimat.Zigbee",
+    "next_name_part": null,
+    "parent_device_id": null,
+    "primary_config_entry": "cd9b972c127248c969851b34e3179c88",
+    "serial_number": null,
+    "sw_version": "1.0.11",
+    "via_device_id": "dbf636f6be7322a37c0b139251650853"
+  },
+  {
+    "area_id": null,
+    "configuration_url": null,
+    "config_entries": [
+      "cd9b972c127248c969851b34e3179c88"
+    ],
+    "config_entries_subentries": {
+      "cd9b972c127248c969851b34e3179c88": [
+        null
+      ]
+    },
+    "config_entry_id": "cd9b972c127248c969851b34e3179c88",
+    "config_subentry_id": null,
+    "connections": [],
+    "created_at": 1797258318.020741,
+    "disabled_by": null,
+    "entry_type": null,
+    "hw_version": null,
+    "id": "c9d5696a16302c31cf557e75faa2d37e",
+    "identifiers": [
+      [
+        "mqtt",
+        "zigbee2mqtt_0x54ef441000e677a8"
+      ]
+    ],
+    "labels": [],
+    "manufacturer": "Aqara",
+    "model": "Smart smoke detector",
+    "model_id": "JY-GZ-01AQ",
+    "modified_at": 1797258363.577259,
+    "name_by_user": null,
+    "name": "Källarhall.BinarySensor.Rök.Zigbee",
+    "next_name_part": null,
+    "parent_device_id": null,
+    "primary_config_entry": "cd9b972c127248c969851b34e3179c88",
+    "serial_number": null,
+    "sw_version": "Zigbee2MQTT 2.14.4",
+    "via_device_id": "dbf636f6be7322a37c0b139251650853"
+  },
+  {
+    "area_id": null,
+    "configuration_url": null,
+    "config_entries": [
+      "01KKVH3E0QCZT0F4D0R6XAAZJ3"
+    ],
+    "config_entries_subentries": {
+      "01KKVH3E0QCZT0F4D0R6XAAZJ3": [
+        null
+      ]
+    },
+    "config_entry_id": "01KKVH3E0QCZT0F4D0R6XAAZJ3",
+    "config_subentry_id": null,
+    "connections": [],
+    "created_at": 1797259325.727346,
+    "disabled_by": null,
+    "entry_type": null,
+    "hw_version": null,
+    "id": "4340d377887be25c76efe4e93b1e5011",
+    "identifiers": [
+      [
+        "tellduslive",
+        "17194805"
+      ]
+    ],
+    "labels": [],
+    "manufacturer": null,
+    "model": null,
+    "model_id": null,
+    "modified_at": 1797263742.034031,
+    "name_by_user": "Sovrum.BinarySensor.Rörelse.Telldus",
+    "name": "Sovrum.Sensor.Multisensor.Telldus",
+    "next_name_part": null,
+    "parent_device_id": null,
+    "primary_config_entry": "01KKVH3E0QCZT0F4D0R6XAAZJ3",
+    "serial_number": null,
+    "sw_version": null,
+    "via_device_id": "2ff164427d5adfe0ac700e8f181b6876"
+  },
+  {
+    "area_id": null,
+    "configuration_url": null,
+    "config_entries": [
+      "01KKVH3E0QCZT0F4D0R6XAAZJ3"
+    ],
+    "config_entries_subentries": {
+      "01KKVH3E0QCZT0F4D0R6XAAZJ3": [
+        null
+      ]
+    },
+    "config_entry_id": "01KKVH3E0QCZT0F4D0R6XAAZJ3",
+    "config_subentry_id": null,
+    "connections": [],
+    "created_at": 1797259446.426577,
+    "disabled_by": null,
+    "entry_type": null,
+    "hw_version": null,
+    "id": "6a328bbe5558332c5cb09ec0ed075ce1",
+    "identifiers": [
+      [
+        "tellduslive",
+        "_1575615836"
+      ]
+    ],
+    "labels": [],
+    "manufacturer": "Zwave",
+    "model": "0086-0002-0064",
+    "model_id": null,
+    "modified_at": 1797262528.492987,
+    "name_by_user": "Sovrum.Sensor.Multisensor.Telldus",
+    "name": "Sovrum.Sensor.Multisensor.Telldus",
+    "next_name_part": null,
+    "parent_device_id": null,
+    "primary_config_entry": "01KKVH3E0QCZT0F4D0R6XAAZJ3",
+    "serial_number": null,
+    "sw_version": null,
+    "via_device_id": "2ff164427d5adfe0ac700e8f181b6876"
+  },
+  {
+    "area_id": null,
+    "configuration_url": null,
+    "config_entries": [
+      "01KKVH3E0QCZT0F4D0R6XAAZJ3"
+    ],
+    "config_entries_subentries": {
+      "01KKVH3E0QCZT0F4D0R6XAAZJ3": [
+        null
+      ]
+    },
+    "config_entry_id": "01KKVH3E0QCZT0F4D0R6XAAZJ3",
+    "config_subentry_id": null,
+    "connections": [],
+    "created_at": 1797259748.185894,
+    "disabled_by": null,
+    "entry_type": null,
+    "hw_version": null,
+    "id": "5d3ba026b264ab476ae28560965c6402",
+    "identifiers": [
+      [
+        "tellduslive",
+        "17194817"
+      ]
+    ],
+    "labels": [],
+    "manufacturer": null,
+    "model": null,
+    "model_id": null,
+    "modified_at": 1797263763.290188,
+    "name_by_user": "Matkällare.BinarySensor.Rörelse.Telldus",
+    "name": "Matkällare.Sensor.Multisensor.Telldus",
+    "next_name_part": null,
+    "parent_device_id": null,
+    "primary_config_entry": "01KKVH3E0QCZT0F4D0R6XAAZJ3",
+    "serial_number": null,
+    "sw_version": null,
+    "via_device_id": "2ff164427d5adfe0ac700e8f181b6876"
+  },
+  {
+    "area_id": null,
+    "configuration_url": null,
+    "config_entries": [
+      "01KKVH3E0QCZT0F4D0R6XAAZJ3"
+    ],
+    "config_entries_subentries": {
+      "01KKVH3E0QCZT0F4D0R6XAAZJ3": [
+        null
+      ]
+    },
+    "config_entry_id": "01KKVH3E0QCZT0F4D0R6XAAZJ3",
+    "config_subentry_id": null,
+    "connections": [],
+    "created_at": 1797259808.534659,
+    "disabled_by": null,
+    "entry_type": null,
+    "hw_version": null,
+    "id": "19cd6c2604a333d265689584cebd95e6",
+    "identifiers": [
+      [
+        "tellduslive",
+        "_1575615902"
+      ]
+    ],
+    "labels": [],
+    "manufacturer": "Zwave",
+    "model": "0086-0002-0064",
+    "model_id": null,
+    "modified_at": 1797259808.534883,
+    "name_by_user": null,
+    "name": "Matkällare.Sensor.Multisensor.Telldus",
+    "next_name_part": null,
+    "parent_device_id": null,
+    "primary_config_entry": "01KKVH3E0QCZT0F4D0R6XAAZJ3",
+    "serial_number": null,
+    "sw_version": null,
+    "via_device_id": "2ff164427d5adfe0ac700e8f181b6876"
+  },
+  {
+    "area_id": null,
+    "configuration_url": null,
+    "config_entries": [
+      "01KKVH3E0QCZT0F4D0R6XAAZJ3"
+    ],
+    "config_entries_subentries": {
+      "01KKVH3E0QCZT0F4D0R6XAAZJ3": [
+        null
+      ]
+    },
+    "config_entry_id": "01KKVH3E0QCZT0F4D0R6XAAZJ3",
+    "config_subentry_id": null,
+    "connections": [],
+    "created_at": 1797260049.977906,
+    "disabled_by": "user",
+    "entry_type": null,
+    "hw_version": null,
+    "id": "eb76ddf3fb95072d4e997290960b1e3d",
+    "identifiers": [
+      [
+        "tellduslive",
+        "17194820"
+      ]
+    ],
+    "labels": [],
+    "manufacturer": null,
+    "model": null,
+    "model_id": null,
+    "modified_at": 1797260945.444824,
+    "name_by_user": null,
+    "name": "cleveriq02",
+    "next_name_part": null,
+    "parent_device_id": null,
+    "primary_config_entry": "01KKVH3E0QCZT0F4D0R6XAAZJ3",
+    "serial_number": null,
+    "sw_version": null,
+    "via_device_id": "2ff164427d5adfe0ac700e8f181b6876"
   },
   {
     "area_id": null,
