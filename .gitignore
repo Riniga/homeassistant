@@ -10,6 +10,7 @@ secrets.yaml
 
 home-assistant_v2.db*
 zigbee.db
+zigbee2mqtt/
 *.log
 *.log.fault
 
