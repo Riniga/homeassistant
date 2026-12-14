@@ -17,7 +17,7 @@ views:
         entities:
           - entity: binary_sensor.ventilation_gynnsam
             name: Ventilation gynnsam
-          - entity: light.vagguttag_kattrum_tretakt
+          - entity: switch.kattrum_outlet_badrumsflakt_zigbee
             name: Badrumsfläkt / kattrum
           - type: divider
           - entity: sensor.absolut_fuktighet_ute
@@ -74,9 +74,9 @@ views:
           - entity: sensor.tv_rum_luftfuktighet
             name: TV-rum luftfuktighet
           - type: divider
-          - entity: sensor.sensor_sovrum_multisensor_temperatur
+          - entity: sensor.sovrum_sensor_multisensor_telldus_temperatur
             name: Sovrum temperatur
-          - entity: sensor.sensor_sovrum_multisensor_luftfuktighet
+          - entity: sensor.sovrum_sensor_multisensor_telldus_luftfuktighet
             name: Sovrum luftfuktighet
           - type: divider
           - entity: sensor.felix_temperatur
@@ -94,9 +94,9 @@ views:
         title: Källare / förråd / vind
         show_header_toggle: false
         entities:
-          - entity: sensor.sensor_matkallaren_multisensor_temperatur
+          - entity: sensor.matkallare_sensor_multisensor_telldus_temperatur
             name: Matkällare temperatur
-          - entity: sensor.sensor_matkallaren_multisensor_luftfuktighet
+          - entity: sensor.matkallare_sensor_multisensor_telldus_luftfuktighet
             name: Matkällare luftfuktighet
           - type: divider
           - entity: sensor.vind_temperatur
@@ -108,9 +108,9 @@ views:
         title: Luftkvalitet / vardagsrum
         show_header_toggle: false
         entities:
-          - entity: sensor.sensor_kontor_luftkvalitet_temperatur
+          - entity: sensor.vardagsrum_sensor_klimat_zigbee_temperatur
             name: Temperatur
-          - entity: sensor.sensor_kontor_luftkvalitet_luftfuktighet
+          - entity: sensor.vardagsrum_sensor_klimat_zigbee_luftfuktighet
             name: Luftfuktighet
 
       - type: entities
@@ -168,5 +168,5 @@ views:
             name: Felix
           - entity: sensor.vind_luftfuktighet
             name: Vind
-          - entity: sensor.sensor_matkallaren_multisensor_luftfuktighet
+          - entity: sensor.matkallare_sensor_multisensor_telldus_luftfuktighet
             name: Matkällare

@@ -88,26 +88,22 @@ views:
         show_name: true
 
       - type: entities
-        title: Rörelse & sabotage
+        title: Rörelse
         show_header_toggle: false
         entities:
-          - entity: binary_sensor.sensor_sovrum_multisensor_rorelse
+          - entity: binary_sensor.sovrum_binarysensor_rorelse_telldus
             name: Sovrum rörelse
-          - entity: binary_sensor.sensor_sovrum_multisensor_sabotage
-            name: Sovrum sabotage
           - type: divider
-          - entity: binary_sensor.sensor_matkallaren_multisensor_rorelse
+          - entity: binary_sensor.matkallare_binarysensor_rorelse_telldus
             name: Matkällare rörelse
-          - entity: binary_sensor.sensor_matkallaren_multisensor_sabotage
-            name: Matkällare sabotage
 
       - type: entities
         title: Brand & risk
         show_header_toggle: false
         entities:
-          - entity: sensor.sensor_kallarhall_rokdetektor_rokdetektor
+          - entity: binary_sensor.kallarhall_binarysensor_rok_zigbee_rok
             name: Rökdetektor källarhall
-          - entity: sensor.sensor_kallarhall_rokdetektor_batteri
+          - entity: sensor.kallarhall_binarysensor_rok_zigbee_batteri
             name: Batteri rökdetektor
           - type: divider
           - entity: binary_sensor.mo_vattenbrist
@@ -176,5 +172,5 @@ views:
             name: Altandörr vardagsrum
           - entity: binary_sensor.groventre_dorr
             name: Groventré
-          - entity: binary_sensor.sensor_matkallaren_multisensor_rorelse
+          - entity: binary_sensor.matkallare_binarysensor_rorelse_telldus
             name: Matkällare rörelse

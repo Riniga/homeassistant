@@ -41,21 +41,8 @@
     switch.altanen:
       friendly_name: Utomhus.Outlet.Trädbelysning.Verisure
       state: 'on'
-    light.vagguttag_vardagsrum_inspelning:
-      supported_color_modes:
-      - brightness
-      friendly_name: Vardagsrum.Outlet.Granen.SmartThings
-      supported_features: 32
-      color_mode: brightness
-      brightness: 255
-      state: 'on'
-    light.vagguttag_kontor_tretakt:
-      supported_color_modes:
-      - brightness
-      color_mode: brightness
-      brightness: 255
-      friendly_name: Kontor.Outlet.Fönsterlampa.SmartThings
-      supported_features: 32
+    switch.vardagsrum_outlet_skanklampa_zigbee:
+      friendly_name: Vardagsrum.Outlet.Skänklampa.Zigbee
       state: 'on'
     switch.groventre:
       friendly_name: Groventre.Outlet.Fönsterlampa.Verisure
@@ -98,21 +85,8 @@
     switch.altanen:
       friendly_name: Utomhus.Outlet.Trädbelysning.Verisure
       state: 'off'
-    light.vagguttag_kontor_tretakt:
-      supported_color_modes:
-      - brightness
-      color_mode:
-      brightness:
-      friendly_name: Kontor.Outlet.Fönsterlampa.SmartThings
-      supported_features: 32
-      state: 'off'
-    light.vagguttag_vardagsrum_inspelning:
-      supported_color_modes:
-      - brightness
-      friendly_name: Vardagsrum.Outlet.Granen.SmartThings
-      supported_features: 32
-      color_mode:
-      brightness:
+    switch.vardagsrum_outlet_skanklampa_zigbee:
+      friendly_name: Vardagsrum.Outlet.Skänklampa.Zigbee
       state: 'off'
     switch.groventre:
       friendly_name: Groventre.Outlet.Fönsterlampa.Verisure

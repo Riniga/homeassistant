@@ -179,11 +179,7 @@ views:
             name: Dammsugare
           - entity: sensor.kattlucka_battery_level
             name: Kattlucka
-          - entity: sensor.sensor_sovrum_multisensor_batteri
-            name: Sovrum multisensor
-          - entity: sensor.sensor_matkallaren_multisensor_batteri
-            name: Matkällare multisensor
-          - entity: sensor.sensor_kallarhall_rokdetektor_batteri
+          - entity: sensor.kallarhall_binarysensor_rok_zigbee_batteri
             name: Källarhall rökdetektor
 
       - type: entities
@@ -192,14 +188,14 @@ views:
         entities:
           - entity: update.hub_smartthings_larm_firmware
             name: SmartThings hubb
-          - entity: update.sensor_kallarhall_rokdetektor_firmware
+          - entity: update.kallarhall_binarysensor_rok_zigbee
             name: Rökdetektor källarhall
-          - entity: update.vagguttag_kontor_tretakt_firmware
-            name: Vägguttag kontor
-          - entity: update.sensor_kontor_luftkvalitet_firmware
-            name: Luftkvalitet kontor
-          - entity: update.vagguttag_vardagsrum_inspelning_firmware
-            name: Vägguttag vardagsrum
+          - entity: update.kattrum_outlet_badrumsflakt_zigbee
+            name: Badrumsfläkt
+          - entity: update.vardagsrum_sensor_klimat_zigbee
+            name: Klimatsensor vardagsrum
+          - entity: update.vardagsrum_outlet_skanklampa_zigbee
+            name: Skänklampa vardagsrum
 
       - type: history-graph
         title: HA belastning senaste 24h

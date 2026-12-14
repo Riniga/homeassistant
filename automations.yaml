@@ -3,22 +3,15 @@
   description: Tänd LED vid rörelse
   triggers:
   - alias: Motion detected in matkällaren
-    type: motion
-    device_id: e2846d4c3d7d3c63bb481316ee4439df
-    entity_id: df65a6175e5162e62048ecd41d2e20ac
-    domain: binary_sensor
-    trigger: device
-    for:
-      hours: 0
-      minutes: 0
-      seconds: 0
+    trigger: state
+    entity_id: binary_sensor.matkallare_binarysensor_rorelse_telldus
+    to: 'on'
   conditions: []
   actions:
   - alias: turn LED-strip ON in matkällaren
-    type: turn_on
-    device_id: 0fc1548d9a156875fef4d08d3bc30ea2
-    entity_id: bd93ef8c6bda4030167525303c6b6cca
-    domain: switch
+    action: switch.turn_on
+    target:
+      entity_id: switch.matkallare_outlet_ledbelysning_telldus
   mode: single
 - id: '1726205667055'
   alias: Trigger Ingen Rörelse i matkällaren
@@ -27,11 +20,9 @@
     '
   triggers:
   - alias: No motion detected for 1 minut
-    type: no_motion
-    device_id: e2846d4c3d7d3c63bb481316ee4439df
-    entity_id: df65a6175e5162e62048ecd41d2e20ac
-    domain: binary_sensor
-    trigger: device
+    trigger: state
+    entity_id: binary_sensor.matkallare_binarysensor_rorelse_telldus
+    to: 'off'
     for:
       hours: 0
       minutes: 1
@@ -39,10 +30,9 @@
   conditions: []
   actions:
   - alias: Turn LED-strip OFF in matkällaren
-    type: turn_off
-    device_id: 0fc1548d9a156875fef4d08d3bc30ea2
-    entity_id: bd93ef8c6bda4030167525303c6b6cca
-    domain: switch
+    action: switch.turn_off
+    target:
+      entity_id: switch.matkallare_outlet_ledbelysning_telldus
   mode: single
 - id: '1732954083827'
   alias: Timer Vardag morgon
@@ -250,15 +240,15 @@
         id: starta
       sequence:
       - target:
-          entity_id: light.vagguttag_kattrum_tretakt
-        action: light.turn_on
+          entity_id: switch.kattrum_outlet_badrumsflakt_zigbee
+        action: switch.turn_on
     - conditions:
       - condition: trigger
         id: stoppa
       sequence:
       - target:
-          entity_id: light.vagguttag_kattrum_tretakt
-        action: light.turn_off
+          entity_id: switch.kattrum_outlet_badrumsflakt_zigbee
+        action: switch.turn_off
   mode: single
 - id: '1797059395800'
   alias: Timer Helg morgon
@@ -282,4 +272,22 @@
     target:
       entity_id: scene.julbelysning
     data: {}
+  mode: single
+- id: '1797262200000'
+  alias: Larm Rök i källarhallen
+  description: Skicka notis till mobilen när rökdetektorn larmar
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.kallarhall_binarysensor_rok_zigbee_rok
+    to: 'on'
+  conditions: []
+  actions:
+  - action: notify.send_message
+    target:
+      entity_id:
+      - notify.rickard
+      - notify.rickard_2
+    data:
+      title: RÖKLARM
+      message: Rökdetektorn i källarhallen larmar!
   mode: single

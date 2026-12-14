@@ -72,7 +72,7 @@ views:
 
           # Vardagsrum
           - type: state-icon
-            entity: light.vagguttag_vardagsrum_inspelning
+            entity: switch.vardagsrum_outlet_skanklampa_zigbee
             style:
               top: 45%
               left: 75%
@@ -138,13 +138,13 @@ views:
 
           # Sovrum
           - type: state-badge
-            entity: sensor.sensor_sovrum_multisensor_temperatur
+            entity: sensor.sovrum_sensor_multisensor_telldus_temperatur
             style:
               top: 18%
               left: 11%
               transform: translate(-50%, -50%) scale(0.6)
           - type: state-badge
-            entity: sensor.sensor_sovrum_multisensor_luftfuktighet
+            entity: sensor.sovrum_sensor_multisensor_telldus_luftfuktighet
             style:
               top: 18%
               left: 15%
@@ -180,13 +180,13 @@ views:
 
           # Vardagsrum
           - type: state-badge
-            entity: sensor.sensor_kontor_luftkvalitet_temperatur
+            entity: sensor.vardagsrum_sensor_klimat_zigbee_temperatur
             style:
               top: 53%
               left: 73%
               transform: translate(-50%, -50%) scale(0.6)
           - type: state-badge
-            entity: sensor.sensor_kontor_luftkvalitet_luftfuktighet
+            entity: sensor.vardagsrum_sensor_klimat_zigbee_luftfuktighet
             style:
               top: 53%
               left: 77%

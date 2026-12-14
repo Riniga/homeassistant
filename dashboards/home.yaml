@@ -78,7 +78,7 @@ views:
             name: Ute
           - entity: light.kontor
             name: Kontor
-          - entity: light.vagguttag_vardagsrum_inspelning
+          - entity: switch.vardagsrum_outlet_skanklampa_zigbee
             name: Vardagsrum skänklampa
 
       - type: entities
@@ -142,5 +142,5 @@ views:
         entities:
           - entity: binary_sensor.ventilation_gynnsam
             name: Ventilation gynnsam
-          - entity: light.vagguttag_kattrum_tretakt
+          - entity: switch.kattrum_outlet_badrumsflakt_zigbee
             name: Badrumsfläkt / kattrum
