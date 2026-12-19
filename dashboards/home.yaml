@@ -109,19 +109,6 @@ views:
           - entity: sensor.volvo_c40_avstand_till_tomt_batteri
             name: Räckvidd
 
-      - type: entities
-        title: Kök
-        show_header_toggle: false
-        entities:
-          - entity: binary_sensor.kyl_dorr
-            name: Kyl dörr
-          - entity: sensor.kyl_temperatur
-            name: Kyl temperatur
-          - entity: binary_sensor.frys_dorr
-            name: Frys dörr
-          - entity: sensor.frys_temperatur
-            name: Frys temperatur
-
       - type: history-graph
         title: Klimat senaste 24h
         hours_to_show: 24

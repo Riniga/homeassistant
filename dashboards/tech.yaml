@@ -186,8 +186,6 @@ views:
         title: Firmware / enhetsuppdateringar
         show_header_toggle: false
         entities:
-          - entity: update.hub_smartthings_larm_firmware
-            name: SmartThings hubb
           - entity: update.kallarhall_binarysensor_rok_zigbee
             name: Rökdetektor källarhall
           - entity: update.kattrum_outlet_badrumsflakt_zigbee

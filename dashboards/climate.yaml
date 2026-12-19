@@ -113,20 +113,6 @@ views:
           - entity: sensor.vardagsrum_sensor_klimat_zigbee_luftfuktighet
             name: Luftfuktighet
 
-      - type: entities
-        title: Vitvaror
-        show_header_toggle: false
-        entities:
-          - entity: sensor.kyl_temperatur
-            name: Kyl temperatur
-          - entity: number.kyl_maltemperatur
-            name: Kyl måltemperatur
-          - type: divider
-          - entity: sensor.frys_temperatur
-            name: Frys temperatur
-          - entity: number.frys_maltemperatur
-            name: Frys måltemperatur
-
       - type: history-graph
         title: Fuktbalans senaste 24h
         hours_to_show: 24

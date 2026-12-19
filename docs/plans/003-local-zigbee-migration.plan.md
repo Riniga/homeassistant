@@ -170,7 +170,7 @@ Safety device. Do not start until phases 2 and 3 have been stable for at least a
 - [ ] With approval, disconnect the internet briefly and confirm that the migrated devices still work.
 - [ ] Restart Home Assistant with approval and confirm that all devices return.
 - [ ] Search the repository for remaining references to the old entities.
-- [ ] Decide whether to keep the SmartThings integration and the fridge and freezer dashboard rows.
+- [x] Decide whether to keep the SmartThings integration and the fridge and freezer dashboard rows. Decided 2026-12-19: the hubs are unplugged, the integration is removed, and the fridge, freezer, and hub firmware rows are removed from the dashboards.
 - [ ] Run `scripts/export_inventory.py`.
 - [ ] Write ADR 0003, and update the architecture overview, roadmap, and MVP 3.
 - [ ] Confirm that a Home Assistant backup includes the Zigbee2MQTT data.

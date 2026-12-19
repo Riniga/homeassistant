@@ -148,15 +148,6 @@ views:
           - entity: binary_sensor.volvo_c40_taklucka
             name: Taklucka
 
-      - type: entities
-        title: Kyl & frys
-        show_header_toggle: false
-        entities:
-          - entity: binary_sensor.kyl_dorr
-            name: Kyl dörr
-          - entity: binary_sensor.frys_dorr
-            name: Frys dörr
-
       - type: history-graph
         title: Säkerhetshändelser senaste 24h
         hours_to_show: 24
