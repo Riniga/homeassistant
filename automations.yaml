@@ -291,3 +291,22 @@
       title: RÖKLARM
       message: Rökdetektorn i källarhallen larmar!
   mode: single
+- id: '1797262200001'
+  alias: Test Rök i källarhallen
+  description: Skicka notis när rökdetektorn självtestas, så att hela kedjan till
+    mobilen kontrolleras
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.kallarhall_binarysensor_rok_zigbee_test
+    to: 'on'
+  conditions: []
+  actions:
+  - action: notify.send_message
+    target:
+      entity_id:
+      - notify.rickard
+      - notify.rickard_2
+    data:
+      title: Test av rökdetektor
+      message: Självtestet av rökdetektorn i källarhallen nådde Home Assistant.
+  mode: single

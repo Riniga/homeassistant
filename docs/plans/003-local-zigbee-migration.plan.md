@@ -14,7 +14,7 @@ This work is not on the current roadmap. It is forced by an external deadline, 2
 * **Zigbee devices:** all four are paired, including the smoke detector, which was moved earlier than phase 4 planned.
 * **Multisensors:** the Aeotec units were kept and paired with the existing TellStick ZNet Lite v2 over Z-Wave, instead of being replaced. The Home Assistant integration polls once a minute, so food cellar motion can be delayed. Tamper and battery values are not available.
 * **Food cellar light:** moved from the Verisure outlet to the 433 MHz outlet `switch.matkallare_outlet_ledbelysning_telldus`, which gives no feedback on its real state.
-* **Smoke alert:** a new automation notifies two phones. It is an ordinary notification and may be silenced by Do Not Disturb.
+* **Smoke alert:** a new automation notifies two phones. It is an ordinary notification and may be silenced by Do Not Disturb. A second automation notifies the same phones when the detector's self-test runs, so each self-test checks the whole chain from detector to phone.
 
 Remaining:
 
