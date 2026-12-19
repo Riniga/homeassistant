@@ -8,9 +8,9 @@ This work is not on the current roadmap. It is forced by an external deadline, 2
 
 ## Status
 
-**2026-12-14: devices moved, configuration updated, not yet deployed or verified.** The phases below were planned around the Dongle Max and were brought forward. What differs from them:
+**2026-12-19: deployed, and switched to the Dongle Max. Runtime verification is not complete.** The phases below were planned around the Dongle Max and were brought forward. What differs from them:
 
-* **Coordinator:** an existing ConBee II runs Zigbee2MQTT until the Dongle Max arrives. The Zigbee devices will probably need pairing again at that switch.
+* **Coordinator:** an existing ConBee II ran Zigbee2MQTT from 2026-12-14. On 2026-12-19 it was replaced by the Dongle Max over USB (`ember` adapter, EmberZNet 7.4.5). Zigbee2MQTT formed a new network with the same channel and PAN ID, cleared its device list, and removed the devices from Home Assistant. All four devices were paired again. The switch and update entities got their old IDs back automatically; four sensor entities came back with English suffixes and were renamed by hand. The ConBee II is kept as a fallback, with the old Zigbee2MQTT configuration saved on the Pi. LQI after the switch: smoke detector 144, living room outlet 144, climate sensor 136, fan outlet 76.
 * **Zigbee devices:** all four are paired, including the smoke detector, which was moved earlier than phase 4 planned.
 * **Multisensors:** the Aeotec units were kept and paired with the existing TellStick ZNet Lite v2 over Z-Wave, instead of being replaced. The Home Assistant integration polls once a minute, so food cellar motion can be delayed. Tamper and battery values are not available.
 * **Food cellar light:** moved from the Verisure outlet to the 433 MHz outlet `switch.matkallare_outlet_ledbelysning_telldus`, which gives no feedback on its real state.
@@ -18,9 +18,10 @@ This work is not on the current roadmap. It is forced by an external deadline, 2
 
 Remaining:
 
-- [ ] Deploy, and run the verification steps of phases 2 to 5.
+- [x] Deploy.
+- [ ] Run the verification steps of phases 2 to 5 on the Dongle Max.
 - [ ] Test the smoke notification.
-- [ ] Switch to the Dongle Max.
+- [x] Switch to the Dongle Max.
 - [ ] Consider Telldus' local API, and a local Telldus event for the food cellar light.
 - [ ] Phase 6.
 
