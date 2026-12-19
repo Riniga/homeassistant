@@ -138,12 +138,12 @@ c90f9f707d4d64564e94dfe1381f0760,,SEHP5CG62719NX,,,
 489809360c37ab4326cf525bba3341fc,,Hemma,,Netatmo,Home
 d9ba39079429e0074c0c44f1a561f48c,,Music Assistant,,Music Assistant,Home Assistant App
 abd9a42ae900c5e8cf9eef6ae80299d0,,Plejd-Gateway,,IEEE Registration Authority,
-4913ae795f92875e45508bb020edb322,,Vardagsrum,vardagsrum,Google Inc.,Nest Audio
-3d42e57abd1395ae6c2982d39ad21523,,Bastun,kallare,Google Inc.,Google Nest Mini
-271595be24bd32070db4f5aa873ce6ce,,Chromecast,felix_rum,Google Inc.,Chromecast
+4913ae795f92875e45508bb020edb322,,Vardagsrum,vardagsrum,Chromecast,Unknown model
+3d42e57abd1395ae6c2982d39ad21523,,Bastun,kallare,Chromecast,Unknown model
+271595be24bd32070db4f5aa873ce6ce,,Chromecast,felix_rum,Chromecast,Unknown model
 447b85c9d881a86cd6d09662fc33a65c,,Kök,kok,SONOS,Bookshelf
 46162568d0ad994c680575bc41f64b01,,MacBook Pro som tillhör Leo,,Apple,"MacBook Pro (MacBookPro18,1)"
-12181ff10f185244e1e6176d9b58002b,,tv,tv_rum,LG,OLED55G36LA
+12181ff10f185244e1e6176d9b58002b,,[LG] webOS TV OLED55G36LA,tv_rum,LG,OLED55G36LA
 c5a70408c6906e2c83f719e09cc22d8a,,Sovrum,kallare,Unknown manufacturer,Marshall Acton II
 5e819c146b77f21ed384e7d34e557b03,,Plejd Gateway EEC25BDEC78B,kontor,Plejd,GWY-01
 cdb0258b32d049c8d778fbd10c2b8582,,Dimmer - Tvrum - Taklampa - Tvrum,tv_rum,Plejd,DIM-01
@@ -202,15 +202,25 @@ c84a780e6921bb1212899e347fec00e0,,iPhone,,,
 aeec03b2b5556150beaa23cb8107606e,,,,,
 86f73584b43462bee588b0da54a5f60d,,Zigbee2MQTT,,Home Assistant App: Zigbee2MQTT,Home Assistant App
 dbf636f6be7322a37c0b139251650853,,Zigbee2MQTT Bridge,,Zigbee2MQTT,Bridge
-e13a699777ebdb6aa5311007262a13af,,Vardagsrum.Outlet.Skänklampa.Zigbee,vardagsrum,IKEA,INSPELNING smart plug
-cb3395ef9791dda5638c97480a3c5ff6,,Kattrum.Outlet.Badrumsfläkt.Zigbee,,IKEA,TRETAKT smart plug
-8b3804f8e80b79e70a4faf6a4cabafa9,,Vardagsrum.Sensor.Klimat.Zigbee,,IKEA,VINDSTYRKA air quality and humidity sensor
-c9d5696a16302c31cf557e75faa2d37e,,Källarhall.BinarySensor.Rök.Zigbee,,Aqara,Smart smoke detector
 4340d377887be25c76efe4e93b1e5011,Sovrum.BinarySensor.Rörelse.Telldus,Sovrum.Sensor.Multisensor.Telldus,,,
 6a328bbe5558332c5cb09ec0ed075ce1,Sovrum.Sensor.Multisensor.Telldus,Sovrum.Sensor.Multisensor.Telldus,,Zwave,0086-0002-0064
 5d3ba026b264ab476ae28560965c6402,Matkällare.BinarySensor.Rörelse.Telldus,Matkällare.Sensor.Multisensor.Telldus,,,
 19cd6c2604a333d265689584cebd95e6,,Matkällare.Sensor.Multisensor.Telldus,,Zwave,0086-0002-0064
 eb76ddf3fb95072d4e997290960b1e3d,,cleveriq02,,,
+efdbd4409d8d9210ef84eab17f1028ac,,iPhone,,,
+c254575edfbcaab4137ae566f16f0d0d,,,,,
+79de337afda68ac757f836a3c52cd0b4,,,,,
+94f6887b5f16ee20df47552af9435094,,,,,
+ec1e0aa1935603d593fda5e86eb67533,,,,,
+43c32875b69eb71c8aef146946a0e451,,,,,
+9236f2e4008a3ec553135c0053977018,,iPhone,,,
+986a7c0d2c2b40b08740f7f90e7e5fb2,,,,,
+7388316c5041abdbcbb84c640fc1923f,,Zigbee2MQTT Bridge,,Zigbee2MQTT,Bridge
+e13a699777ebdb6aa5311007262a13af,,Vardagsrum.Outlet.Skänklampa.Zigbee,vardagsrum,IKEA,INSPELNING smart plug
+cb3395ef9791dda5638c97480a3c5ff6,,Kattrum.Outlet.Badrumsfläkt.Zigbee,,IKEA,TRETAKT smart plug
+8b3804f8e80b79e70a4faf6a4cabafa9,,Vardagsrum.Sensor.Klimat.Zigbee,,IKEA,VINDSTYRKA air quality and humidity sensor
+c9d5696a16302c31cf557e75faa2d37e,,Källarhall.BinarySensor.Rök.Zigbee,,Aqara,Smart smoke detector
+09f2bfb9a8a9545a9be51ea44fe25dc2,,,,,
 2b2846f84816265a4b2b3c8bdbe99a74,,Port 1,,,
 a8c4b915b3be052ae39c04caded9c07a,,Port 2,,,
 da29e8c69b75f3fc2fedead88b457336,,Port 3,,,
