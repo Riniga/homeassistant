@@ -1,0 +1,89 @@
+# Aggregate helpers for the dashboards (plan 004, phase 0).
+# They let the dashboards show exceptions instead of every entity:
+# "a door is open", "lights are on", and the number of exceptions on Hem.
+# See docs/dashboards/03-dashboard-transition.md, "Exceptions".
+
+binary_sensor:
+  # On when any door is open. Used for badges and as the member list below.
+  - platform: group
+    name: Dörrar öppna
+    unique_id: dashboard_dorrar_oppna
+    device_class: door
+    entities:
+      - binary_sensor.entre_oppning
+      - binary_sensor.finentre_oppning
+      - binary_sensor.groventre_dorr
+      - binary_sensor.altandorr_tv_rum_oppning
+      - binary_sensor.altandorr_vardagsrum_oppning
+      - binary_sensor.dorr_mediaskap_oppning
+
+light:
+  # All indoor lights, for "any light on" and the "all lights off" action.
+  # The Hue room groups light.hall and light.kontor are left out because their
+  # lamps are listed individually, and light.ute is outdoors.
+  - platform: group
+    name: Lampor inne
+    unique_id: dashboard_lampor_inne
+    entities:
+      - light.hallampa
+      - light.kontorslampa
+      - light.hue_ambiance_lamp_1
+      - light.hue_ambiance_lamp_2
+      - light.dimmer_kontor_taklampa_tvattstuga
+      - light.dimmer_tvrum_taklampa_tvrum
+      - light.skenbelysning_kok
+
+template:
+  # Number of exceptions, with their texts in the "avvikelser" attribute.
+  # Trigger-based so the list is built once per update. Updates every minute,
+  # which is needed for the door-open time, and at once on smoke or a door.
+  # A sensor that does not respond is an exception too, so a failure is never silent.
+  # The door-open time counts from last_changed, which restarts when Home Assistant
+  # starts, so a door left open across a restart is shown as newly opened.
+  # The alarm and light exceptions are added in plan 004, phase 1.
+  - triggers:
+      - trigger: homeassistant
+        event: start
+      - trigger: time_pattern
+        minutes: /1
+      - trigger: state
+        entity_id:
+          - binary_sensor.kallarhall_binarysensor_rok_zigbee_rok
+          - binary_sensor.dorrar_oppna
+    variables:
+      rok_entity: binary_sensor.kallarhall_binarysensor_rok_zigbee_rok
+      door_open_minutes: 10
+      # Household names, so technical device names are never shown.
+      door_names:
+        binary_sensor.entre_oppning: Entrédörren
+        binary_sensor.finentre_oppning: Finentrén
+        binary_sensor.groventre_dorr: Groventrén
+        binary_sensor.altandorr_tv_rum_oppning: Altandörren i tv-rummet
+        binary_sensor.altandorr_vardagsrum_oppning: Altandörren i vardagsrummet
+        binary_sensor.dorr_mediaskap_oppning: Mediaskåpet
+      avvikelser: >-
+        {%- set ns = namespace(items=[]) %}
+        {%- set rok = states(rok_entity) %}
+        {%- if rok == 'on' %}
+          {%- set ns.items = ns.items + ['Rök i källarhallen'] %}
+        {%- elif rok in ['unavailable', 'unknown'] %}
+          {%- set ns.items = ns.items + ['Rökdetektorn i källarhallen svarar inte'] %}
+        {%- endif %}
+        {%- set doors = state_attr('binary_sensor.dorrar_oppna', 'entity_id') or [] %}
+        {%- for door in expand(doors) %}
+          {%- set door_name = door_names.get(door.entity_id, door.name) %}
+          {%- set open_minutes = (now() - door.last_changed).total_seconds() / 60 %}
+          {%- if door.state in ['unavailable', 'unknown'] %}
+            {%- set ns.items = ns.items + [door_name ~ ' svarar inte'] %}
+          {%- elif door.state == 'on' and open_minutes >= door_open_minutes %}
+            {%- set ns.items = ns.items + [door_name ~ ' öppen i ' ~ (open_minutes | int) ~ ' min'] %}
+          {%- endif %}
+        {%- endfor %}
+        {{- ns.items }}
+    sensor:
+      - name: Avvikelser
+        unique_id: dashboard_avvikelser
+        icon: mdi:alert-circle-outline
+        state: "{{ avvikelser | count }}"
+        attributes:
+          avvikelser: "{{ avvikelser }}"

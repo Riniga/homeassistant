@@ -20,7 +20,8 @@ Implement MVP 4 (`docs/mvp/004-dashboard-redesign.md`): replace the current dash
 | File | Change |
 | --- | --- |
 | `themes/` | New folder with our dark theme |
-| `configuration.yaml` | Dashboard titles; register `energy-dashboard` and `rooms-dashboard`; remove `floorplan-dashboard`; aggregate helpers in YAML |
+| `packages/dashboard_helpers.yaml` | New folder and file with the aggregate helpers, included as a package |
+| `configuration.yaml` | Packages include; dashboard titles; register `energy-dashboard` and `rooms-dashboard`; remove `floorplan-dashboard` |
 | `dashboards/home.yaml`, `security.yaml`, `climate.yaml`, `tech.yaml`, `energy.yaml` | Rewritten |
 | `dashboards/rooms.yaml` | New |
 | `dashboards/floorplan.yaml`, floor plan images in `www/` | Removed |
@@ -33,7 +34,7 @@ Implement MVP 4 (`docs/mvp/004-dashboard-redesign.md`): replace the current dash
 
 - [x] Write an ADR for the dashboard approach: built-in cards, our own theme, sections views, YAML in Git. Use the next free ADR number; mark ADR 0002 superseded. Done 2026-12-22: ADR 0004.
 - [x] Create `themes/` with the dark theme. Reload themes; no restart needed. Done 2026-12-22: `themes/hemmet.yaml` (theme "Hemmet"), reloaded and checked in Home Assistant.
-- [ ] Define the aggregate helpers for exceptions in YAML: door and light groups, and the "all OK" template sensor. Explain each, per `CLAUDE.md`.
+- [ ] Define the aggregate helpers for exceptions in YAML: door and light groups, and the "all OK" template sensor. Explain each, per `CLAUDE.md`. Written 2026-12-22 in `packages/dashboard_helpers.yaml`: `binary_sensor.dorrar_oppna`, `light.lampor_inne`, and `sensor.avvikelser`. The sensor counts smoke, doors open for 10 minutes or more, and sensors that do not respond. It is active after the phase 0 restart.
 - [ ] In `configuration.yaml`: Swedish titles, register `energy-dashboard` and `rooms-dashboard` with `show_in_sidebar: false`, and remove `floorplan-dashboard`.
 - [ ] Remove `dashboards/floorplan.yaml` and the floor plan images in `www/`. Remove the `ha-floorplan` card in HACS (manual).
 - [ ] With approval: `ha core check`, then restart.
@@ -42,6 +43,7 @@ Implement MVP 4 (`docs/mvp/004-dashboard-redesign.md`): replace the current dash
 
 ### Phase 1 — Hem
 
+- [ ] Add the alarm exception ("alarm off, no one home") and the light exception (lights on when no one is home, or at night) to `sensor.avvikelser`.
 - [ ] Prototype in a temporary UI dashboard, then write `dashboards/home.yaml`.
 - [ ] Validate per document 3, including on the hall panel and with Jenny.
 - [ ] Delete the temporary dashboard.
@@ -112,4 +114,4 @@ Suggested commit: `Complete dashboard redesign`.
 | Restarts affect availability | Only two, both with approval and after `ha core check` |
 | Missing data sources (presence, calendar, Sigenergy) | Build without them; the gaps are planned separately |
 
-Open: kiosk mode on the hall panel (phase 7).
+Open: kiosk mode on the hall panel (phase 7). The climate exception ("Felix rum 17 °C") needs the primary sensor per room from phase 3 and ranges per room; the phase is not yet decided.

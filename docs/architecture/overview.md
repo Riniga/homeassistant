@@ -45,6 +45,8 @@ The project is in its initial foundation phase (see `docs/roadmap.md`). `docs/cl
 │   ├── standards/                     # Coding, documentation, git, and testing standards
 │   ├── dashboards/                     # Dashboard foundations, target strategy, and transition
 │   └── roadmap.md                       # Now/Next/Later direction of the project
+├── packages/                    # Helpers defined in YAML, one file per purpose (included as packages)
+│   └── dashboard_helpers.yaml     # Aggregate entities for dashboard exceptions (plan 004)
 ├── themes/
 │   └── hemmet.yaml                # Dark, colour-only theme for all dashboards (ADR 0004)
 ├── scripts/
@@ -63,7 +65,8 @@ The project is in its initial foundation phase (see `docs/roadmap.md`). `docs/cl
 
 | Component | Location | Purpose |
 | --- | --- | --- |
-| Core configuration | `configuration.yaml` | Zone/location, TTS, camera, frontend themes include, automation/script/scene includes, Lovelace dashboard registration |
+| Core configuration | `configuration.yaml` | Zone/location, TTS, camera, frontend themes include, packages include, automation/script/scene includes, Lovelace dashboard registration |
+| Packages | `packages/` via `homeassistant.packages` | Helpers that must be versioned, grouped by purpose. Today: door and light groups and the exception sensor for the dashboards. Changes need a restart |
 | HTTP/reverse-proxy settings | HA UI: Settings > System > Network (stored in `.storage/`) | `use_x_forwarded_for` and `trusted_proxies` for the reverse proxy behind `external_url`; YAML `http:` is deprecated (removed in HA 2027.2) |
 | Automations | `automations.yaml` | Home Assistant UI-managed automation definitions (flat list, HA-generated IDs) |
 | Scenes | `scenes.yaml` | HA UI-managed scene definitions |

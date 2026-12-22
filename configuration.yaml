@@ -9,6 +9,8 @@ homeassistant:
   external_url: "https://home.mjukvaror.com"
   allowlist_external_dirs:
     - /config/www
+  # Packages group related helpers in one file each, for example dashboard_helpers.yaml
+  packages: !include_dir_named packages
 
 # Loads default set of integrations. Do not remove.
 default_config:
