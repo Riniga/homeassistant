@@ -45,6 +45,8 @@ The project is in its initial foundation phase (see `docs/roadmap.md`). `docs/cl
 │   ├── standards/                     # Coding, documentation, git, and testing standards
 │   ├── dashboards/                     # Dashboard foundations, target strategy, and transition
 │   └── roadmap.md                       # Now/Next/Later direction of the project
+├── themes/
+│   └── hemmet.yaml                # Dark, colour-only theme for all dashboards (ADR 0004)
 ├── scripts/
 │   └── export_inventory.py        # Python script that populates data/
 ├── www/                            # Static assets served by HA (images, floorplan SVG/CSS)
@@ -56,8 +58,6 @@ The project is in its initial foundation phase (see `docs/roadmap.md`). `docs/cl
 ├── CLAUDE.md                          # Governance rules for AI-assisted changes to this repo
 └── README.md                           # Repository purpose and pointers
 ```
-
-Directories referenced by `configuration.yaml` but **not present** in the repository: `themes/` (see [Open Questions](#open-questions-or-areas-not-yet-implemented)).
 
 ## Major Components
 
@@ -118,7 +118,6 @@ There is no CI/CD pipeline, linter configuration, or automated formatting tool p
 * **Flat, HA-generated configuration files.** `automations.yaml` and `scenes.yaml` follow Home Assistant's UI-editor format (auto-generated numeric IDs, inline `alias`/`description`), rather than hand-authored, well-named YAML. This is consistent with a workflow where changes originate in the HA UI and are synced to Git, rather than authored directly in the repository.
 * **`scripts.yaml` is empty.** No native HA scripts are currently defined; any automation logic beyond triggers/conditions/actions currently lives inline in automations.
 * **Credentials embedded directly in `configuration.yaml`.** The `camera:` block contains RTSP URLs with plaintext credentials embedded in the connection string, rather than using `!secret` references into `secrets.yaml` (which does not exist in this repository). This conflicts with `docs/standards/git.md` and `CLAUDE.md`'s secrets-handling rules and is a notable risk.
-* **`themes:` include with no `themes/` directory.** `configuration.yaml` includes `!include_dir_merge_named themes`, but no `themes/` directory exists in the repository. Home Assistant may tolerate a missing directory here, but this is currently unverified.
 * **Dual sync workflow.** Configuration can be changed from two directions — the HA UI (synced back to Git from the device itself) and the desktop repository (synced to HA via Git) — which means conflicting edits are possible if both sides are used without careful ordering.
 * **`custom_components/hacs` is vendored into version control**, including its full compiled frontend bundle (`hacs_frontend/`), rather than being installed/managed purely at runtime. This substantially increases repository size and is unusual compared to a typical HACS-managed setup where HACS installs itself once and updates itself outside of Git.
 * **AI-assisted development governance is fully scaffolded.** `CLAUDE.md` and `docs/standards/*` reference `docs/development/setup.md`, `docs/development/tools.md`, `docs/development/methodology.md`, `docs/architecture/decisions/`, `docs/plans/`, and `docs/mvp/` — all of these now exist with real content (created via `docs/plans/001-project-foundation.plan.md`), so `CLAUDE.md`'s "Read Before Planning" list now fully resolves.
@@ -132,6 +131,5 @@ Future work is organized around `docs/mvp/*.md` MVP definitions and `docs/plans/
 
 ## Open Questions or Areas Not Yet Implemented
 
-* Whether a missing `themes/` directory causes a Home Assistant startup error is unverified.
 * No testing strategy, CI pipeline, or linting configuration currently exists for either the Python script or the YAML configuration, beyond the manual validation steps described in `docs/standards/testing.md`.
 * Camera credentials in `configuration.yaml` should likely move to `secrets.yaml`, but this is a configuration change and is intentionally **not** performed as part of this documentation-only task.

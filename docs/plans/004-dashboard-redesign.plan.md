@@ -32,7 +32,7 @@ Implement MVP 4 (`docs/mvp/004-dashboard-redesign.md`): replace the current dash
 ### Phase 0 — Foundation
 
 - [x] Write an ADR for the dashboard approach: built-in cards, our own theme, sections views, YAML in Git. Use the next free ADR number; mark ADR 0002 superseded. Done 2026-12-22: ADR 0004.
-- [ ] Create `themes/` with the dark theme. Reload themes; no restart needed.
+- [ ] Create `themes/` with the dark theme. Reload themes; no restart needed. Written 2026-12-22: `themes/hemmet.yaml` (theme "Hemmet"); awaiting reload and check in Home Assistant.
 - [ ] Define the aggregate helpers for exceptions in YAML: door and light groups, and the "all OK" template sensor. Explain each, per `CLAUDE.md`.
 - [ ] In `configuration.yaml`: Swedish titles, register `energy-dashboard` and `rooms-dashboard` with `show_in_sidebar: false`, and remove `floorplan-dashboard`.
 - [ ] Remove `dashboards/floorplan.yaml` and the floor plan images in `www/`. Remove the `ha-floorplan` card in HACS (manual).

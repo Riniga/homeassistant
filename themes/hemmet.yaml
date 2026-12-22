@@ -1,0 +1,48 @@
+# Dark theme for all dashboards, built for the always-on hall panel.
+# Colours only: no card-mod or layout changes, so it cannot break on updates.
+# Colour carries meaning: red = act now, amber = attention, green sparingly
+# for confirmations such as locked or armed. Everything else stays neutral.
+# See docs/dashboards/02-dashboard-target-strategy.md and ADR 0004.
+#
+# Defined under modes: dark, so every variable not set here falls back to
+# Home Assistant's own dark defaults.
+Hemmet:
+  modes:
+    dark:
+      # Backgrounds and surfaces
+      primary-background-color: "#111418"
+      secondary-background-color: "#181c21"
+      card-background-color: "#1c2127"
+      ha-card-background: "#1c2127"
+      ha-card-border-color: "#262c34"
+      divider-color: "#2a3038"
+
+      # Text
+      primary-text-color: "#e6e8eb"
+      secondary-text-color: "#9aa3ad"
+      disabled-text-color: "#5f6873"
+
+      # Accent: a calm blue for links, selection, and controls
+      primary-color: "#5b9bd5"
+      accent-color: "#5b9bd5"
+
+      # Header and sidebar blend into the background
+      app-header-background-color: "#111418"
+      app-header-text-color: "#e6e8eb"
+      sidebar-background-color: "#111418"
+      sidebar-text-color: "#9aa3ad"
+      sidebar-icon-color: "#9aa3ad"
+      sidebar-selected-text-color: "#e6e8eb"
+      sidebar-selected-icon-color: "#5b9bd5"
+
+      # Neutral icons for normal states
+      state-icon-color: "#9aa3ad"
+
+      # Meaningful colours
+      red-color: "#ec5d62"
+      amber-color: "#f5a524"
+      green-color: "#46a758"
+      error-color: "#ec5d62"
+      warning-color: "#f5a524"
+      success-color: "#46a758"
+      info-color: "#5b9bd5"
