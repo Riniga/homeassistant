@@ -43,7 +43,7 @@ The project is in its initial foundation phase (see `docs/roadmap.md`). `docs/cl
 │   ├── mvp/                         # MVP definitions (docs/mvp/NNN-slug.md)
 │   ├── claude-prompts/               # Prompts for driving AI-assisted work in stages
 │   ├── standards/                     # Coding, documentation, git, and testing standards
-│   ├── dashboards.md                   # Product-level intent for each dashboard
+│   ├── dashboards/                     # Dashboard foundations, target strategy, and transition
 │   └── roadmap.md                       # Now/Next/Later direction of the project
 ├── scripts/
 │   └── export_inventory.py        # Python script that populates data/
