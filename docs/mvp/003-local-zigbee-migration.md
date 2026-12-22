@@ -13,10 +13,10 @@ Restore Home Assistant's access to the devices behind the two SmartThings hubs, 
 
 ## Acceptance Criteria
 
-- [ ] The four Zigbee devices report to and, where applicable, are controlled from Home Assistant through Zigbee2MQTT.
-- [ ] The laundry room ventilation automation starts and stops the fan, verified by trace and by the physical fan.
-- [ ] Food cellar lighting turns on with motion and off one minute after motion ends.
-- [ ] The evening lighting scenes control the living room outlet and no longer reference a missing entity.
+- [x] The four Zigbee devices report to and, where applicable, are controlled from Home Assistant through Zigbee2MQTT. Verified 2026-12-22 by Rickard.
+- [x] The laundry room ventilation automation starts and stops the fan, verified by trace and by the physical fan. Verified 2026-12-22 by Rickard, by automation and manually.
+- [x] Food cellar lighting turns on with motion and off one minute after motion ends. Verified 2026-12-22 by Rickard; the light turns on about 2 seconds after motion, as it did before the migration.
+- [x] The evening lighting scenes control the living room outlet and no longer reference a missing entity. Verified 2026-12-22 by Rickard, evening and morning.
 - [x] A smoke detector self-test is visible in Home Assistant. Verified 2026-12-19: the self-test triggered the test notification.
 - [ ] Bedroom and food cellar temperature and humidity are shown on the dashboards.
 - [ ] The migrated Zigbee devices still work in Home Assistant with the internet connection disconnected.
@@ -24,7 +24,7 @@ Restore Home Assistant's access to the devices behind the two SmartThings hubs, 
 
 ## Status
 
-In progress. Devices moved 2026-12-14, deployed, and switched to the Dongle Max 2026-12-19. Runtime verification and close-out remain; see the Status section of `docs/plans/003-local-zigbee-migration.plan.md`.
+In progress. Devices moved 2026-12-14, deployed, and switched to the Dongle Max 2026-12-19. Runtime verification is done except the dashboards and the offline test; close-out remains; see the Status section of `docs/plans/003-local-zigbee-migration.plan.md`.
 
 ## Out of Scope
 

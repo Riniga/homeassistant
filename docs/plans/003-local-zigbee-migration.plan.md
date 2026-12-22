@@ -19,7 +19,7 @@ This work is not on the current roadmap. It is forced by an external deadline, 2
 Remaining:
 
 - [x] Deploy.
-- [ ] Run the verification steps of phases 2 to 5 on the Dongle Max: fan by automation, food cellar light, evening scenes, and control of both outlets.
+- [x] Run the verification steps of phases 2 to 5 on the Dongle Max: fan by automation, food cellar light, evening scenes, and control of both outlets. Verified 2026-12-22 by Rickard. The food cellar light turns on about 2 seconds after motion, as before; a faster local solution can come with the Telldus item below.
 - [x] Test the smoke notification. Verified 2026-12-19 with the self-test and the automation "Test Rök i källarhallen".
 - [x] Switch to the Dongle Max.
 - [ ] Consider Telldus' local API, and a local Telldus event for the food cellar light.
@@ -171,9 +171,9 @@ Safety device. Do not start until phases 2 and 3 have been stable for at least a
 
 - [ ] With approval, disconnect the internet briefly and confirm that the migrated devices still work.
 - [ ] Restart Home Assistant with approval and confirm that all devices return.
-- [ ] Search the repository for remaining references to the old entities.
+- [x] Search the repository for remaining references to the old entities. Done 2026-12-22: no YAML file references the SmartThings, old outlet, or old multisensor entities, or a raw Zigbee address.
 - [x] Decide whether to keep the SmartThings integration and the fridge and freezer dashboard rows. Decided 2026-12-19: the hubs are unplugged, the integration is removed, and the fridge, freezer, and hub firmware rows are removed from the dashboards.
-- [ ] Run `scripts/export_inventory.py`.
+- [x] Run `scripts/export_inventory.py`. Done 2026-12-22, after the switch to the Dongle Max and the SmartThings removal.
 - [ ] Write ADR 0003, and update the architecture overview, roadmap, and MVP 3.
 - [ ] Confirm that a Home Assistant backup includes the Zigbee2MQTT data.
 
