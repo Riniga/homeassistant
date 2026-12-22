@@ -219,17 +219,25 @@
   mode: single
 - id: '1780645892652'
   alias: Trigger Tvättstuga ventilation absolut fuktighet
-  description: ''
+  description: Startar och stoppar fläkten utifrån absolut fuktighet inne och ute.
+    Om något av värdena saknas görs ingenting, så att ett otillgängligt värde inte
+    tolkas som 0 och startar fläkten.
   triggers:
   - id: starta
-    value_template: "{{ states('sensor.absolut_fuktighet_tvattstuga') | float(0) >\n
-      \  states('sensor.absolut_fuktighet_ute') | float(0) + 0.7 }}\n"
+    value_template: >-
+      {% set inne = states('sensor.absolut_fuktighet_tvattstuga') %}
+      {% set ute = states('sensor.absolut_fuktighet_ute') %}
+      {{ is_number(inne) and is_number(ute)
+         and inne | float > ute | float + 0.7 }}
     for:
       minutes: 5
     trigger: template
   - id: stoppa
-    value_template: "{{ states('sensor.absolut_fuktighet_tvattstuga') | float(0) <\n
-      \  states('sensor.absolut_fuktighet_ute') | float(0) + 0.2 }}\n"
+    value_template: >-
+      {% set inne = states('sensor.absolut_fuktighet_tvattstuga') %}
+      {% set ute = states('sensor.absolut_fuktighet_ute') %}
+      {{ is_number(inne) and is_number(ute)
+         and inne | float < ute | float + 0.2 }}
     for:
       minutes: 10
     trigger: template
