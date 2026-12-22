@@ -31,7 +31,7 @@ This MVP covers a new, standalone Lovelace dashboard for the ground floor (`floo
 
 ## Status
 
-Todo. Scope finalized 2026-08-05 (card technology, placement, and effects confirmed with Rickard). Implementation plan created (`docs/plans/002-floorplan-dashboard.plan.md`); Phase 1 not yet started.
+Cancelled 2026-12-22. The dashboard was partly built (`dashboards/floorplan.yaml`) but not validated. The dashboard redesign retires the floor plan; see `docs/dashboards/02-dashboard-target-strategy.md` and MVP 4, which removes it.
 
 ## Out of Scope
 

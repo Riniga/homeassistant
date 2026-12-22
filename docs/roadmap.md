@@ -2,19 +2,21 @@
 
 This roadmap tracks the direction of ongoing work on this Home Assistant configuration repository. It's a living document — update it as priorities shift or firm up, rather than leaving it to go stale.
 
-## Now — Repository Foundation
+## Done — Repository Foundation
 
-Establishing a clean, consistent, documented starting point before further feature work begins: stop tracking generated/runtime files, add the documentation `CLAUDE.md` already assumes exists, and align `README.md`/`CLAUDE.md`/`docs/standards/git.md` with how the project actually works today.
+MVP 1 is complete: `docs/mvp/001-project-foundation.md`.
 
-Scoped in `docs/plans/001-project-foundation.plan.md` and `docs/mvp/001-project-foundation.md`.
+## Now — Local Zigbee Migration
 
-## Next — Complete the Energy Dashboard
+MVP 3: the SmartThings devices run locally on Zigbee2MQTT and Telldus. Runtime verification and close-out remain; see `docs/plans/003-local-zigbee-migration.plan.md`.
 
-`docs/dashboards.md` describes five dashboards, each meant to answer one specific question. Four are built and registered in `configuration.yaml`: Home, Climate, Tech (`dashboards/tech.yaml`), and Security (`dashboards/security.yaml`). The fifth, Energy (`dashboards/energy.yaml` — "What does it cost to run the house?"), is currently an empty file and not registered under `lovelace.dashboards`. Completing and registering it is the next concrete piece of work after this foundation MVP.
+## Next — Dashboard Redesign
 
-## Later — Cleaning & Automation Dashboard
+MVP 4 replaces the current dashboards with a calm, exception-based set: Hem, Säkerhet, Klimat, Energi, Rum, and Teknik. The reasoning is in `docs/dashboards/` and the work in `docs/plans/004-dashboard-redesign.plan.md`. It also replaces the earlier plans for the Energy and Cleaning & Automation dashboards, and retires the floor plan (MVP 2, cancelled).
 
-`docs/dashboards.md` describes a sixth dashboard, explicitly called out there as future work: family presence, vacuum, schedules, and automations. No scope or timeline defined yet — this stays a placeholder until it's actually planned.
+## Later — Energy Data
+
+Solar, battery, and whole-house consumption require a Sigenergy upgrade, planned after Christmas 2026, and its integration. Until then the Energi dashboard uses the Nord Pool spot price.
 
 ## Beyond That
 

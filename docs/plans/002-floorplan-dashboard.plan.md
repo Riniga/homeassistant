@@ -1,5 +1,7 @@
 # Plan 002 — Floorplan Dashboard
 
+**Status: cancelled 2026-12-22.** The floor plan is retired in the dashboard redesign; its removal is part of `docs/plans/004-dashboard-redesign.plan.md`. The phases below are kept as a record.
+
 ## Goal
 
 Implement MVP 2 (`docs/mvp/002-floorplan-dashboard.md`): a native `picture-elements` Lovelace dashboard for the ground floor that overlays live light, door/window, and temperature/humidity state on top of `www/floorplan-ground.png`, registered in the HA sidebar — with no new custom-component or HACS dependency, per [ADR 0002](../architecture/decisions/0002-native-picture-elements-for-floorplan.md).

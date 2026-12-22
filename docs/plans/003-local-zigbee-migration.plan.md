@@ -19,11 +19,13 @@ This work is not on the current roadmap. It is forced by an external deadline, 2
 Remaining:
 
 - [x] Deploy.
-- [ ] Run the verification steps of phases 2 to 5 on the Dongle Max.
-- [ ] Test the smoke notification.
+- [ ] Run the verification steps of phases 2 to 5 on the Dongle Max: fan by automation, food cellar light, evening scenes, and control of both outlets.
+- [x] Test the smoke notification. Verified 2026-12-19 with the self-test and the automation "Test Rök i källarhallen".
 - [x] Switch to the Dongle Max.
 - [ ] Consider Telldus' local API, and a local Telldus event for the food cellar light.
-- [ ] Phase 6.
+- [ ] Phase 6. Its SmartThings decision is done; the dashboard rows it mentions are replaced by MVP 4.
+
+The phase checklists below record the original plan. They were carried out in a different order and are not ticked individually; this list is what remains.
 
 ## Assumptions
 
