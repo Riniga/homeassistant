@@ -22,7 +22,7 @@ For the Z-Wave multisensors, the options were a Z-Wave radio in the Pi, replacin
 
 * **Zigbee:** Zigbee2MQTT with a SONOFF Dongle Max (EFR32MG24, `ember` adapter) connected by USB to the Home Assistant Pi, on Zigbee channel 11. A ConBee II was used as a temporary coordinator from 2026-12-14 to 2026-12-19.
 * **Z-Wave:** the two Aeotec MultiSensor 6 units are paired with the existing TellStick ZNet Lite v2 and reach Home Assistant through the Telldus Live integration. No Z-Wave radio is added for now.
-* **Secrets:** Zigbee2MQTT stores its data, including the network key, in `zigbee2mqtt/` inside the configuration folder. The folder is ignored by Git and is expected to be covered by Home Assistant's backups; this is to be confirmed in plan 003.
+* **Secrets:** Zigbee2MQTT stores its data, including the network key, in `zigbee2mqtt/` inside the configuration folder. The folder is ignored by Git and is included in Home Assistant's backups, as part of the Home Assistant settings.
 * **Naming:** device names follow `Room.Type.Function.System` with `Zigbee` or `Telldus` as the system, and entity IDs are derived from them.
 
 ## Consequences

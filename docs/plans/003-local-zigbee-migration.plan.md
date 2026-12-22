@@ -8,7 +8,7 @@ This work is not on the current roadmap. It is forced by an external deadline, 2
 
 ## Status
 
-**2026-12-19: deployed, and switched to the Dongle Max. Runtime verification is not complete.** The phases below were planned around the Dongle Max and were brought forward. What differs from them:
+**Complete 2026-12-22.** Deployed and switched to the Dongle Max 2026-12-19; runtime verification finished 2026-12-22. The phases below were planned around the Dongle Max and were brought forward. What differs from them:
 
 * **Coordinator:** an existing ConBee II ran Zigbee2MQTT from 2026-12-14. On 2026-12-19 it was replaced by the Dongle Max over USB (`ember` adapter, EmberZNet 7.4.5). Zigbee2MQTT formed a new network with the same channel and PAN ID, cleared its device list, and removed the devices from Home Assistant. All four devices were paired again. The switch and update entities got their old IDs back automatically; four sensor entities came back with English suffixes and were renamed by hand. The ConBee II is kept as a fallback, with the old Zigbee2MQTT configuration saved on the Pi. LQI after the switch: smoke detector 144, living room outlet 144, climate sensor 136, fan outlet 76.
 * **Zigbee devices:** all four are paired, including the smoke detector, which was moved earlier than phase 4 planned.
@@ -22,8 +22,8 @@ Remaining:
 - [x] Run the verification steps of phases 2 to 5 on the Dongle Max: fan by automation, food cellar light, evening scenes, and control of both outlets. Verified 2026-12-22 by Rickard. The food cellar light turns on about 2 seconds after motion, as before; a faster local solution can come with the Telldus item below.
 - [x] Test the smoke notification. Verified 2026-12-19 with the self-test and the automation "Test Rök i källarhallen".
 - [x] Switch to the Dongle Max.
-- [ ] Consider Telldus' local API, and a local Telldus event for the food cellar light.
-- [ ] Phase 6. Its SmartThings decision is done; the dashboard rows it mentions are replaced by MVP 4.
+- [ ] Consider Telldus' local API, and a local Telldus event for the food cellar light. Not required for MVP 3; kept as a follow-up.
+- [x] Phase 6. Done 2026-12-22. Its SmartThings decision is done; the dashboard rows it mentions are replaced by MVP 4.
 
 The phase checklists below record the original plan. They were carried out in a different order and are not ticked individually; this list is what remains.
 
@@ -169,14 +169,14 @@ Safety device. Do not start until phases 2 and 3 have been stable for at least a
 
 ### Phase 6 — Close-out
 
-- [ ] With approval, disconnect the internet briefly and confirm that the migrated devices still work.
-- [ ] Restart Home Assistant with approval and confirm that all devices return.
+- [x] With approval, disconnect the internet briefly and confirm that the migrated devices still work. Done 2026-12-22 by Rickard: Zigbee2MQTT, MQTT, and the Zigbee devices worked locally without internet.
+- [x] Restart Home Assistant with approval and confirm that all devices return. Done 2026-12-22 by Rickard: all Zigbee and Telldus devices returned after the Home Assistant Core update restart.
 - [x] Search the repository for remaining references to the old entities. Done 2026-12-22: no YAML file references the SmartThings, old outlet, or old multisensor entities, or a raw Zigbee address.
 - [x] Decide whether to keep the SmartThings integration and the fridge and freezer dashboard rows. Decided 2026-12-19: the hubs are unplugged, the integration is removed, and the fridge, freezer, and hub firmware rows are removed from the dashboards.
 - [x] Run `scripts/export_inventory.py`. Done 2026-12-22, after the switch to the Dongle Max and the SmartThings removal.
 - [x] Write ADR 0003 and update the architecture overview. Done 2026-12-22.
-- [ ] Update the roadmap and complete MVP 3, once the remaining checks are done.
-- [ ] Confirm that a Home Assistant backup includes the Zigbee2MQTT data.
+- [x] Update the roadmap and complete MVP 3, once the remaining checks are done. Done 2026-12-22.
+- [x] Confirm that a Home Assistant backup includes the Zigbee2MQTT data. Done 2026-12-22: the backup of 2026-12-21 includes the Zigbee2MQTT app and the Home Assistant settings, which contain `zigbee2mqtt/`.
 
 **Suggested commit:** `Document local Zigbee architecture`
 

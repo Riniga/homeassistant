@@ -48,7 +48,7 @@ The project is in its initial foundation phase (see `docs/roadmap.md`). `docs/cl
 ├── scripts/
 │   └── export_inventory.py        # Python script that populates data/
 ├── www/                            # Static assets served by HA (images, floorplan SVG/CSS)
-├── zigbee2mqtt/                     # Zigbee2MQTT data, including the network key (gitignored; backup coverage to be confirmed — see ADR 0003)
+├── zigbee2mqtt/                     # Zigbee2MQTT data, including the network key (gitignored; included in HA backups — see ADR 0003)
 ├── zigbee.db                        # Database from an earlier ZHA network, unused by Zigbee2MQTT (gitignored; live, not regenerable — see docs/development/setup.md)
 ├── .HA_VERSION                       # Tracked; low-churn HA version marker
 ├── .ha_run.lock                       # Gitignored; runtime PID/timestamp, rewritten every start
