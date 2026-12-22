@@ -67,14 +67,14 @@
     "manufacturer": "Home Assistant",
     "model": "Home Assistant Supervisor",
     "model_id": null,
-    "modified_at": 1797054967.244116,
+    "modified_at": 1797675003.425136,
     "name_by_user": null,
     "name": "Home Assistant Supervisor",
     "next_name_part": null,
     "parent_device_id": null,
     "primary_config_entry": "366ce4a3e803ba540765edfeae350526",
     "serial_number": null,
-    "sw_version": "2026.12.2",
+    "sw_version": "2026.12.4",
     "via_device_id": null
   },
   {
@@ -3273,54 +3273,6 @@
     "area_id": "kontor",
     "configuration_url": "https://account.smartthings.com",
     "config_entries": [
-      "ecf14981bbdf7572bace3990a85373a7"
-    ],
-    "config_entries_subentries": {
-      "ecf14981bbdf7572bace3990a85373a7": [
-        null
-      ]
-    },
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "connections": [
-      [
-        "zigbee",
-        "d0:52:a8:bc:7a:a6:00:01"
-      ],
-      [
-        "mac",
-        "28:6d:97:a0:e8:18"
-      ]
-    ],
-    "created_at": 1743832829.666822,
-    "disabled_by": null,
-    "entry_type": null,
-    "hw_version": null,
-    "id": "05d041a8d1fbaff7693ea7a634280474",
-    "identifiers": [
-      [
-        "smartthings",
-        "fdcb3925-8e98-460b-b4d8-100160bdee26"
-      ]
-    ],
-    "labels": [],
-    "manufacturer": "SAMJIN Co., Ltd.",
-    "model": "V3_HUB",
-    "model_id": null,
-    "modified_at": 1797055026.101768,
-    "name_by_user": "Kontor.Hub.SmartThings-IoT",
-    "name": "Hub - SmartThings - IoT",
-    "next_name_part": "area",
-    "parent_device_id": null,
-    "primary_config_entry": "ecf14981bbdf7572bace3990a85373a7",
-    "serial_number": null,
-    "sw_version": "000.063.00007",
-    "via_device_id": null
-  },
-  {
-    "area_id": "kontor",
-    "configuration_url": "https://account.smartthings.com",
-    "config_entries": [
       "01KTE873W3ABE6ZA8Z2C3V6DR1"
     ],
     "config_entries_subentries": {
@@ -3354,62 +3306,6 @@
     "primary_config_entry": "01KTE873W3ABE6ZA8Z2C3V6DR1",
     "serial_number": null,
     "sw_version": "000.061.00006",
-    "via_device_id": null
-  },
-  {
-    "area_id": "kok",
-    "configuration_url": "https://account.smartthings.com",
-    "config_entries": [
-      "ecf14981bbdf7572bace3990a85373a7"
-    ],
-    "config_entries_subentries": {
-      "ecf14981bbdf7572bace3990a85373a7": [
-        null
-      ]
-    },
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "connections": [
-      [
-        "mac",
-        "68:3a:48:50:14:84"
-      ],
-      [
-        "bluetooth",
-        "68:3a:48:50:14:87"
-      ],
-      [
-        "zigbee",
-        "d0:52:a8:fe:62:aa:00:01"
-      ],
-      [
-        "mac",
-        "68:3a:48:50:14:86"
-      ]
-    ],
-    "created_at": 1764913944.608942,
-    "disabled_by": null,
-    "entry_type": null,
-    "hw_version": null,
-    "id": "505b3e1585526fb837ec369df6f80889",
-    "identifiers": [
-      [
-        "smartthings",
-        "bcb9abb5-82ed-47f2-b0b9-3187a51a3438"
-      ]
-    ],
-    "labels": [],
-    "manufacturer": "SAMJIN Co., Ltd.",
-    "model": "V4_HUB",
-    "model_id": null,
-    "modified_at": 1797055026.103051,
-    "name_by_user": "Kök.Hub.SmartThings-Security",
-    "name": "Hub - SmartThings - Larm",
-    "next_name_part": "area",
-    "parent_device_id": null,
-    "primary_config_entry": "ecf14981bbdf7572bace3990a85373a7",
-    "serial_number": null,
-    "sw_version": "000.063.00007",
     "via_device_id": null
   },
   {
@@ -3691,84 +3587,6 @@
     "serial_number": null,
     "sw_version": null,
     "via_device_id": "4d5c35d2a4467fcc55c27de1974360c1"
-  },
-  {
-    "area_id": "kok",
-    "configuration_url": "https://account.smartthings.com",
-    "config_entries": [
-      "ecf14981bbdf7572bace3990a85373a7"
-    ],
-    "config_entries_subentries": {
-      "ecf14981bbdf7572bace3990a85373a7": [
-        null
-      ]
-    },
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "connections": [],
-    "created_at": 1772893275.279888,
-    "disabled_by": null,
-    "entry_type": null,
-    "hw_version": "Realtek",
-    "id": "fb963ea7b8615fe86c63c2b00d492027",
-    "identifiers": [
-      [
-        "smartthings",
-        "9b8581da-cc35-7f69-5de0-33cd21ab6c01"
-      ]
-    ],
-    "labels": [],
-    "manufacturer": "Samsung Electronics",
-    "model": "TP1X_REF_21K",
-    "model_id": "RR39C7BG6S9/EF",
-    "modified_at": 1784196458.339539,
-    "name_by_user": "Kök.Vitvara.Kyl.SmartThings",
-    "name": "Kyl",
-    "next_name_part": "area",
-    "parent_device_id": null,
-    "primary_config_entry": "ecf14981bbdf7572bace3990a85373a7",
-    "serial_number": null,
-    "sw_version": "A-RFWW-TP1-24-T4-COM_20260617",
-    "via_device_id": null
-  },
-  {
-    "area_id": "kok",
-    "configuration_url": "https://account.smartthings.com",
-    "config_entries": [
-      "ecf14981bbdf7572bace3990a85373a7"
-    ],
-    "config_entries_subentries": {
-      "ecf14981bbdf7572bace3990a85373a7": [
-        null
-      ]
-    },
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "connections": [],
-    "created_at": 1772893275.281502,
-    "disabled_by": null,
-    "entry_type": null,
-    "hw_version": "Realtek",
-    "id": "81bed6809bbdc636e8833ca499a181bb",
-    "identifiers": [
-      [
-        "smartthings",
-        "22666d57-6553-f524-f43e-ab6590d07dc3"
-      ]
-    ],
-    "labels": [],
-    "manufacturer": "Samsung Electronics",
-    "model": "TP1X_REF_21K",
-    "model_id": "RZ32C7BH6S9/EF",
-    "modified_at": 1784196458.340214,
-    "name_by_user": "Kök.Vitvara.Frys.SmartThings",
-    "name": "Frys",
-    "next_name_part": "area",
-    "parent_device_id": null,
-    "primary_config_entry": "ecf14981bbdf7572bace3990a85373a7",
-    "serial_number": null,
-    "sw_version": "A-RFWW-TP1-24-T4-COM_20260617",
-    "via_device_id": null
   },
   {
     "area_id": null,
@@ -5476,14 +5294,14 @@
     "manufacturer": "Music Assistant",
     "model": "Home Assistant App",
     "model_id": null,
-    "modified_at": 1797149066.24403,
+    "modified_at": 1797675003.486519,
     "name_by_user": null,
     "name": "Music Assistant",
     "next_name_part": null,
     "parent_device_id": null,
     "primary_config_entry": "366ce4a3e803ba540765edfeae350526",
     "serial_number": null,
-    "sw_version": "2.10.16",
+    "sw_version": "2.11.0",
     "via_device_id": null
   },
   {
@@ -5551,10 +5369,10 @@
       ]
     ],
     "labels": [],
-    "manufacturer": "Chromecast",
-    "model": "Unknown model",
+    "manufacturer": "Google Inc.",
+    "model": "Nest Audio",
     "model_id": null,
-    "modified_at": 1797610544.887826,
+    "modified_at": 1797675044.426186,
     "name_by_user": null,
     "name": "Vardagsrum",
     "next_name_part": "area",
@@ -5590,10 +5408,10 @@
       ]
     ],
     "labels": [],
-    "manufacturer": "Chromecast",
-    "model": "Unknown model",
+    "manufacturer": "Google Inc.",
+    "model": "Google Nest Mini",
     "model_id": null,
-    "modified_at": 1797610544.929577,
+    "modified_at": 1797675044.455949,
     "name_by_user": null,
     "name": "Bastun",
     "next_name_part": "area",
@@ -5629,10 +5447,10 @@
       ]
     ],
     "labels": [],
-    "manufacturer": "Chromecast",
-    "model": "Unknown model",
+    "manufacturer": "Google Inc.",
+    "model": "Chromecast",
     "model_id": null,
-    "modified_at": 1797610544.978703,
+    "modified_at": 1797675044.479373,
     "name_by_user": null,
     "name": "Chromecast",
     "next_name_part": "area",
@@ -8087,9 +7905,9 @@
     ],
     "labels": [],
     "manufacturer": "Zwave",
-    "model": "0086-0002-0064",
+    "model": "N/A",
     "model_id": null,
-    "modified_at": 1797262528.492987,
+    "modified_at": 1797675046.837756,
     "name_by_user": "Sovrum.Sensor.Multisensor.Telldus",
     "name": "Sovrum.Sensor.Multisensor.Telldus",
     "next_name_part": null,
@@ -8165,9 +7983,9 @@
     ],
     "labels": [],
     "manufacturer": "Zwave",
-    "model": "0086-0002-0064",
+    "model": "N/A",
     "model_id": null,
-    "modified_at": 1797259808.534883,
+    "modified_at": 1797675045.867674,
     "name_by_user": null,
     "name": "Matkällare.Sensor.Multisensor.Telldus",
     "next_name_part": null,
@@ -8753,6 +8571,162 @@
     "model": null,
     "model_id": null,
     "modified_at": 1797673670.257252,
+    "name_by_user": null,
+    "name": "",
+    "next_name_part": null,
+    "parent_device_id": null,
+    "primary_config_entry": "01KTE873W3ABE6ZA8Z2C3V6DR1",
+    "serial_number": null,
+    "sw_version": null,
+    "via_device_id": null
+  },
+  {
+    "area_id": null,
+    "configuration_url": null,
+    "config_entries": [
+      "01KTE873W3ABE6ZA8Z2C3V6DR1"
+    ],
+    "config_entries_subentries": {
+      "01KTE873W3ABE6ZA8Z2C3V6DR1": [
+        null
+      ]
+    },
+    "config_entry_id": "01KTE873W3ABE6ZA8Z2C3V6DR1",
+    "config_subentry_id": null,
+    "connections": [
+      [
+        "mac",
+        "56:db:95:d6:c8:01"
+      ]
+    ],
+    "created_at": 1797696272.261439,
+    "disabled_by": null,
+    "entry_type": null,
+    "hw_version": null,
+    "id": "3f731c4d67cfb0935eb10aad0accb344",
+    "identifiers": [],
+    "labels": [],
+    "manufacturer": "",
+    "model": null,
+    "model_id": null,
+    "modified_at": 1797696272.261744,
+    "name_by_user": null,
+    "name": "iPhone",
+    "next_name_part": null,
+    "parent_device_id": null,
+    "primary_config_entry": "01KTE873W3ABE6ZA8Z2C3V6DR1",
+    "serial_number": null,
+    "sw_version": null,
+    "via_device_id": null
+  },
+  {
+    "area_id": null,
+    "configuration_url": null,
+    "config_entries": [
+      "01KTE873W3ABE6ZA8Z2C3V6DR1"
+    ],
+    "config_entries_subentries": {
+      "01KTE873W3ABE6ZA8Z2C3V6DR1": [
+        null
+      ]
+    },
+    "config_entry_id": "01KTE873W3ABE6ZA8Z2C3V6DR1",
+    "config_subentry_id": null,
+    "connections": [
+      [
+        "mac",
+        "5f:77:85:78:0b:d5"
+      ]
+    ],
+    "created_at": 1797699480.644216,
+    "disabled_by": null,
+    "entry_type": null,
+    "hw_version": null,
+    "id": "8814b0677509f5a83a75262bd3d16a5c",
+    "identifiers": [],
+    "labels": [],
+    "manufacturer": "",
+    "model": null,
+    "model_id": null,
+    "modified_at": 1797699480.653288,
+    "name_by_user": null,
+    "name": "",
+    "next_name_part": null,
+    "parent_device_id": null,
+    "primary_config_entry": "01KTE873W3ABE6ZA8Z2C3V6DR1",
+    "serial_number": null,
+    "sw_version": null,
+    "via_device_id": null
+  },
+  {
+    "area_id": null,
+    "configuration_url": null,
+    "config_entries": [
+      "01KTE873W3ABE6ZA8Z2C3V6DR1"
+    ],
+    "config_entries_subentries": {
+      "01KTE873W3ABE6ZA8Z2C3V6DR1": [
+        null
+      ]
+    },
+    "config_entry_id": "01KTE873W3ABE6ZA8Z2C3V6DR1",
+    "config_subentry_id": null,
+    "connections": [
+      [
+        "mac",
+        "f9:11:e1:11:34:50"
+      ]
+    ],
+    "created_at": 1797717092.665009,
+    "disabled_by": null,
+    "entry_type": null,
+    "hw_version": null,
+    "id": "fe3d88c0961ddf73ea90841d8c78a301",
+    "identifiers": [],
+    "labels": [],
+    "manufacturer": "",
+    "model": null,
+    "model_id": null,
+    "modified_at": 1797717092.674423,
+    "name_by_user": null,
+    "name": "",
+    "next_name_part": null,
+    "parent_device_id": null,
+    "primary_config_entry": "01KTE873W3ABE6ZA8Z2C3V6DR1",
+    "serial_number": null,
+    "sw_version": null,
+    "via_device_id": null
+  },
+  {
+    "area_id": null,
+    "configuration_url": null,
+    "config_entries": [
+      "01KTE873W3ABE6ZA8Z2C3V6DR1"
+    ],
+    "config_entries_subentries": {
+      "01KTE873W3ABE6ZA8Z2C3V6DR1": [
+        null
+      ]
+    },
+    "config_entry_id": "01KTE873W3ABE6ZA8Z2C3V6DR1",
+    "config_subentry_id": null,
+    "connections": [
+      [
+        "mac",
+        "cd:9c:35:c9:e3:bb"
+      ]
+    ],
+    "created_at": 1797796743.994257,
+    "disabled_by": null,
+    "entry_type": null,
+    "hw_version": null,
+    "id": "26068caa8dd6bdf2aa08913ce2d2dae9",
+    "identifiers": [],
+    "labels": [],
+    "manufacturer": "",
+    "model": null,
+    "model_id": null,
+    "modified_at": 1797796744.004314,
     "name_by_user": null,
     "name": "",
     "next_name_part": null,

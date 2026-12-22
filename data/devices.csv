@@ -81,9 +81,7 @@ e715b6f8ac84bd3139281ea598576272,Hall.Robot.Damsugaren.Roborock,roborock-vacuum-
 8fb84ae433827071eea4c8c4f79acf96,,Sigenergy ESS,,TypQxQ,integration
 152899b9ee49ba19cf84815acc2e97fa,,Matter Server,,Official apps,Home Assistant App
 01cfb9510678dd86df9825a1dc38cad2,,Kontor,,Google Inc.,Google Nest Mini
-05d041a8d1fbaff7693ea7a634280474,Kontor.Hub.SmartThings-IoT,Hub - SmartThings - IoT,kontor,"SAMJIN Co., Ltd.",V3_HUB
 8ece2dc73876c1f63df9ae0dac358bf2,Kontor.Hub.SmartThings-IoT,SureFlap Hub,kontor,"SAMJIN Co., Ltd.",V3_HUB
-505b3e1585526fb837ec369df6f80889,Kök.Hub.SmartThings-Security,Hub - SmartThings - Larm,kok,"SAMJIN Co., Ltd.",V4_HUB
 203d88e24421351a558b5703f707518d,Kök.Hub.SmartThings-Security,hubv4-04022002128,kok,"SAMJIN Co., Ltd.",V4_HUB
 73192775411568542446392ff43adbcf,,Dimmer - Tvrum - Taklampa,tv_rum,Plejd,DIM-01
 2b21993456a43c536baaf2a905ed5e9f,,Dimmer - Kontor - Taklampa,kontor,Plejd,DIM-01
@@ -91,8 +89,6 @@ e715b6f8ac84bd3139281ea598576272,Hall.Robot.Damsugaren.Roborock,roborock-vacuum-
 dec4be677b02529af5e37923bd26ae45,Kontor.Printer.HPColorLaserMFP178.InternetPrintingProtocol,HP Color Laser MFP 178nw,kontor,HP,HP Color Laser MFP 178 179
 7f298614e8ac9e5430b2d6c7ceff3169,Utomhus.Car.VolovC40,Volvo C40,utomhus,Volvo,C40 ELECTRIC (2024)
 2a53504bdf80313ef44e6754e8ba9e12,Groventre.Outlet.Fönsterlampa.Verisure,Groventre,groventre,Verisure,SmartPlug
-fb963ea7b8615fe86c63c2b00d492027,Kök.Vitvara.Kyl.SmartThings,Kyl,kok,Samsung Electronics,TP1X_REF_21K
-81bed6809bbdc636e8833ca499a181bb,Kök.Vitvara.Frys.SmartThings,Frys,kok,Samsung Electronics,TP1X_REF_21K
 dcaf6c21f1c7baa315cfa1c9854023e7,,Google Translate en com,,Google,Google Translate TTS
 2ff164427d5adfe0ac700e8f181b6876,Kontor.Hub.Telldus,Hemma,kontor,Telldus,TellStick ZNet Lite v2
 0cbddff2e31da5b976afe10e6affd44e,Utomhus.Switch.Fontän.Telldus,cleveriq01,utomhus,Kangtai,Selflearning:Cleverio
@@ -138,9 +134,9 @@ c90f9f707d4d64564e94dfe1381f0760,,SEHP5CG62719NX,,,
 489809360c37ab4326cf525bba3341fc,,Hemma,,Netatmo,Home
 d9ba39079429e0074c0c44f1a561f48c,,Music Assistant,,Music Assistant,Home Assistant App
 abd9a42ae900c5e8cf9eef6ae80299d0,,Plejd-Gateway,,IEEE Registration Authority,
-4913ae795f92875e45508bb020edb322,,Vardagsrum,vardagsrum,Chromecast,Unknown model
-3d42e57abd1395ae6c2982d39ad21523,,Bastun,kallare,Chromecast,Unknown model
-271595be24bd32070db4f5aa873ce6ce,,Chromecast,felix_rum,Chromecast,Unknown model
+4913ae795f92875e45508bb020edb322,,Vardagsrum,vardagsrum,Google Inc.,Nest Audio
+3d42e57abd1395ae6c2982d39ad21523,,Bastun,kallare,Google Inc.,Google Nest Mini
+271595be24bd32070db4f5aa873ce6ce,,Chromecast,felix_rum,Google Inc.,Chromecast
 447b85c9d881a86cd6d09662fc33a65c,,Kök,kok,SONOS,Bookshelf
 46162568d0ad994c680575bc41f64b01,,MacBook Pro som tillhör Leo,,Apple,"MacBook Pro (MacBookPro18,1)"
 12181ff10f185244e1e6176d9b58002b,,[LG] webOS TV OLED55G36LA,tv_rum,LG,OLED55G36LA
@@ -203,9 +199,9 @@ aeec03b2b5556150beaa23cb8107606e,,,,,
 86f73584b43462bee588b0da54a5f60d,,Zigbee2MQTT,,Home Assistant App: Zigbee2MQTT,Home Assistant App
 dbf636f6be7322a37c0b139251650853,,Zigbee2MQTT Bridge,,Zigbee2MQTT,Bridge
 4340d377887be25c76efe4e93b1e5011,Sovrum.BinarySensor.Rörelse.Telldus,Sovrum.Sensor.Multisensor.Telldus,,,
-6a328bbe5558332c5cb09ec0ed075ce1,Sovrum.Sensor.Multisensor.Telldus,Sovrum.Sensor.Multisensor.Telldus,,Zwave,0086-0002-0064
+6a328bbe5558332c5cb09ec0ed075ce1,Sovrum.Sensor.Multisensor.Telldus,Sovrum.Sensor.Multisensor.Telldus,,Zwave,N/A
 5d3ba026b264ab476ae28560965c6402,Matkällare.BinarySensor.Rörelse.Telldus,Matkällare.Sensor.Multisensor.Telldus,,,
-19cd6c2604a333d265689584cebd95e6,,Matkällare.Sensor.Multisensor.Telldus,,Zwave,0086-0002-0064
+19cd6c2604a333d265689584cebd95e6,,Matkällare.Sensor.Multisensor.Telldus,,Zwave,N/A
 eb76ddf3fb95072d4e997290960b1e3d,,cleveriq02,,,
 efdbd4409d8d9210ef84eab17f1028ac,,iPhone,,,
 c254575edfbcaab4137ae566f16f0d0d,,,,,
@@ -221,6 +217,10 @@ cb3395ef9791dda5638c97480a3c5ff6,,Kattrum.Outlet.Badrumsfläkt.Zigbee,,IKEA,TRET
 8b3804f8e80b79e70a4faf6a4cabafa9,,Vardagsrum.Sensor.Klimat.Zigbee,,IKEA,VINDSTYRKA air quality and humidity sensor
 c9d5696a16302c31cf557e75faa2d37e,,Källarhall.BinarySensor.Rök.Zigbee,,Aqara,Smart smoke detector
 09f2bfb9a8a9545a9be51ea44fe25dc2,,,,,
+3f731c4d67cfb0935eb10aad0accb344,,iPhone,,,
+8814b0677509f5a83a75262bd3d16a5c,,,,,
+fe3d88c0961ddf73ea90841d8c78a301,,,,,
+26068caa8dd6bdf2aa08913ce2d2dae9,,,,,
 2b2846f84816265a4b2b3c8bdbe99a74,,Port 1,,,
 a8c4b915b3be052ae39c04caded9c07a,,Port 2,,,
 da29e8c69b75f3fc2fedead88b457336,,Port 3,,,

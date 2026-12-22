@@ -787,7 +787,7 @@
     "icon": null,
     "id": "7198578cd63323057475bf3b232d5a7b",
     "labels": [],
-    "modified_at": 1797521004.748078,
+    "modified_at": 1797675046.05761,
     "name": null,
     "next_name_part": "device",
     "options": {
@@ -13717,7 +13717,7 @@
     "icon": null,
     "id": "848fdd8238f49d0a5e8e58fb49d58b61",
     "labels": [],
-    "modified_at": 1797625396.076197,
+    "modified_at": 1797871415.115276,
     "name": null,
     "next_name_part": "device",
     "options": {
@@ -13816,7 +13816,7 @@
     "icon": null,
     "id": "a3842615f55e43e1f77e619b56a42f72",
     "labels": [],
-    "modified_at": 1797640763.356276,
+    "modified_at": 1797675045.007976,
     "name": null,
     "next_name_part": "device",
     "options": {
@@ -16794,7 +16794,7 @@
     "icon": null,
     "id": "0a5a66e91fbcc2b99bcbafc0f1a10fcb",
     "labels": [],
-    "modified_at": 1797252264.848656,
+    "modified_at": 1797675045.156548,
     "name": null,
     "next_name_part": "device",
     "options": {
@@ -17073,7 +17073,7 @@
     "icon": null,
     "id": "8579cefe3774a2e538ab3e90262b69fc",
     "labels": [],
-    "modified_at": 1797670468.309887,
+    "modified_at": 1797874547.522882,
     "name": null,
     "next_name_part": "device",
     "options": {
@@ -17994,39 +17994,6 @@
   {
     "area_id": null,
     "categories": {},
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "created_at": 1764913944.803065,
-    "device_id": "505b3e1585526fb837ec369df6f80889",
-    "disabled_by": null,
-    "entity_category": "config",
-    "entity_id": "update.hub_smartthings_larm_firmware",
-    "hidden_by": null,
-    "icon": null,
-    "id": "60327fefcacca984df282983faec5d6d",
-    "labels": [],
-    "modified_at": 1797055026.434263,
-    "name": null,
-    "next_name_part": "device",
-    "options": {
-      "cloud.alexa": {
-        "should_expose": false
-      },
-      "conversation": {
-        "should_expose": false
-      },
-      "cloud.google_assistant": {
-        "should_expose": false
-      }
-    },
-    "original_name": "Fast programvara",
-    "platform": "smartthings",
-    "translation_key": null,
-    "unique_id": "bcb9abb5-82ed-47f2-b0b9-3187a51a3438_main"
-  },
-  {
-    "area_id": null,
-    "categories": {},
     "config_entry_id": "01KBPWZTD5S2YFN6AKAB9389DG",
     "config_subentry_id": null,
     "created_at": 1735990342.788068,
@@ -18236,7 +18203,7 @@
     "icon": null,
     "id": "1188835fbe61064a404bcb992e15000f",
     "labels": [],
-    "modified_at": 1797269436.19178,
+    "modified_at": 1797680302.687063,
     "name": null,
     "next_name_part": "device",
     "options": {
@@ -20909,636 +20876,6 @@
     "platform": "verisure",
     "translation_key": null,
     "unique_id": "2AU5 72E7"
-  },
-  {
-    "area_id": null,
-    "categories": {},
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "created_at": 1772893275.351805,
-    "device_id": "fb963ea7b8615fe86c63c2b00d492027",
-    "disabled_by": null,
-    "entity_category": null,
-    "entity_id": "binary_sensor.kyl_dorr",
-    "hidden_by": null,
-    "icon": null,
-    "id": "0ddf814e37037984779aaddaf748af87",
-    "labels": [],
-    "modified_at": 1772893275.360282,
-    "name": null,
-    "next_name_part": "device",
-    "options": {
-      "cloud.alexa": {
-        "should_expose": false
-      },
-      "cloud.google_assistant": {
-        "should_expose": false
-      },
-      "conversation": {
-        "should_expose": true
-      }
-    },
-    "original_name": "Dörr",
-    "platform": "smartthings",
-    "translation_key": null,
-    "unique_id": "9b8581da-cc35-7f69-5de0-33cd21ab6c01_main_contactSensor_contact_contact"
-  },
-  {
-    "area_id": null,
-    "categories": {},
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "created_at": 1772893275.367493,
-    "device_id": "81bed6809bbdc636e8833ca499a181bb",
-    "disabled_by": null,
-    "entity_category": null,
-    "entity_id": "binary_sensor.frys_dorr",
-    "hidden_by": null,
-    "icon": null,
-    "id": "cc63684426a4f54089739578acf57f69",
-    "labels": [],
-    "modified_at": 1772893275.372087,
-    "name": null,
-    "next_name_part": "device",
-    "options": {
-      "cloud.alexa": {
-        "should_expose": false
-      },
-      "cloud.google_assistant": {
-        "should_expose": false
-      },
-      "conversation": {
-        "should_expose": true
-      }
-    },
-    "original_name": "Dörr",
-    "platform": "smartthings",
-    "translation_key": null,
-    "unique_id": "22666d57-6553-f524-f43e-ab6590d07dc3_main_contactSensor_contact_contact"
-  },
-  {
-    "area_id": null,
-    "categories": {},
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "created_at": 1772893275.386251,
-    "device_id": "fb963ea7b8615fe86c63c2b00d492027",
-    "disabled_by": null,
-    "entity_category": "config",
-    "entity_id": "number.kyl_maltemperatur",
-    "hidden_by": null,
-    "icon": null,
-    "id": "099d9962711df69d631097aa0339b1bc",
-    "labels": [],
-    "modified_at": 1772893275.393888,
-    "name": null,
-    "next_name_part": "device",
-    "options": {
-      "cloud.alexa": {
-        "should_expose": false
-      },
-      "cloud.google_assistant": {
-        "should_expose": false
-      },
-      "conversation": {
-        "should_expose": false
-      }
-    },
-    "original_name": "Måltemperatur",
-    "platform": "smartthings",
-    "translation_key": "target_temperature",
-    "unique_id": "9b8581da-cc35-7f69-5de0-33cd21ab6c01_onedoor_thermostatCoolingSetpoint_coolingSetpoint_coolingSetpoint"
-  },
-  {
-    "area_id": null,
-    "categories": {},
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "created_at": 1772893275.40775,
-    "device_id": "81bed6809bbdc636e8833ca499a181bb",
-    "disabled_by": null,
-    "entity_category": "config",
-    "entity_id": "number.frys_maltemperatur",
-    "hidden_by": null,
-    "icon": null,
-    "id": "cbda5b38fc59c601308d24e4567b6ede",
-    "labels": [],
-    "modified_at": 1772893275.412224,
-    "name": null,
-    "next_name_part": "device",
-    "options": {
-      "cloud.alexa": {
-        "should_expose": false
-      },
-      "cloud.google_assistant": {
-        "should_expose": false
-      },
-      "conversation": {
-        "should_expose": false
-      }
-    },
-    "original_name": "Måltemperatur",
-    "platform": "smartthings",
-    "translation_key": "target_temperature",
-    "unique_id": "22666d57-6553-f524-f43e-ab6590d07dc3_onedoor_thermostatCoolingSetpoint_coolingSetpoint_coolingSetpoint"
-  },
-  {
-    "area_id": null,
-    "categories": {},
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "created_at": 1772893275.434576,
-    "device_id": "fb963ea7b8615fe86c63c2b00d492027",
-    "disabled_by": null,
-    "entity_category": null,
-    "entity_id": "sensor.kyl_energi",
-    "hidden_by": null,
-    "icon": null,
-    "id": "5691704a3e852e37044d3d7eda4258c9",
-    "labels": [],
-    "modified_at": 1772893275.440521,
-    "name": null,
-    "next_name_part": "device",
-    "options": {
-      "cloud.alexa": {
-        "should_expose": false
-      },
-      "cloud.google_assistant": {
-        "should_expose": false
-      },
-      "sensor": {
-        "suggested_display_precision": 2
-      },
-      "conversation": {
-        "should_expose": false
-      }
-    },
-    "original_name": "Energi",
-    "platform": "smartthings",
-    "translation_key": null,
-    "unique_id": "9b8581da-cc35-7f69-5de0-33cd21ab6c01_main_powerConsumptionReport_powerConsumption_energy_meter"
-  },
-  {
-    "area_id": null,
-    "categories": {},
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "created_at": 1772893275.442728,
-    "device_id": "fb963ea7b8615fe86c63c2b00d492027",
-    "disabled_by": null,
-    "entity_category": null,
-    "entity_id": "sensor.kyl_effekt",
-    "hidden_by": null,
-    "icon": null,
-    "id": "1135bf4b070efb80a6da01d94488e2b4",
-    "labels": [],
-    "modified_at": 1772893275.454324,
-    "name": null,
-    "next_name_part": "device",
-    "options": {
-      "cloud.alexa": {
-        "should_expose": false
-      },
-      "cloud.google_assistant": {
-        "should_expose": false
-      },
-      "sensor": {
-        "suggested_display_precision": 2
-      },
-      "conversation": {
-        "should_expose": false
-      }
-    },
-    "original_name": "Effekt",
-    "platform": "smartthings",
-    "translation_key": null,
-    "unique_id": "9b8581da-cc35-7f69-5de0-33cd21ab6c01_main_powerConsumptionReport_powerConsumption_power_meter"
-  },
-  {
-    "area_id": null,
-    "categories": {},
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "created_at": 1772893275.457069,
-    "device_id": "fb963ea7b8615fe86c63c2b00d492027",
-    "disabled_by": null,
-    "entity_category": null,
-    "entity_id": "sensor.kyl_energiskillnad",
-    "hidden_by": null,
-    "icon": null,
-    "id": "6466d69d8fc83a346e8cdc365c7dc497",
-    "labels": [],
-    "modified_at": 1772893275.462857,
-    "name": null,
-    "next_name_part": "device",
-    "options": {
-      "cloud.alexa": {
-        "should_expose": false
-      },
-      "cloud.google_assistant": {
-        "should_expose": false
-      },
-      "sensor": {
-        "suggested_display_precision": 2
-      },
-      "conversation": {
-        "should_expose": false
-      }
-    },
-    "original_name": "Energiskillnad",
-    "platform": "smartthings",
-    "translation_key": "energy_difference",
-    "unique_id": "9b8581da-cc35-7f69-5de0-33cd21ab6c01_main_powerConsumptionReport_powerConsumption_deltaEnergy_meter"
-  },
-  {
-    "area_id": null,
-    "categories": {},
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "created_at": 1772893275.467964,
-    "device_id": "fb963ea7b8615fe86c63c2b00d492027",
-    "disabled_by": null,
-    "entity_category": null,
-    "entity_id": "sensor.kyl_energi_2",
-    "hidden_by": null,
-    "icon": null,
-    "id": "38f2f98e36ca2c4d6a15e14eccc58182",
-    "labels": [],
-    "modified_at": 1772893275.473846,
-    "name": null,
-    "next_name_part": "device",
-    "options": {
-      "cloud.alexa": {
-        "should_expose": false
-      },
-      "cloud.google_assistant": {
-        "should_expose": false
-      },
-      "sensor": {
-        "suggested_display_precision": 2
-      },
-      "conversation": {
-        "should_expose": false
-      }
-    },
-    "original_name": "Energi",
-    "platform": "smartthings",
-    "translation_key": "power_energy",
-    "unique_id": "9b8581da-cc35-7f69-5de0-33cd21ab6c01_main_powerConsumptionReport_powerConsumption_powerEnergy_meter"
-  },
-  {
-    "area_id": null,
-    "categories": {},
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "created_at": 1772893275.47913,
-    "device_id": "fb963ea7b8615fe86c63c2b00d492027",
-    "disabled_by": null,
-    "entity_category": null,
-    "entity_id": "sensor.kyl_energi_sparad",
-    "hidden_by": null,
-    "icon": null,
-    "id": "c56acedeca6970c0171800bb1b64ff5f",
-    "labels": [],
-    "modified_at": 1772893275.486944,
-    "name": null,
-    "next_name_part": "device",
-    "options": {
-      "cloud.alexa": {
-        "should_expose": false
-      },
-      "cloud.google_assistant": {
-        "should_expose": false
-      },
-      "sensor": {
-        "suggested_display_precision": 2
-      },
-      "conversation": {
-        "should_expose": false
-      }
-    },
-    "original_name": "Energi sparad",
-    "platform": "smartthings",
-    "translation_key": "energy_saved",
-    "unique_id": "9b8581da-cc35-7f69-5de0-33cd21ab6c01_main_powerConsumptionReport_powerConsumption_energySaved_meter"
-  },
-  {
-    "area_id": null,
-    "categories": {},
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "created_at": 1772893275.489382,
-    "device_id": "fb963ea7b8615fe86c63c2b00d492027",
-    "disabled_by": null,
-    "entity_category": null,
-    "entity_id": "sensor.kyl_temperatur",
-    "hidden_by": null,
-    "icon": null,
-    "id": "fc86d6e8ad085b3be19ad15648166df2",
-    "labels": [],
-    "modified_at": 1772893275.494924,
-    "name": null,
-    "next_name_part": "device",
-    "options": {
-      "cloud.alexa": {
-        "should_expose": false
-      },
-      "cloud.google_assistant": {
-        "should_expose": false
-      },
-      "sensor": {
-        "suggested_display_precision": 1
-      },
-      "conversation": {
-        "should_expose": true
-      }
-    },
-    "original_name": "Temperatur",
-    "platform": "smartthings",
-    "translation_key": null,
-    "unique_id": "9b8581da-cc35-7f69-5de0-33cd21ab6c01_onedoor_temperatureMeasurement_temperature_temperature"
-  },
-  {
-    "area_id": null,
-    "categories": {},
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "created_at": 1772893275.515448,
-    "device_id": "81bed6809bbdc636e8833ca499a181bb",
-    "disabled_by": null,
-    "entity_category": null,
-    "entity_id": "sensor.frys_energi",
-    "hidden_by": null,
-    "icon": null,
-    "id": "2f0446b1079e18bd081ff85d70ad79fc",
-    "labels": [],
-    "modified_at": 1772893275.52419,
-    "name": null,
-    "next_name_part": "device",
-    "options": {
-      "cloud.alexa": {
-        "should_expose": false
-      },
-      "cloud.google_assistant": {
-        "should_expose": false
-      },
-      "sensor": {
-        "suggested_display_precision": 2
-      },
-      "conversation": {
-        "should_expose": false
-      }
-    },
-    "original_name": "Energi",
-    "platform": "smartthings",
-    "translation_key": null,
-    "unique_id": "22666d57-6553-f524-f43e-ab6590d07dc3_main_powerConsumptionReport_powerConsumption_energy_meter"
-  },
-  {
-    "area_id": null,
-    "categories": {},
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "created_at": 1772893275.526614,
-    "device_id": "81bed6809bbdc636e8833ca499a181bb",
-    "disabled_by": null,
-    "entity_category": null,
-    "entity_id": "sensor.frys_effekt",
-    "hidden_by": null,
-    "icon": null,
-    "id": "54a9b6effeab70305fdf9c1fc664f51b",
-    "labels": [],
-    "modified_at": 1772893275.535101,
-    "name": null,
-    "next_name_part": "device",
-    "options": {
-      "cloud.alexa": {
-        "should_expose": false
-      },
-      "cloud.google_assistant": {
-        "should_expose": false
-      },
-      "sensor": {
-        "suggested_display_precision": 2
-      },
-      "conversation": {
-        "should_expose": false
-      }
-    },
-    "original_name": "Effekt",
-    "platform": "smartthings",
-    "translation_key": null,
-    "unique_id": "22666d57-6553-f524-f43e-ab6590d07dc3_main_powerConsumptionReport_powerConsumption_power_meter"
-  },
-  {
-    "area_id": null,
-    "categories": {},
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "created_at": 1772893275.537628,
-    "device_id": "81bed6809bbdc636e8833ca499a181bb",
-    "disabled_by": null,
-    "entity_category": null,
-    "entity_id": "sensor.frys_energiskillnad",
-    "hidden_by": null,
-    "icon": null,
-    "id": "e1a63be3fe51220f0779d62a9ba35dde",
-    "labels": [],
-    "modified_at": 1772893275.549679,
-    "name": null,
-    "next_name_part": "device",
-    "options": {
-      "cloud.alexa": {
-        "should_expose": false
-      },
-      "cloud.google_assistant": {
-        "should_expose": false
-      },
-      "sensor": {
-        "suggested_display_precision": 2
-      },
-      "conversation": {
-        "should_expose": false
-      }
-    },
-    "original_name": "Energiskillnad",
-    "platform": "smartthings",
-    "translation_key": "energy_difference",
-    "unique_id": "22666d57-6553-f524-f43e-ab6590d07dc3_main_powerConsumptionReport_powerConsumption_deltaEnergy_meter"
-  },
-  {
-    "area_id": null,
-    "categories": {},
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "created_at": 1772893275.552156,
-    "device_id": "81bed6809bbdc636e8833ca499a181bb",
-    "disabled_by": null,
-    "entity_category": null,
-    "entity_id": "sensor.frys_energi_2",
-    "hidden_by": null,
-    "icon": null,
-    "id": "a2910e79b4cfc0ec266a1d6e8a311c03",
-    "labels": [],
-    "modified_at": 1772893275.560048,
-    "name": null,
-    "next_name_part": "device",
-    "options": {
-      "cloud.alexa": {
-        "should_expose": false
-      },
-      "cloud.google_assistant": {
-        "should_expose": false
-      },
-      "sensor": {
-        "suggested_display_precision": 2
-      },
-      "conversation": {
-        "should_expose": false
-      }
-    },
-    "original_name": "Energi",
-    "platform": "smartthings",
-    "translation_key": "power_energy",
-    "unique_id": "22666d57-6553-f524-f43e-ab6590d07dc3_main_powerConsumptionReport_powerConsumption_powerEnergy_meter"
-  },
-  {
-    "area_id": null,
-    "categories": {},
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "created_at": 1772893275.565148,
-    "device_id": "81bed6809bbdc636e8833ca499a181bb",
-    "disabled_by": null,
-    "entity_category": null,
-    "entity_id": "sensor.frys_energi_sparad",
-    "hidden_by": null,
-    "icon": null,
-    "id": "f1f144e776aed22c2ee030edc1723f62",
-    "labels": [],
-    "modified_at": 1772893275.570871,
-    "name": null,
-    "next_name_part": "device",
-    "options": {
-      "cloud.alexa": {
-        "should_expose": false
-      },
-      "cloud.google_assistant": {
-        "should_expose": false
-      },
-      "sensor": {
-        "suggested_display_precision": 2
-      },
-      "conversation": {
-        "should_expose": false
-      }
-    },
-    "original_name": "Energi sparad",
-    "platform": "smartthings",
-    "translation_key": "energy_saved",
-    "unique_id": "22666d57-6553-f524-f43e-ab6590d07dc3_main_powerConsumptionReport_powerConsumption_energySaved_meter"
-  },
-  {
-    "area_id": null,
-    "categories": {},
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "created_at": 1772893275.573119,
-    "device_id": "81bed6809bbdc636e8833ca499a181bb",
-    "disabled_by": null,
-    "entity_category": null,
-    "entity_id": "sensor.frys_temperatur",
-    "hidden_by": null,
-    "icon": null,
-    "id": "aa77501300be2f981edb39d83dab187a",
-    "labels": [],
-    "modified_at": 1772893275.582932,
-    "name": null,
-    "next_name_part": "device",
-    "options": {
-      "cloud.alexa": {
-        "should_expose": false
-      },
-      "cloud.google_assistant": {
-        "should_expose": false
-      },
-      "sensor": {
-        "suggested_display_precision": 1
-      },
-      "conversation": {
-        "should_expose": true
-      }
-    },
-    "original_name": "Temperatur",
-    "platform": "smartthings",
-    "translation_key": null,
-    "unique_id": "22666d57-6553-f524-f43e-ab6590d07dc3_onedoor_temperatureMeasurement_temperature_temperature"
-  },
-  {
-    "area_id": null,
-    "categories": {},
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "created_at": 1772893275.595467,
-    "device_id": "fb963ea7b8615fe86c63c2b00d492027",
-    "disabled_by": null,
-    "entity_category": "config",
-    "entity_id": "switch.kyl_snabbkylning",
-    "hidden_by": null,
-    "icon": null,
-    "id": "6a1a40decedc74598830c4f9a271470a",
-    "labels": [],
-    "modified_at": 1772893275.602378,
-    "name": null,
-    "next_name_part": "device",
-    "options": {
-      "cloud.alexa": {
-        "should_expose": false
-      },
-      "cloud.google_assistant": {
-        "should_expose": false
-      },
-      "conversation": {
-        "should_expose": false
-      }
-    },
-    "original_name": "Snabbkylning",
-    "platform": "smartthings",
-    "translation_key": "power_cool",
-    "unique_id": "9b8581da-cc35-7f69-5de0-33cd21ab6c01_main_samsungce.powerCool_activated_activated"
-  },
-  {
-    "area_id": null,
-    "categories": {},
-    "config_entry_id": "ecf14981bbdf7572bace3990a85373a7",
-    "config_subentry_id": null,
-    "created_at": 1772893275.607146,
-    "device_id": "81bed6809bbdc636e8833ca499a181bb",
-    "disabled_by": null,
-    "entity_category": "config",
-    "entity_id": "switch.frys_snabbfrysning",
-    "hidden_by": null,
-    "icon": null,
-    "id": "792b404646bc2362d8910a84c7101444",
-    "labels": [],
-    "modified_at": 1772893275.611233,
-    "name": null,
-    "next_name_part": "device",
-    "options": {
-      "cloud.alexa": {
-        "should_expose": false
-      },
-      "cloud.google_assistant": {
-        "should_expose": false
-      },
-      "conversation": {
-        "should_expose": false
-      }
-    },
-    "original_name": "Snabbfrysning",
-    "platform": "smartthings",
-    "translation_key": "power_freeze",
-    "unique_id": "22666d57-6553-f524-f43e-ab6590d07dc3_main_samsungce.powerFreeze_activated_activated"
   },
   {
     "area_id": null,
@@ -30473,7 +29810,7 @@
     "icon": null,
     "id": "9af9c09978b535e63924924eb102cc07",
     "labels": [],
-    "modified_at": 1797650484.20516,
+    "modified_at": 1797909775.97233,
     "name": null,
     "next_name_part": "device",
     "options": {
@@ -30539,7 +29876,7 @@
     "icon": null,
     "id": "7c8c3be76c803d1143a7f0adef3b5cfd",
     "labels": [],
-    "modified_at": 1797644630.935426,
+    "modified_at": 1797901364.414662,
     "name": null,
     "next_name_part": "device",
     "options": {
@@ -30605,7 +29942,7 @@
     "icon": null,
     "id": "37a8163cf48c825f84220fe2534b1817",
     "labels": [],
-    "modified_at": 1797650037.458428,
+    "modified_at": 1797911196.256014,
     "name": null,
     "next_name_part": "device",
     "options": {
@@ -30671,7 +30008,7 @@
     "icon": null,
     "id": "4ce854d50e2ae95e28c675946c7ab210",
     "labels": [],
-    "modified_at": 1797610564.154089,
+    "modified_at": 1797676217.880368,
     "name": null,
     "next_name_part": "device",
     "options": {
@@ -30803,7 +30140,7 @@
     "icon": null,
     "id": "178ceb121208d4aef73f7941362a1ecd",
     "labels": [],
-    "modified_at": 1797610545.028632,
+    "modified_at": 1797680278.39099,
     "name": null,
     "next_name_part": "device",
     "options": {
@@ -30869,7 +30206,7 @@
     "icon": null,
     "id": "542048f4b0b66e4ca334b127ca197f65",
     "labels": [],
-    "modified_at": 1797610554.803,
+    "modified_at": 1797832998.285843,
     "name": null,
     "next_name_part": "device",
     "options": {
@@ -37204,5 +36541,311 @@
     "platform": "mqtt",
     "translation_key": null,
     "unique_id": "0x348d13fffe2ae03a_humidity_zigbee2mqtt"
+  },
+  {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": null,
+    "config_subentry_id": null,
+    "created_at": 1797675045.85245,
+    "device_id": null,
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "automation.larm_rok_i_kallarhallen",
+    "hidden_by": null,
+    "icon": null,
+    "id": "4ec1f40dac934f2df1c112648f85789e",
+    "labels": [],
+    "modified_at": 1797675047.841504,
+    "name": null,
+    "next_name_part": null,
+    "options": {
+      "cloud.alexa": {
+        "should_expose": false
+      },
+      "conversation": {
+        "should_expose": false
+      }
+    },
+    "original_name": "Larm Rök i källarhallen",
+    "platform": "automation",
+    "translation_key": null,
+    "unique_id": "1797262200000"
+  },
+  {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": null,
+    "config_subentry_id": null,
+    "created_at": 1797678140.154417,
+    "device_id": null,
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "automation.test_rok_i_kallarhallen",
+    "hidden_by": null,
+    "icon": null,
+    "id": "600aa76349806d939153e83fb564f8ea",
+    "labels": [],
+    "modified_at": 1797678140.160129,
+    "name": null,
+    "next_name_part": null,
+    "options": {
+      "cloud.alexa": {
+        "should_expose": false
+      },
+      "cloud.google_assistant": {
+        "should_expose": false
+      },
+      "conversation": {
+        "should_expose": false
+      }
+    },
+    "original_name": "Test Rök i källarhallen",
+    "platform": "automation",
+    "translation_key": null,
+    "unique_id": "1797262200001"
+  },
+  {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "01KTE873W3ABE6ZA8Z2C3V6DR1",
+    "config_subentry_id": null,
+    "created_at": 1797683831.432965,
+    "device_id": "f57928653ece538818137ae247718503",
+    "disabled_by": null,
+    "entity_category": "diagnostic",
+    "entity_id": "sensor.kok_cloud_gateway_ultra_mac_adress_for_upplank",
+    "hidden_by": null,
+    "icon": null,
+    "id": "7d2bf0639ebcf123d8d090a5162d036c",
+    "labels": [],
+    "modified_at": 1797683831.439436,
+    "name": null,
+    "next_name_part": "device",
+    "options": {
+      "cloud.alexa": {
+        "should_expose": false
+      },
+      "cloud.google_assistant": {
+        "should_expose": false
+      },
+      "conversation": {
+        "should_expose": false
+      }
+    },
+    "original_name": "MAC-adress för upplänk",
+    "platform": "unifi",
+    "translation_key": "device_uplink_mac",
+    "unique_id": "device_uplink_mac-9c:05:d6:aa:be:f8"
+  },
+  {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "01KTE873W3ABE6ZA8Z2C3V6DR1",
+    "config_subentry_id": null,
+    "created_at": 1782659571.146299,
+    "device_id": "3f731c4d67cfb0935eb10aad0accb344",
+    "disabled_by": "integration",
+    "entity_category": "diagnostic",
+    "entity_id": "device_tracker.iphone_9",
+    "hidden_by": null,
+    "icon": null,
+    "id": "fd709e1d2e725f3acd67456c4cc3eba1",
+    "labels": [],
+    "modified_at": 1797696272.263634,
+    "name": null,
+    "next_name_part": "device",
+    "options": {
+      "cloud.alexa": {
+        "should_expose": false
+      },
+      "cloud.google_assistant": {
+        "should_expose": false
+      }
+    },
+    "original_name": null,
+    "platform": "unifi",
+    "translation_key": null,
+    "unique_id": "default-56:db:95:d6:c8:01"
+  },
+  {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "01KTE873W3ABE6ZA8Z2C3V6DR1",
+    "config_subentry_id": null,
+    "created_at": 1797699480.645757,
+    "device_id": "8814b0677509f5a83a75262bd3d16a5c",
+    "disabled_by": "integration",
+    "entity_category": "diagnostic",
+    "entity_id": "sensor.default_lankhastighet_12",
+    "hidden_by": null,
+    "icon": null,
+    "id": "335dbd5b51b28a5d67d65dc3657d6358",
+    "labels": [],
+    "modified_at": 1797699480.649689,
+    "name": null,
+    "next_name_part": "device",
+    "options": {
+      "cloud.alexa": {
+        "should_expose": false
+      },
+      "cloud.google_assistant": {
+        "should_expose": false
+      }
+    },
+    "original_name": "Länkhastighet",
+    "platform": "unifi",
+    "translation_key": "wired_client_link_speed",
+    "unique_id": "wired_speed-5f:77:85:78:0b:d5"
+  },
+  {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "01KTE873W3ABE6ZA8Z2C3V6DR1",
+    "config_subentry_id": null,
+    "created_at": 1797699480.654365,
+    "device_id": "8814b0677509f5a83a75262bd3d16a5c",
+    "disabled_by": "integration",
+    "entity_category": "diagnostic",
+    "entity_id": "device_tracker.unifi_default_5f_77_85_78_0b_d5",
+    "hidden_by": null,
+    "icon": null,
+    "id": "37338c91267e05a9c640f001f132c83f",
+    "labels": [],
+    "modified_at": 1797699480.657448,
+    "name": null,
+    "next_name_part": "device",
+    "options": {
+      "cloud.alexa": {
+        "should_expose": false
+      },
+      "cloud.google_assistant": {
+        "should_expose": false
+      }
+    },
+    "original_name": null,
+    "platform": "unifi",
+    "translation_key": null,
+    "unique_id": "default-5f:77:85:78:0b:d5"
+  },
+  {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "01KTE873W3ABE6ZA8Z2C3V6DR1",
+    "config_subentry_id": null,
+    "created_at": 1797717092.666569,
+    "device_id": "fe3d88c0961ddf73ea90841d8c78a301",
+    "disabled_by": "integration",
+    "entity_category": "diagnostic",
+    "entity_id": "sensor.default_lankhastighet_13",
+    "hidden_by": null,
+    "icon": null,
+    "id": "3a7d98609a552d111f8ccce442706ca2",
+    "labels": [],
+    "modified_at": 1797717092.670527,
+    "name": null,
+    "next_name_part": "device",
+    "options": {
+      "cloud.alexa": {
+        "should_expose": false
+      },
+      "cloud.google_assistant": {
+        "should_expose": false
+      }
+    },
+    "original_name": "Länkhastighet",
+    "platform": "unifi",
+    "translation_key": "wired_client_link_speed",
+    "unique_id": "wired_speed-f9:11:e1:11:34:50"
+  },
+  {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "01KTE873W3ABE6ZA8Z2C3V6DR1",
+    "config_subentry_id": null,
+    "created_at": 1797717092.675467,
+    "device_id": "fe3d88c0961ddf73ea90841d8c78a301",
+    "disabled_by": "integration",
+    "entity_category": "diagnostic",
+    "entity_id": "device_tracker.unifi_default_f9_11_e1_11_34_50",
+    "hidden_by": null,
+    "icon": null,
+    "id": "9d64234cd544c09c1a2167d5bd5013ef",
+    "labels": [],
+    "modified_at": 1797717092.678069,
+    "name": null,
+    "next_name_part": "device",
+    "options": {
+      "cloud.alexa": {
+        "should_expose": false
+      },
+      "cloud.google_assistant": {
+        "should_expose": false
+      }
+    },
+    "original_name": null,
+    "platform": "unifi",
+    "translation_key": null,
+    "unique_id": "default-f9:11:e1:11:34:50"
+  },
+  {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "01KTE873W3ABE6ZA8Z2C3V6DR1",
+    "config_subentry_id": null,
+    "created_at": 1797796743.995891,
+    "device_id": "26068caa8dd6bdf2aa08913ce2d2dae9",
+    "disabled_by": "integration",
+    "entity_category": "diagnostic",
+    "entity_id": "sensor.default_lankhastighet_15",
+    "hidden_by": null,
+    "icon": null,
+    "id": "d3d55d019f1141287cd951fa9e65513a",
+    "labels": [],
+    "modified_at": 1797796744.00098,
+    "name": null,
+    "next_name_part": "device",
+    "options": {
+      "cloud.alexa": {
+        "should_expose": false
+      },
+      "cloud.google_assistant": {
+        "should_expose": false
+      }
+    },
+    "original_name": "Länkhastighet",
+    "platform": "unifi",
+    "translation_key": "wired_client_link_speed",
+    "unique_id": "wired_speed-cd:9c:35:c9:e3:bb"
+  },
+  {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "01KTE873W3ABE6ZA8Z2C3V6DR1",
+    "config_subentry_id": null,
+    "created_at": 1797796744.005706,
+    "device_id": "26068caa8dd6bdf2aa08913ce2d2dae9",
+    "disabled_by": "integration",
+    "entity_category": "diagnostic",
+    "entity_id": "device_tracker.unifi_default_cd_9c_35_c9_e3_bb",
+    "hidden_by": null,
+    "icon": null,
+    "id": "3a469532b6fe2835bb0804a5560b0fc6",
+    "labels": [],
+    "modified_at": 1797796744.0086,
+    "name": null,
+    "next_name_part": "device",
+    "options": {
+      "cloud.alexa": {
+        "should_expose": false
+      },
+      "cloud.google_assistant": {
+        "should_expose": false
+      }
+    },
+    "original_name": null,
+    "platform": "unifi",
+    "translation_key": null,
+    "unique_id": "default-cd:9c:35:c9:e3:bb"
   }
 ]
