@@ -174,7 +174,8 @@ Safety device. Do not start until phases 2 and 3 have been stable for at least a
 - [x] Search the repository for remaining references to the old entities. Done 2026-12-22: no YAML file references the SmartThings, old outlet, or old multisensor entities, or a raw Zigbee address.
 - [x] Decide whether to keep the SmartThings integration and the fridge and freezer dashboard rows. Decided 2026-12-19: the hubs are unplugged, the integration is removed, and the fridge, freezer, and hub firmware rows are removed from the dashboards.
 - [x] Run `scripts/export_inventory.py`. Done 2026-12-22, after the switch to the Dongle Max and the SmartThings removal.
-- [ ] Write ADR 0003, and update the architecture overview, roadmap, and MVP 3.
+- [x] Write ADR 0003 and update the architecture overview. Done 2026-12-22.
+- [ ] Update the roadmap and complete MVP 3, once the remaining checks are done.
 - [ ] Confirm that a Home Assistant backup includes the Zigbee2MQTT data.
 
 **Suggested commit:** `Document local Zigbee architecture`

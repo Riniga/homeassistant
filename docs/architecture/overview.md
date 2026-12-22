@@ -37,7 +37,7 @@ The project is in its initial foundation phase (see `docs/roadmap.md`). `docs/cl
 ├── docs/                        # Project documentation (this document lives here)
 │   ├── architecture/
 │   │   ├── overview.md              # This document
-│   │   └── decisions/                # ADR scaffold + 0001 (direct-to-main git workflow)
+│   │   └── decisions/                # ADR scaffold and ADRs 0001–0003
 │   ├── development/               # Setup, tools, and methodology docs
 │   ├── plans/                      # Implementation plans (docs/plans/NNN-slug.plan.md)
 │   ├── mvp/                         # MVP definitions (docs/mvp/NNN-slug.md)
@@ -48,7 +48,8 @@ The project is in its initial foundation phase (see `docs/roadmap.md`). `docs/cl
 ├── scripts/
 │   └── export_inventory.py        # Python script that populates data/
 ├── www/                            # Static assets served by HA (images, floorplan SVG/CSS)
-├── zigbee.db                        # Zigbee2MQTT/ZHA runtime database (gitignored; live, not regenerable — see docs/development/setup.md)
+├── zigbee2mqtt/                     # Zigbee2MQTT data, including the network key (gitignored; backup coverage to be confirmed — see ADR 0003)
+├── zigbee.db                        # Database from an earlier ZHA network, unused by Zigbee2MQTT (gitignored; live, not regenerable — see docs/development/setup.md)
 ├── .HA_VERSION                       # Tracked; low-churn HA version marker
 ├── .ha_run.lock                       # Gitignored; runtime PID/timestamp, rewritten every start
 ├── .claude/settings.json              # Committed Claude Code permissions for this repo
@@ -69,6 +70,8 @@ Directories referenced by `configuration.yaml` but **not present** in the reposi
 | Scripts | `scripts.yaml` | Currently empty; no scripts defined through HA's native script domain |
 | Blueprints | `blueprints/` | Reusable automation/script/template logic sourced from the community (motion lighting, TRADFRI remotes, zone notifications, confirmable notifications, inverted binary sensor) |
 | Custom integrations | `custom_components/` | Six vendored integrations: HACS (the integration/dependency manager itself), Gardena Smart System, Midea AC, Midea Dehumidifier (LAN), Plejd BLE, Sigenergy ESS |
+| Zigbee | Zigbee2MQTT and Mosquitto apps, SONOFF Dongle Max on USB; data in `zigbee2mqtt/` | Local Zigbee network, exposed to HA through MQTT discovery. See ADR 0003 |
+| Telldus | TellStick ZNet Lite v2, Telldus Live integration | 433 MHz devices and the two Z-Wave multisensors, through Telldus' cloud |
 | Dashboards | `dashboards/` + `lovelace.dashboards` in `configuration.yaml` | Four active YAML-mode dashboards (Home, Climate, Tech, Security) plus one empty placeholder (Energy) |
 | Inventory export tool | `scripts/export_inventory.py` | Standalone Python script (outside the HA process) that connects to HA's websocket API and exports the area/device/entity registries into `data/` |
 | Static assets | `www/` | Floorplan SVG/CSS and photos used by dashboards |
