@@ -37,7 +37,7 @@ The project is in its initial foundation phase (see `docs/roadmap.md`). `docs/cl
 ├── docs/                        # Project documentation (this document lives here)
 │   ├── architecture/
 │   │   ├── overview.md              # This document
-│   │   └── decisions/                # ADR scaffold and ADRs 0001–0003
+│   │   └── decisions/                # ADR scaffold and ADRs 0001–0004
 │   ├── development/               # Setup, tools, and methodology docs
 │   ├── plans/                      # Implementation plans (docs/plans/NNN-slug.plan.md)
 │   ├── mvp/                         # MVP definitions (docs/mvp/NNN-slug.md)

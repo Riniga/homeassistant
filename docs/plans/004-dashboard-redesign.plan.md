@@ -6,7 +6,7 @@ Implement MVP 4 (`docs/mvp/004-dashboard-redesign.md`): replace the current dash
 
 ## Status
 
-**2026-12-22: planned, not started.**
+**2026-12-22: phase 0 in progress.**
 
 ## Assumptions
 
@@ -31,7 +31,7 @@ Implement MVP 4 (`docs/mvp/004-dashboard-redesign.md`): replace the current dash
 
 ### Phase 0 — Foundation
 
-- [ ] Write an ADR for the dashboard approach: built-in cards, our own theme, sections views, YAML in Git. Use the next free ADR number; mark ADR 0002 superseded.
+- [x] Write an ADR for the dashboard approach: built-in cards, our own theme, sections views, YAML in Git. Use the next free ADR number; mark ADR 0002 superseded. Done 2026-12-22: ADR 0004.
 - [ ] Create `themes/` with the dark theme. Reload themes; no restart needed.
 - [ ] Define the aggregate helpers for exceptions in YAML: door and light groups, and the "all OK" template sensor. Explain each, per `CLAUDE.md`.
 - [ ] In `configuration.yaml`: Swedish titles, register `energy-dashboard` and `rooms-dashboard` with `show_in_sidebar: false`, and remove `floorplan-dashboard`.

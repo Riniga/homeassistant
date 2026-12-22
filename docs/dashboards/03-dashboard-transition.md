@@ -36,16 +36,16 @@ What changes:
 
 | Topic | Decision | Status |
 | --- | --- | --- |
-| Cards | Built-in Home Assistant cards only. A custom card needs a written reason and an ADR | Decided |
-| Theme | Our own dark theme, in a new `themes/` folder. It sets colours only, so it cannot break on updates. This also resolves the open question in the architecture overview about the missing `themes/` folder | Decided |
-| Views | `sections` layout everywhere. Grid-based, predictable on every screen width | Proposed |
-| Storage | YAML-mode dashboards in Git, as today | Proposed |
-| Building | Prototype in a temporary UI dashboard with the visual editor, then copy the YAML into the file in Git. The temporary dashboard is deleted when done | Proposed |
-| Keys and files | Keep the existing keys and file names, so links and the hall panel's start page do not change. Only titles change. New: `energy-dashboard` (existing file) and `rooms-dashboard` (`dashboards/rooms.yaml`) | Proposed |
+| Cards | Built-in Home Assistant cards only. A custom card needs a written reason and an ADR | Decided (ADR 0004) |
+| Theme | Our own dark theme, in a new `themes/` folder. It sets colours only, so it cannot break on updates. This also resolves the open question in the architecture overview about the missing `themes/` folder | Decided (ADR 0004) |
+| Views | `sections` layout everywhere. Grid-based, predictable on every screen width | Decided (ADR 0004) |
+| Storage | YAML-mode dashboards in Git, as today | Decided (ADR 0004) |
+| Building | Prototype in a temporary UI dashboard with the visual editor, then copy the YAML into the file in Git. The temporary dashboard is deleted when done | Decided (ADR 0004) |
+| Keys and files | Keep the existing keys and file names, so links and the hall panel's start page do not change. Only titles change. New: `energy-dashboard` (existing file) and `rooms-dashboard` (`dashboards/rooms.yaml`) | Decided (ADR 0004) |
 | Restarts | Registering or removing a dashboard, or changing its title, requires a restart. All such changes are made together in one phase, so the redesign needs one restart at the start and one at the end. Editing a registered YAML dashboard needs only a browser refresh | Proposed |
 | New helpers | Exceptions need a few aggregate entities: groups for doors and lights ("any open", "any on", which also gives "all lights off"), and one template sensor for "all OK" or the number of exceptions. Defined in YAML so that they are versioned. Exact list decided in the plan | Proposed |
 | Hall panel | Logged in as a non-admin user. Teknik is admin-only. Kiosk mode, start page, and screen settings decided when the panel phase starts; Kiosk Mode from HACS is installed today but is a custom component | Open |
-| Floor plan | `dashboards/floorplan.yaml` and its registration are removed. ADR 0002 is marked superseded. The `www/` floor plan images and the HACS `ha-floorplan` card are removed in the same step | Proposed |
+| Floor plan | `dashboards/floorplan.yaml` and its registration are removed. ADR 0002 is marked superseded. The `www/` floor plan images and the HACS `ha-floorplan` card are removed in the same step | Decided (ADR 0004) |
 
 ## Design Rules
 

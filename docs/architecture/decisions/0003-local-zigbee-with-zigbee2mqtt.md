@@ -27,7 +27,7 @@ For the Z-Wave multisensors, the options were a Z-Wave radio in the Pi, replacin
 
 ## Consequences
 
-* The Zigbee devices no longer depend on a vendor cloud and are expected to work without the internet; the offline test is pending in plan 003. The smoke alarm reaches Home Assistant locally, but the push notification to the phones still needs the internet.
+* The Zigbee devices no longer depend on a vendor cloud and work without the internet, verified 2026-12-22. The smoke alarm reaches Home Assistant locally, but the push notification to the phones still needs the internet.
 * Departing from the "prefer native" rule adds the Mosquitto and Zigbee2MQTT apps to maintain, and MQTT discovery between them and Home Assistant.
 * The Telldus devices still depend on Telldus' cloud and are polled once a minute. A local Telldus API, or a Z-Wave radio, would remove that dependency; this is noted as a possible next step in plan 003.
 * The Pi and its USB radio are a single point of failure for Zigbee. The outlets can still be operated by their own buttons.

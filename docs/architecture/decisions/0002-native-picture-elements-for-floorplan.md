@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Superseded by [0004](0004-built-in-cards-and-own-theme-for-dashboards.md). The floor plan dashboard was cancelled on 2026-12-22.
 
 ## Context
 
